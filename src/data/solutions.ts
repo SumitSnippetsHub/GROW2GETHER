@@ -46,7 +46,7 @@ export const solutions: Solution[] = [
   {
     title: "Apps",
     description:
-      "Whether in the browser or in the app store: We develop apps that simply work and are enjoyed by users.",
+      "Whether in the browser or in the app store: apps that simply work and people enjoy using.",
     tone: "mint",
     tools: ["Next.js", "Supabase", "Vercel", "Stripe", "Codex", "Claude Code"],
   },

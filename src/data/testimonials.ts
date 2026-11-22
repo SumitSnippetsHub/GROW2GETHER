@@ -1,3 +1,5 @@
+import { projects } from "@/data/projects";
+import { isProjectPublic } from "@/lib/projects";
 import type { Testimonial } from "@/lib/types";
 
 export const testimonialsIntro = {
@@ -58,3 +60,8 @@ export const testimonials: Testimonial[] = [
       "Services, the idea-to-launch process and the Amrut.ai case are all on the site. Enquiries come in by form, email and phone — and the company looks like the studio it is.",
   },
 ];
+
+export const publicTestimonials = testimonials.filter((item) => {
+  const project = projects.find((entry) => item.role.startsWith(entry.title));
+  return !project || isProjectPublic(project);
+});

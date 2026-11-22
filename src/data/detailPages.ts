@@ -61,10 +61,10 @@ export type DetailPage = {
 };
 
 const sharedProcess: Step[] = [
-  { title: "Understand", description: "Goals, audience, functions, budget and timing." },
-  { title: "Direction & fixed price", description: "A first visual direction, a clear scope, then the fixed price." },
-  { title: "Design & development", description: "You see the current state and can give feedback directly." },
-  { title: "Launch", description: "Review, publish, hand over. Maintenance if you want it." },
+  { title: "Understand", description: "We discuss your goals, audience, functions, budget and timing — directly." },
+  { title: "Direction & fixed price", description: "I define the approach, write the scope, then give you a clear price before work begins." },
+  { title: "Design & development", description: "I design and build the work. You see progress and can give feedback directly." },
+  { title: "Launch", description: "I help get the project live and hand it over. Maintenance if you want it." },
 ];
 
 const sharedCta = {
@@ -140,7 +140,7 @@ export const products: DetailPage[] = [
   inclusion(
     "handover",
     "Personal handover & briefing",
-    "You get the work in person, with a briefing so the team can actually run it.",
+    "You get the work in person, with a briefing so you can actually run it.",
     "06",
   ),
 ];

@@ -7,10 +7,10 @@ export const site = {
   url: (envUrl || "https://www.grow2gether.in").replace(/\/$/, ""),
   title: "grow2gether | Web Design & Development in India, Delhi-NCR",
   metaDescription:
-    "grow2gether builds custom websites, online shops, web apps and automations. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Fixed price, free 30-minute call.",
+    "grow2gether is Sumit's independent freelance brand for custom websites, online shops, web apps and automations. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Fixed price, free 30-minute call.",
   tagline: "Websites, shops and apps.",
   description:
-    "Custom-designed websites, shops and apps that generate more qualified inquiries.",
+    "Grow2Gether is my independent freelance brand for custom websites, online shops and web apps that help businesses grow. Designed and developed by Sumit.",
   locale: "en_IN",
   location: {
     city: "New Delhi",
@@ -40,8 +40,8 @@ export const site = {
     eyebrow: "grow2gether",
     status: "5 out of 5 stars",
     lines: ["Websites,", "Shops & Apps,", "worth it."],
-    lead: "Custom-designed to generate more qualified inquiries.",
-    support: "More sales and less manual labor in your company.",
+    lead: "I build custom websites, online shops, web apps and automations that help businesses generate more inquiries, increase sales and simplify their work.",
+    support: "More inquiries, more sales, and simpler everyday work.",
     pillars: [
       {
         index: "01",

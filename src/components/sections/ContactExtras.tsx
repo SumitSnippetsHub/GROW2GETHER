@@ -13,7 +13,7 @@ export function ContactExtras() {
             </h2>
           </div>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            No hard sell, no vague handoff. We use the first conversation to understand the
+            No hard sell, no vague handoff. I use the first conversation to understand the
             opportunity, define the shape of the work, and make the next step easy to say yes to.
           </p>
         </div>
@@ -60,7 +60,7 @@ export function ContactExtras() {
             className="group rounded-3xl border border-border bg-background p-6 shadow-soft transition-transform hover:-translate-y-1"
           >
             <MapPin className="size-6 text-primary" />
-            <p className="mt-10 text-sm text-muted-foreground">Find us in</p>
+            <p className="mt-10 text-sm text-muted-foreground">Based in</p>
             <h3 className="mt-1 text-xl font-semibold">{contact.location}</h3>
             <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">
               Open in Google Maps{" "}

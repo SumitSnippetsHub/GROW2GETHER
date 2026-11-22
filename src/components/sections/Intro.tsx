@@ -6,12 +6,26 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IntroBackdrop } from "@/components/motion/IntroBackdrop";
 import { intro } from "@/data/intro";
+import { logoGradientClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
 const serif = "var(--font-instrument), Georgia, 'Times New Roman', serif";
 
 const ease = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+const brandMark = `${logoGradientClass} pr-[0.03em] tracking-[-0.01em]`;
+
+function withBrandMarks(text: string) {
+  return text.split(/(\*[^*]+\*)/g).map((part, index) =>
+    part.startsWith("*") && part.endsWith("*") ? (
+      <em key={index} className={brandMark} style={{ fontFamily: serif }}>
+        {part.slice(1, -1)}
+      </em>
+    ) : (
+      part
+    ),
+  );
+}
 
 function NameTag({ label }: { label: string }) {
   return (
@@ -76,20 +90,24 @@ export function Intro() {
           <NameTag label={intro.name} />
         </div>
 
-        <p
+        <div
           data-intro-reveal
-          className="max-w-[16.5em] tracking-[-0.025em]"
-          style={{ fontSize: "clamp(1.6rem, 3.05vw, 3.1rem)", lineHeight: 1.2 }}
+          className="w-full min-w-0 tracking-[-0.025em]"
+          style={{ fontSize: "clamp(1.5rem, 2.75vw, 2.75rem)", lineHeight: 1.2 }}
         >
-          {intro.lead}{" "}
-          <em
-            className="bg-[linear-gradient(90deg,#b8860b_0%,#c99a2e_35%,#c2502a_100%)] bg-clip-text pr-[0.03em] text-[1.06em] tracking-[-0.01em] text-transparent"
-            style={{ fontFamily: serif }}
-          >
-            {intro.highlight}
-          </em>
-          {intro.tail}
-        </p>
+          <h2 className="font-normal tracking-[-0.03em]">
+            {intro.headingBefore}
+            <em className={`${brandMark} text-[1.06em]`} style={{ fontFamily: serif }}>
+              {intro.headingAccent}
+            </em>
+            {intro.headingAfter}
+          </h2>
+          <div className="mt-[0.55em] space-y-[0.55em]">
+            {intro.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{withBrandMarks(paragraph)}</p>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

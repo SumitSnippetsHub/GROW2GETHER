@@ -4,12 +4,12 @@ export const whyIntro = {
   eyebrow: "Why we",
   title: "A matter of course for us.",
   description:
-    "What is considered an extra elsewhere is standard here. Sumit, the founder, stays close to the work.",
+    "What is considered an extra elsewhere is standard here. Sumit works under Grow2Gether as an independent freelance brand and stays close to the work.",
   titleTop: "What is considered an extra elsewhere,",
   titleBottom: "is a matter of course for us",
   founder: {
     name: "Sumit",
-    role: "The founder of grow2gether",
+    role: "Founder & Freelance Web Developer",
     photo: { src: "/images/team/sumit.jpg", alt: "Sumit, founder of grow2gether" },
   },
 };

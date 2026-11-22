@@ -12,6 +12,7 @@ type BloomCtaProps = {
   label?: string;
   variant?: "dark" | "light";
   className?: string;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
 const CLUSTERS = [1, 2, 3, 4, 5, 6];
@@ -21,10 +22,12 @@ export function BloomCta({
   label = site.primaryCta.label,
   variant = "dark",
   className,
+  onClick: onClickProp,
 }: BloomCtaProps) {
   const booking = useBooking();
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClickProp?.(event);
     if (!booking) return;
     event.preventDefault();
     track("cta_click", { location: "bloom" });

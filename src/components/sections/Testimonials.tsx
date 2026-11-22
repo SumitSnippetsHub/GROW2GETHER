@@ -3,7 +3,7 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { testimonials, testimonialsIntro } from "@/data/testimonials";
+import { publicTestimonials as testimonials, testimonialsIntro } from "@/data/testimonials";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { Testimonial } from "@/lib/types";
 import { cn } from "@/lib/utils";

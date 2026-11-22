@@ -3,7 +3,7 @@ export type SequenceTone = "lavender" | "peach" | "mint" | "pink";
 export const sequenceIntro = {
   titleTop: "From the first thought",
   titleBottom: "to the next step",
-  lines: ["We will stay in touch.", "Personal, direct and on equal terms."],
+  lines: ["You work with me directly.", "Personal, direct and on equal terms."],
 };
 
 export interface SequenceStep {
@@ -16,30 +16,30 @@ export interface SequenceStep {
 export const sequence: SequenceStep[] = [
   {
     number: "01",
-    title: "Understanding the project",
+    title: "Understanding your project",
     description:
-      "We clarify goals, target group, functions, budget and timeline. And together we determine if we are the right fit for you.",
+      "We discuss your goals, requirements and ideas directly — and decide together whether the project is the right fit.",
     tone: "lavender",
   },
   {
     number: "02",
     title: "Direction & Fixed Price",
     description:
-      "For suitable projects, we'll show you an initial visual direction and define the scope. Afterwards, you'll receive a transparent fixed-price quote.",
+      "I define the approach, write the scope and give you a clear price before work begins.",
     tone: "peach",
   },
   {
     number: "03",
     title: "Design & Development",
     description:
-      "We design and develop your solution individually. You can see the current status every day and give direct feedback.",
+      "I design and build your solution with a focus on usability, performance and quality. You can follow progress and give feedback directly.",
     tone: "mint",
   },
   {
     number: "04",
     title: "Launch & Support",
     description:
-      "We test, publish and hand everything over personally. If you like, we stay on for maintenance and further development.",
+      "I help get your project live, hand it over personally, and stay on for support when you need it.",
     tone: "pink",
   },
 ];

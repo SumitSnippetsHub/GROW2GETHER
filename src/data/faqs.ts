@@ -10,7 +10,7 @@ export const faqs: Faq[] = [
   {
     question: "Which digital services does grow2gether offer?",
     answer:
-      "We build websites, online shops, web apps and automations. That brings design, development and the right interfaces together. When the goal is more inquiries or sales, we think about marketing and the funnel from the start.",
+      "Grow2Gether is my independent freelance brand. I build websites, online shops, web apps and automations — design, development and the right interfaces together. When the goal is more inquiries or sales, marketing and the funnel are considered from the start.",
   },
   {
     question: "How do you develop the right strategy for my company?",
@@ -20,7 +20,7 @@ export const faqs: Faq[] = [
   {
     question: "What sets grow2gether apart from other agencies?",
     answer:
-      "The work is individual instead of a template. You talk to the founder directly. The price is fixed before we start, and the project is finished when you are satisfied with the agreed result.",
+      "Grow2Gether is my independent freelance brand. You work directly with me — the person who designs and builds the project. The work is individual instead of a template. The price is fixed before we start, and the project is finished when you are satisfied with the agreed result.",
   },
   {
     question: "Do you also support SEO and online marketing?",
@@ -50,7 +50,7 @@ export const faqs: Faq[] = [
   {
     question: "Where is grow2gether based?",
     answer:
-      "grow2gether is based in India, Delhi-NCR. We serve businesses in India and clients in the US, UK and worldwide. Calls happen over Google Meet, phone or WhatsApp. There is no public office to visit.",
+      "I work from India, Delhi-NCR, under Grow2Gether — my independent freelance brand. I serve businesses in India and clients in the US, UK and worldwide. Calls happen over Google Meet, phone or WhatsApp. There is no public office to visit.",
   },
   {
     question: "Which technologies do you build with?",

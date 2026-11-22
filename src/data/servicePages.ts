@@ -18,7 +18,7 @@ const where = "Based in India, Delhi-NCR. Serving the US, UK and worldwide.";
 const locationFaq: Faq = {
   question: "Where are you based, and do you work with the US and UK?",
   answer:
-    "grow2gether is based in India, Delhi-NCR. We serve businesses in India and clients in the US, UK and worldwide. The first meeting is a free 30-minute call on Google Meet, phone or WhatsApp. There is no public office to visit.",
+    "I work from India, Delhi-NCR, under Grow2Gether — my independent freelance brand. I serve businesses in India and clients in the US, UK and worldwide. The first meeting is a free 30-minute call on Google Meet, phone or WhatsApp. There is no public office to visit.",
 };
 
 const on = (label: string) => ({ label, included: true });
@@ -101,10 +101,10 @@ const designPlansNote =
   "These are tentative starting prices for a website. Extra functionality is an extra charge. Domain, hosting, email, SSL and a payment gateway are included only where the plan says so. The written scope still comes before the work starts.";
 
 const process: Step[] = [
-  { title: "Understand", description: "Goals, audience, what has to work, budget and timing." },
-  { title: "Direction and fixed price", description: "A first direction, a written scope, then the fixed price before we start." },
-  { title: "Design and build", description: "You see the work as it progresses and can comment directly." },
-  { title: "Launch", description: "Review, publish and hand over. Maintenance is available if you want it." },
+  { title: "Understand", description: "We discuss your goals, audience, what has to work, budget and timing — directly." },
+  { title: "Direction and fixed price", description: "I define the approach, write the scope, then give you a clear price before work begins." },
+  { title: "Design and build", description: "I design and build the work. You see progress and can comment directly." },
+  { title: "Launch", description: "I help get the project live and hand it over. Maintenance is available if you want it." },
 ];
 
 function page(
@@ -587,7 +587,7 @@ export const servicePages: ServicePage[] = [
       ],
       included: [
         { title: "A written list", description: "The period and the kinds of change are agreed first." },
-        { title: "One contact", description: "You write to the studio, not to a rotating helpdesk." },
+        { title: "One contact", description: "You write to me, not to a rotating helpdesk." },
         { title: "No lock-in in the site", description: "You can stop. The site is not built so that only we can touch it." },
         { title: "Work outside the list is quoted", description: "Extra changes are priced before they are done." },
       ],
@@ -694,13 +694,13 @@ export const servicePages: ServicePage[] = [
     "website-development-delhi",
     "Website development in India",
     "Based in India, Delhi-NCR. Serving the US, UK and worldwide.",
-    "Website development from a studio in India, Delhi-NCR, for businesses in India and clients in the US, UK and worldwide.",
+    "Website development from Delhi-NCR, India, for businesses in India and clients in the US, UK and worldwide.",
     [
-      "grow2gether is based in India, Delhi-NCR. Published projects include law-firm sites, a New Delhi tailoring house and a Delhi groomswear boutique. Work is discussed on a call. There is no walk-in studio to visit.",
+      "I work from India, Delhi-NCR, under Grow2Gether — my independent freelance brand. Published projects include law-firm sites, a New Delhi tailoring house and a Delhi groomswear boutique. Work is discussed on a call. There is no walk-in office to visit.",
       "The service is the same website development as the main service page: a written scope, a fixed price, and a site built for the enquiry. Clients in the US, the UK and elsewhere book the same call.",
     ],
     [
-      { title: "Based in India, Delhi-NCR", description: "The studio is in Delhi-NCR and works with clients in India, the US, the UK and worldwide." },
+      { title: "Based in India, Delhi-NCR", description: "I work from Delhi-NCR with clients in India, the US, the UK and worldwide." },
       { title: "Remote calls", description: "The first conversation is a free 30-minute call. There is no public office address." },
       { title: "Same scope, wherever you are", description: "A written scope and a fixed price. Time zones are handled on the call." },
     ],
@@ -710,7 +710,7 @@ export const servicePages: ServicePage[] = [
     [
       {
         question: "Do you have an office I can visit?",
-        answer: "No public office. The first meeting is a call or Google Meet. The studio is based in India, Delhi-NCR.",
+        answer: "No public office. The first meeting is a call or Google Meet. I work from India, Delhi-NCR.",
       },
       {
         question: "Do you only work in Delhi?",
@@ -730,7 +730,7 @@ export const servicePages: ServicePage[] = [
         { title: "The same website service", description: "Structure, design, build, the enquiry path and a handover. This page is the same work, for people searching from India, Delhi-NCR, the US or the UK." },
         { title: "Clients in India", description: "Delhi-NCR is home. Businesses elsewhere in India book the same call." },
         { title: "Clients in the US and UK", description: "The scope and the price are written the same way. The call is on Google Meet, phone or WhatsApp." },
-        { title: "No walk-in studio", description: "There is no public office to visit. The first meeting is the call." },
+        { title: "No walk-in office", description: "There is no public office to visit. The first meeting is the call." },
       ],
       included: [
         { title: "A written scope", description: "Pages and functions are listed before the price, wherever the client is." },

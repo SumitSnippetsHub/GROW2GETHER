@@ -1,8 +1,8 @@
 "use client";
 
 import { site } from "@/data/site";
-import { projects } from "@/data/projects";
-import { testimonials } from "@/data/testimonials";
+import { publicTestimonials } from "@/data/testimonials";
+import { publicProjects } from "@/lib/projects";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { BulgeHeading } from "@/components/motion/BulgeHeading";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
 const media =
   "origin-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform hover:scale-[1.07]";
 
-const faces = projects
+const faces = publicProjects
   .filter((project) => project.preview)
   .slice(0, 3)
   .map((project) => ({ src: project.preview!.src, alt: project.title }));
@@ -216,11 +216,11 @@ export function Hero() {
 
         <div className="grid justify-items-center gap-x-[2vw] gap-y-5 text-center md:grid-cols-[auto_auto] md:items-end md:justify-between md:justify-items-stretch md:text-left xl:flex">
           <p className="max-w-[22rem] text-[clamp(1.05rem,4.2vw,1.65rem)] leading-[1.45] tracking-[-0.01em] text-[#111] md:col-span-2 md:max-w-none md:whitespace-nowrap xl:col-span-1">
-            Custom-designed to generate more qualified inquiries
+            I build custom websites, shops, apps and automations
             <br />
-            More sales and less manual labor
+            that help businesses generate more inquiries,
             <br />
-            in your company.
+            increase sales and simplify their work.
           </p>
 
           <div className="flex shrink-0 flex-col items-center gap-2.5 md:items-start xl:items-center">
@@ -252,7 +252,7 @@ export function Hero() {
               <span className="flex flex-col gap-1">
                 <Stars />
                 <span className="whitespace-nowrap text-[clamp(0.75rem,1.05vw,1rem)] text-[#333]">
-                  5 out of 5 · {testimonials.length} reviews
+                  5 out of 5 · {publicTestimonials.length} reviews
                 </span>
               </span>
             </div>
@@ -264,7 +264,7 @@ export function Hero() {
               )}
             >
               <span className="text-[clamp(1.2rem,2.1vw,1.9rem)] font-semibold leading-none tracking-[-0.06em]">
-                {String(projects.length).padStart(2, "0")}
+                {String(publicProjects.length).padStart(2, "0")}
               </span>
               <span className="text-left leading-[1.15]">
                 <span className="block text-[clamp(0.6rem,0.85vw,0.85rem)] text-[#555]">{hero.featured.label}</span>

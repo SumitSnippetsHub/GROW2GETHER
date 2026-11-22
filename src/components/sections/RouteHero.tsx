@@ -10,9 +10,9 @@ type Route = "about" | "services" | "products" | "works" | "contact";
 const content = {
   about: {
     number: "What drives us",
-    title: "Individual websites, shops and apps.",
+    title: "I'm Sumit — the developer behind Grow2Gether.",
     description:
-      "Quality and personal cooperation. You talk to the founders, and the price is fixed before the work starts.",
+      "I'm Sumit — the developer behind Grow2Gether, my independent freelance brand. You work directly with me, and the price is fixed before the work starts.",
     detail: "Direct · Fixed price · From ₹5,900",
   },
   services: {
@@ -37,9 +37,9 @@ const content = {
   },
   contact: {
     number: "Let's Build 2gether",
-    title: "Let us implement your idea.",
+    title: "Let's implement your idea.",
     description:
-      "Tell us about it. 30 minutes, free. We look forward to making something really good out of it together.",
+      "You'll speak directly with me — no sales team or project manager. Let's discuss your project. Your first 30-minute conversation is free.",
     detail: "30 minutes · Free initial consultation",
   },
 } satisfies Record<Route, { number: string; title: string; description: string; detail: string }>;
@@ -47,7 +47,7 @@ const content = {
 function AboutVisual() {
   return (
     <div className="relative mx-auto w-full max-w-lg -rotate-2 drop-shadow-2xl">
-      <BrowserMockup image={projectStills.zynovate} url="zynovate.in" />
+      <BrowserMockup image={projectStills.tyagRaj} url="tyagrajlawfirm.com" />
       <div className="absolute -bottom-5 -left-5 rounded-2xl border border-primary/15 bg-white/90 px-4 py-3 shadow-lg">
         <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
           Our principle
@@ -61,12 +61,12 @@ function AboutVisual() {
 function ServicesVisual() {
   return (
     <div className="relative mx-auto w-full max-w-lg rotate-1 drop-shadow-2xl">
-      <LaptopMockup image={projectStills.seatsBrokers} priority />
+      <LaptopMockup image={projectStills.zynovate} priority />
       <div className="absolute -right-4 -top-5 rounded-2xl border border-primary/15 bg-white/95 px-4 py-3 shadow-lg">
         <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
           Delivery system
         </p>
-        <p className="mt-1 text-sm font-semibold">One team. Every layer.</p>
+        <p className="mt-1 text-sm font-semibold">Design through launch.</p>
       </div>
     </div>
   );
@@ -88,7 +88,7 @@ function ProductsVisual() {
 function WorksVisual() {
   return (
     <div className="relative mx-auto w-full max-w-lg rotate-2 drop-shadow-2xl">
-      <BrowserMockup image={projectStills.zynovate} url="zynovate.in" />
+      <BrowserMockup image={projectStills.zenmen} url="zenmen.in" />
       <div className="absolute -bottom-2 -right-2 grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg">
         <ArrowUpRight />
       </div>
@@ -107,7 +107,7 @@ function ContactVisual() {
       <div className="absolute inset-0 bg-gradient-to-tr from-espresso/75 via-espresso/25 to-transparent" />
       <div className="absolute bottom-5 left-5 max-w-[15rem] text-white">
         <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/65">
-          Noida Sector 2 B-10 · Remote-first
+          India, Delhi-NCR · Remote calls
         </p>
         <p className="mt-2 text-xl font-semibold leading-tight">
           Good work starts with a clear conversation.

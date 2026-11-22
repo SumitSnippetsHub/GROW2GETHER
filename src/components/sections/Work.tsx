@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowUpRight } from "lucide-react";
-import { projects, workIntro } from "@/data/projects";
-import { projectSlug } from "@/lib/projects";
+import { workIntro } from "@/data/projects";
+import { engagementLabel } from "@/lib/attribution";
+import { projectSlug, publicProjects } from "@/lib/projects";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +20,7 @@ const NO_HOVER_QUERY = "(hover: none), (pointer: coarse), (max-width: 767px)";
 
 type Mode = "full" | "reduced" | "none";
 
-const items = projects.filter((p) => p.preview);
+const items = publicProjects.filter((p) => p.preview);
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const hostOf = (url?: string) => {
@@ -282,7 +283,10 @@ export function Work() {
                       </h3>
                     </div>
                     <div className="max-w-[29rem]">
-                      <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-semibold leading-[1.4] tracking-[-0.01em]">
+                      <p className="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[#111]/40">
+                        {engagementLabel(project)}
+                      </p>
+                      <p className="mt-1.5 text-[clamp(0.95rem,1.15vw,1.15rem)] font-semibold leading-[1.4] tracking-[-0.01em]">
                         {project.category}
                       </p>
                       <p className="mt-1.5 text-[clamp(0.95rem,1.1vw,1.15rem)] leading-[1.55] text-[#111]/85">

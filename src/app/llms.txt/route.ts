@@ -1,8 +1,8 @@
 import { contact } from "@/data/contact";
 import { faqs } from "@/data/faqs";
-import { projects } from "@/data/projects";
 import { servicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
+import { publicProjects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -13,7 +13,7 @@ export function GET() {
     "",
     `> ${site.metaDescription}`,
     "",
-    `${site.name} is a founder-led web design and development studio. ${site.location.line} Every project is designed individually (no templates), the fixed price is agreed before work starts, and individual solutions start from ₹5,900. Website packages are listed on the website development page. The first conversation is a free 30-minute call.`,
+    `${site.name} is Sumit Mishra's independent freelance brand for web design and development. ${site.location.line} Every project is designed individually (no templates), the fixed price is agreed before work starts, and individual solutions start from ₹5,900. Website packages are listed on the website development page. The first conversation is a free 30-minute call.`,
     "",
     "## Services",
     ...servicePages.map((s) => `- [${s.title}](${absoluteUrl(s.path)}): ${s.seo.description}`),
@@ -22,11 +22,11 @@ export function GET() {
     `- [Home](${absoluteUrl("/")}): overview, process, pricing and FAQ`,
     `- [Work](${absoluteUrl("/works")}): live client projects`,
     `- [Pricing](${absoluteUrl("/products")}): what every project includes`,
-    `- [About](${absoluteUrl("/about")}): the studio and the founder`,
+    `- [About](${absoluteUrl("/about")}): the founder and the Grow2Gether brand`,
     `- [Contact](${absoluteUrl("/contact")}): book a free call, request a call back or chat on WhatsApp`,
     "",
     "## Selected work",
-    ...projects.map((p) => `- ${p.title} (${p.category}): ${p.tagline}${p.url ? ` ${p.url}` : ""}`),
+    ...publicProjects.map((p) => `- ${p.title} (${p.category}): ${p.tagline}${p.url ? ` ${p.url}` : ""}`),
     "",
     "## FAQ",
     ...faqs.flatMap((f) => [`### ${f.question}`, f.answer, ""]),

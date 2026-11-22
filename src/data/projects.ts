@@ -24,15 +24,18 @@ export const workIntro = {
 };
 
 /**
- * Attribution groups (not shown as card categories):
- * - freelance: built independently as freelance work
- * - employment-solo: built independently during employment
- * - employment-team: contributed during employment; not sole ownership
+ * Engagement (visitor label comes from src/lib/attribution.ts):
+ * - independent: freelance / Grow2Gether delivery
+ * - professional: developed or contributed during employment
+ * Classified by the project owner: professional = employment work;
+ * independent = freelance / Grow2Gether. No personal projects listed.
  */
 export const projects: Project[] = [
   {
     id: "01",
     title: "SeatsBrokers",
+    hidden: true,
+    engagement: "professional",
     category: "B2B ticketing platform",
     tagline: "Public website for a B2B ticketing operations platform.",
     summary:
@@ -56,6 +59,8 @@ export const projects: Project[] = [
   {
     id: "02",
     title: "SeatsConnect",
+    hidden: true,
+    engagement: "professional",
     category: "B2B distribution platform",
     tagline: "Public website for B2B ticket and hospitality distribution.",
     summary:
@@ -79,92 +84,97 @@ export const projects: Project[] = [
   {
     id: "03",
     title: "The Silver Stitch",
+    engagement: "professional",
     category: "Fashion e-commerce",
-    tagline: "Handcrafted designer blouse brand with an online collection.",
+    tagline: "A luxury blouse atelier, built as a full commerce platform.",
     summary:
-      "Website for The Silver Stitch, a designer blouse brand with collection pages, product listings and prices, studio story and enquiry routes. Independently developed during employment. I do not own the brand.",
+      "Live store for The Silver Stitch: collections with front and back photography, a custom-design and measurement flow, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. I do not own the brand.",
     description:
-      "Fashion brand site with collection and product listings, custom-blouse positioning, studio story and contact. Independently developed during employment.",
+      "Production fashion commerce for handcrafted designer blouses — catalogue, custom tailoring, Indian checkout and operations. Independently developed during employment.",
     preview: projectStills.silverStitch,
     does: [
-      "Collection and product listing with prices",
-      "Brand and studio story, including custom consultation cues",
-      "Customer reviews and contact details",
-      "Responsive layouts for browsing the catalogue",
+      "Catalogue with search, occasion filters and front/back product photography",
+      "Custom blouse design with measurements, plus line-item customization on the cart",
+      "Razorpay and cash-on-delivery checkout with server-side INR pricing and GST invoices",
+      "Admin dashboard for products, orders, homepage content, social and enquiries",
     ],
     role: [
       "Independently developed the website during employment",
       "Do not own the brand or the product",
     ],
-    capabilities: ["Brand website", "Product catalogue", "Enquiry journeys"],
+    capabilities: ["E-commerce", "Custom design workflow", "Admin CMS", "Razorpay", "GST invoicing"],
     url: "https://www.thesilverstich.com/",
   },
   {
     id: "04",
     title: "Tyag Raj Law Firm",
+    engagement: "independent",
     category: "Law firm website",
-    tagline: "Practice website for a Ghaziabad litigation chamber.",
+    tagline: "A bilingual chamber website for a Ghaziabad litigation practice.",
     summary:
-      "Independent freelance website for Tyag Raj Law Firm: advocates, practice areas, court coverage, offices and a WhatsApp consultation request. Built by me; I do not represent the firm.",
+      "Independent freelance website for Tyag Raj Law Firm: English and Hindi pages, fourteen practice areas, two Ghaziabad chambers, named advocates, and a consultation form that opens WhatsApp with the matter already written. Built by me; I do not represent the firm.",
     description:
-      "Law firm website covering advocates, practice areas, court coverage, two Ghaziabad offices and a consultation request that opens WhatsApp. Independently developed as freelance work.",
+      "Bilingual law firm website covering advocates, fourteen practice-area landings, court geography, two Ghaziabad offices and a consultation request that opens WhatsApp. Independently developed as freelance work.",
     preview: projectStills.tyagRaj,
     does: [
-      "Advocate and team profiles",
-      "Practice and court coverage presented in plain language",
-      "Chamber locations, hours and contact details",
-      "Consultation request that composes a WhatsApp message",
+      "English and Hindi as first-class public pages",
+      "Fourteen practice-area landings with a WhatsApp booking path",
+      "Founder and team profiles, two chamber addresses and maps",
+      "Consultation request that composes a WhatsApp message — no login, no payment",
     ],
     role: ["Independently developed as freelance work"],
-    capabilities: ["Practice website", "Responsive UI", "Consultation journey"],
+    capabilities: ["Practice website", "Bilingual UI", "WhatsApp intake", "SEO"],
     url: "https://tyagrajlawfirm.com/",
   },
   {
     id: "05",
     title: "Tyagi & Associates",
+    engagement: "independent",
     category: "Law firm website",
-    tagline: "Practice website for advocates serving Delhi NCR.",
+    tagline: "A bilingual chamber website for Delhi NCR — English, Hindi, and a path to WhatsApp.",
     summary:
-      "Independent freelance website for Tyagi & Associates: practice areas, process, reviews, chamber details and consultation booking. Built by me; I do not represent the firm.",
+      "Independent freelance website for Tyagi & Associates: English and Hindi interface, practice-area landings, WhatsApp consultation, chamber map and a mobile call bar. Built by me; I do not represent the firm.",
     description:
-      "Law firm website with practice areas, a six-step process, client reviews, chamber details and consultation contact. Independently developed as freelance work.",
+      "Law firm website with bilingual UI, crawlable practice pages, WhatsApp-first consultation and a Ghaziabad chamber map. Independently developed as freelance work.",
     preview: projectStills.tyagiAssociates,
     does: [
-      "Practice-area pages spanning civil, criminal, family and property work",
-      "Consultation path by form, phone and WhatsApp",
-      "Chamber address, hours and service locations",
-      "FAQ and review sections for first-time clients",
+      "Practice-area directory and service pages for civil, criminal, family and related work",
+      "English and Hindi interface with a saved language choice",
+      "Consultation form that opens a prefilled WhatsApp chat — not a database inbox",
+      "Mobile call, WhatsApp and email bar, plus Google Maps for the Raj Nagar chamber",
     ],
     role: ["Independently developed as freelance work"],
-    capabilities: ["Practice website", "Information architecture", "Consultation journey"],
+    capabilities: ["Practice website", "English / Hindi UI", "WhatsApp consultation", "SEO / structured data"],
     url: "https://tyagiandassociates.in/",
   },
   {
     id: "06",
     title: "Zenmen",
-    category: "Bespoke menswear website",
-    tagline: "Brand site for a New Delhi bespoke tailoring atelier.",
+    engagement: "professional",
+    category: "Bespoke menswear commerce",
+    tagline: "A digital atelier for the modern gentleman.",
     summary:
-      "Website for ZENmen, a Lajpat Nagar bespoke tailoring house: silhouettes, featured garments, atelier process and appointment contact. Independently developed during employment. I do not own the brand.",
+      "Live store for ZENmen: editorial home, collection filters, colour-family product pages, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. I do not own the brand.",
     description:
-      "Bespoke menswear site with featured garments, atelier process, studio films and appointment contact for a New Delhi tailoring house. Independently developed during employment.",
+      "Production menswear commerce for a Lajpat Nagar tailoring house — catalog, colourways, Indian checkout and operations. Independently developed during employment.",
     preview: projectStills.zenmen,
     does: [
-      "Featured product presentation with view-product links",
-      "Four-step consultation, measurement, craft and delivery story",
-      "Atelier location, hours and appointment contact",
-      "Reviews and studio films from the public site",
+      "Editorial home and collection grid with live catalog filters",
+      "Product pages with real colourways, size, cart and WhatsApp customization",
+      "Razorpay and cash-on-delivery checkout with server-side INR pricing and GST invoices",
+      "Admin dashboard for products, inventory, orders and analytics",
     ],
     role: [
       "Independently developed the website during employment",
       "Do not own the brand or the product",
     ],
-    capabilities: ["Brand website", "Product showcase", "Appointment journey"],
+    capabilities: ["E-commerce", "Colour-family catalog", "Admin dashboard", "Razorpay", "GST invoicing"],
     url: "https://zenmen.in/",
   },
   {
     id: "07",
     title: "Blessing Mens",
+    engagement: "professional",
     category: "Groomswear e-commerce",
     tagline: "Boutique site for bespoke sherwanis, bandhgalas and wedding suits.",
     summary:
@@ -188,12 +198,13 @@ export const projects: Project[] = [
   {
     id: "08",
     title: "Anuraag Kaushik",
+    engagement: "independent",
     category: "Personal brand website",
     tagline: "Site for a bridal and occasion makeup artist.",
     summary:
-      "Personal website for makeup artist Anuraag Kaushik: signature style, service packages, lookbook and booking contact. Independently developed during employment. I do not represent the artist.",
+      "Personal website for makeup artist Anuraag Kaushik: signature style, service packages, lookbook and booking contact. Independently developed as freelance work. I do not represent the artist.",
     description:
-      "Personal brand site for a bridal makeup artist — services and packages, lookbook, process and booking contact. Independently developed during employment.",
+      "Personal brand site for a bridal makeup artist — services and packages, lookbook, process and booking contact. Independently developed as freelance work.",
     preview: projectStills.anuraagKaushik,
     does: [
       "Service packages for bridal, engagement and reception work",
@@ -202,7 +213,7 @@ export const projects: Project[] = [
       "Contact details for enquiries",
     ],
     role: [
-      "Independently developed the website during employment",
+      "Independently developed as freelance work",
       "Do not represent the artist or the studio",
     ],
     capabilities: ["Personal brand site", "Service presentation", "Booking contact"],
@@ -211,6 +222,8 @@ export const projects: Project[] = [
   {
     id: "09",
     title: "SeatsGroup",
+    hidden: true,
+    engagement: "professional",
     category: "Corporate group website",
     tagline: "Group site for a ticketing and live-experiences technology company.",
     summary:
@@ -234,21 +247,22 @@ export const projects: Project[] = [
   {
     id: "10",
     title: "Zynovate",
+    engagement: "independent",
     category: "Software studio website",
-    tagline: "Company site for a Noida technology studio.",
+    tagline: "A Next.js company site for a Noida technology studio.",
     summary:
-      "Website for Zynovate, a technology and software company: services, product types, process, contact and a featured case. Independently developed as freelance work. I do not own the company.",
+      "Website for Zynovate, a technology and software company: services, product types, process, contact and a featured Amrut.ai case. Independently developed as freelance work. I do not own the company.",
     description:
-      "Studio website for a software company — services from web and mobile to SaaS and automation, a public process, Noida contact, and a featured product case. Independently developed as freelance work.",
+      "Studio website for a software company — cinematic on desktop, stacked on phones, eight service pages, six product types, Gmail enquiry without a backend, and a featured Amrut.ai product story. Independently developed as freelance work.",
     preview: projectStills.zynovate,
     does: [
       "Presents web, mobile, SaaS, custom software and automation services",
       "Walks through a public idea-to-launch process",
-      "Features Amrut.ai as a built product case",
-      "Routes enquiries by form, email and phone",
+      "Features Amrut.ai as a product story on the works pages",
+      "Opens a Gmail draft from enquiry forms instead of storing messages",
     ],
     role: ["Independently developed as freelance work", "Do not own the company"],
-    capabilities: ["Studio website", "Service architecture", "Enquiry journeys"],
+    capabilities: ["Studio website", "Next.js", "Motion with mobile fallback", "Enquiry journeys"],
     url: "https://www.zynovate.in/",
   },
 ];

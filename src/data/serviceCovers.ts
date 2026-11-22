@@ -8,10 +8,10 @@ export const serviceCovers: Record<string, { category: string; image: ImageAsset
   "website-development-delhi": { category: "Websites", image: projectStills.tyagRaj },
   "ecommerce-development": { category: "Shops", image: projectStills.silverStitch },
   "shopify-development": { category: "Shops", image: projectStills.blessingMens },
-  "web-application-development": { category: "Apps", image: projectStills.seatsBrokers },
-  "custom-software-development": { category: "Apps", image: projectStills.seatsConnect },
+  "web-application-development": { category: "Apps", image: projectStills.zynovate },
+  "custom-software-development": { category: "Apps", image: projectStills.zynovate },
   "nextjs-development": { category: "Apps", image: projectStills.zynovate },
   "ui-ux-design": { category: "Apps", image: projectStills.anuraagKaushik },
-  "business-automation": { category: "Ongoing", image: projectStills.seatsGroup },
+  "business-automation": { category: "Ongoing", image: projectStills.tyagiAssociates },
   "website-maintenance": { category: "Ongoing", image: projectStills.zenmen },
 };

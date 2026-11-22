@@ -2,6 +2,6 @@
 - [x] Services horizontal showcase and accessible mobile layout.
 - [x] Products categories and interactive mockups.
 - [x] Featured Work case study and coming-soon projects.
-- [x] Technologies, Why ZYNOVATE, Process, Industries, Testimonials, FAQ, CTA, Contact, Footer.
+- [x] Technologies, Why grow2gether, Process, Industries, Testimonials, FAQ, CTA, Contact, Footer.
 - [x] Responsive, reduced-motion, accessibility, SEO and performance polish.
 - [ ] Replace placeholders (see README launch asset checklist).

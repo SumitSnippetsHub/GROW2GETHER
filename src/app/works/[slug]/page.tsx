@@ -1,39 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SilverStitchStudy } from "@/components/case-studies/SilverStitchStudy";
+import { TyagiAssociatesStudy } from "@/components/case-studies/TyagiAssociatesStudy";
+import { TyagRajStudy } from "@/components/case-studies/TyagRajStudy";
+import { ZenmenStudy } from "@/components/case-studies/ZenmenStudy";
+import { ZynovateStudy } from "@/components/case-studies/ZynovateStudy";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { silverStitchStudy } from "@/data/caseStudies/silverStitch";
+import { tyagiAssociatesStudy } from "@/data/caseStudies/tyagiAssociates";
+import { tyagRajStudy } from "@/data/caseStudies/tyagRaj";
+import { zenmenStudy } from "@/data/caseStudies/zenmen";
+import { zynovateStudy } from "@/data/caseStudies/zynovate";
+import type { CaseStudyData } from "@/data/caseStudies/types";
 import { projects } from "@/data/projects";
 import { getServicePage } from "@/data/servicePages";
-import { getProject, projectSlug } from "@/lib/projects";
-import { breadcrumbSchema, creativeWorkSchema, graph } from "@/lib/schema";
+import { engagementLabel, isProfessionalWork, professionalDisclosure } from "@/lib/attribution";
+import { getPublicProject, isProjectPublic, projectSlug, publicProjects } from "@/lib/projects";
+import { breadcrumbSchema, creativeWorkSchema, faqSchema, graph } from "@/lib/schema";
+import type { Project } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 
 const relatedServices: Record<string, string[]> = {
   "01": ["web-application-development", "custom-software-development"],
   "02": ["web-application-development", "business-automation"],
-  "03": ["ecommerce-development", "shopify-development"],
+  "03": ["ecommerce-development", "web-application-development", "custom-software-development", "ui-ux-design"],
   "04": ["website-development", "website-development-delhi"],
   "05": ["website-development", "web-design"],
-  "06": ["web-design", "website-redesign"],
+  "06": ["ecommerce-development", "web-application-development", "custom-software-development", "ui-ux-design"],
   "07": ["ecommerce-development", "shopify-development"],
   "08": ["website-redesign", "ui-ux-design"],
   "09": ["custom-software-development", "business-automation"],
   "10": ["nextjs-development", "website-development"],
 };
 
+const studies: Record<string, { data: CaseStudyData; View: typeof SilverStitchStudy }> = {
+  [silverStitchStudy.slug]: { data: silverStitchStudy, View: SilverStitchStudy },
+  [tyagRajStudy.slug]: { data: tyagRajStudy, View: TyagRajStudy },
+  [tyagiAssociatesStudy.slug]: { data: tyagiAssociatesStudy, View: TyagiAssociatesStudy },
+  [zenmenStudy.slug]: { data: zenmenStudy, View: ZenmenStudy },
+  [zynovateStudy.slug]: { data: zynovateStudy, View: ZynovateStudy },
+};
+
+function detailedStudy(slug: string) {
+  return studies[slug]?.data;
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: projectSlug(project.title) }));
+  return publicProjects.map((project) => ({ slug: projectSlug(project.title) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) return { title: "Project not found", robots: { index: false } };
+  const project = getPublicProject(slug);
+  if (!project) {
+    return { title: "Project not found", robots: { index: false, follow: false } };
+  }
+  const detailed = detailedStudy(slug);
+  if (detailed) {
+    return pageMetadata({
+      title: detailed.seo.title,
+      description: detailed.seo.description,
+      path: `/works/${slug}`,
+      keywords: detailed.seo.keywords,
+    });
+  }
   return pageMetadata({
     title: project.title,
     description: project.summary ?? project.tagline ?? project.description ?? project.title,
@@ -43,13 +79,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getPublicProject(slug);
   if (!project) notFound();
 
   const services = (relatedServices[project.id] ?? [])
     .map((id) => getServicePage(id))
-    .filter((item) => item !== undefined);
+    .filter((item) => item !== undefined)
+    .map((item) => ({ title: item.title, href: item.path }));
   const credit = project.role?.[0];
+
+  const detailed = studies[slug];
+  if (detailed) {
+    const related = detailed.data.relatedProjectIds
+      .map((id) => projects.find((item) => item.id === id))
+      .filter((item): item is Project => item !== undefined && isProjectPublic(item))
+      .map((item) => ({ title: item.title, href: `/works/${projectSlug(item.title)}` }));
+    const View = detailed.View;
+
+    return (
+      <SiteShell>
+        <JsonLd
+          data={graph(
+            creativeWorkSchema(project),
+            breadcrumbSchema([
+              { name: "Work", path: "/works" },
+              { name: project.title, path: `/works/${slug}` },
+            ]),
+            faqSchema(detailed.data.faqs),
+          )}
+        />
+        <View services={services} related={related} />
+      </SiteShell>
+    );
+  }
 
   return (
     <SiteShell>
@@ -65,6 +127,9 @@ export default async function CaseStudyPage({ params }: Props) {
       <article className="bg-white text-foreground">
         <header className="mx-auto max-w-4xl px-5 pb-10 pt-32 sm:px-8 md:pt-40">
           <p className="eyebrow text-primary">{project.category}</p>
+          <p className="mt-3 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-foreground/45">
+            {engagementLabel(project)}
+          </p>
           <h1 className="display mt-4 text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]">{project.title}</h1>
           {project.tagline ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/70">{project.tagline}</p> : null}
           {credit ? <p className="mt-4 text-sm text-foreground/55">{credit}</p> : null}
@@ -121,6 +186,13 @@ export default async function CaseStudyPage({ params }: Props) {
             </section>
           ) : null}
 
+          {isProfessionalWork(project) ? (
+            <section>
+              <p className="text-sm font-medium uppercase tracking-[0.12em] text-foreground/45">{professionalDisclosure.title}</p>
+              <p className="mt-3 max-w-[40rem] text-foreground/65 leading-relaxed">{professionalDisclosure.body}</p>
+            </section>
+          ) : null}
+
           <div className="flex flex-wrap gap-4">
             {project.url ? (
               <a href={project.url} target="_blank" rel="noreferrer" className="rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background">
@@ -137,8 +209,8 @@ export default async function CaseStudyPage({ params }: Props) {
               <h2 className="text-sm font-medium uppercase tracking-[0.12em] text-foreground/45">Related services</h2>
               <ul className="mt-4 space-y-2">
                 {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link href={service.path} className="font-semibold hover:text-primary">
+                  <li key={service.href}>
+                    <Link href={service.href} className="font-semibold hover:text-primary">
                       {service.title}
                     </Link>
                   </li>

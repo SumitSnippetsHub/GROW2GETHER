@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Our Work — Websites & Online Shops Built in India",
   description:
-    "Live websites and online shops by grow2gether: law firms, fashion and groomswear brands, a makeup artist, B2B ticketing platforms and a software studio.",
+    "Live websites and online shops by grow2gether: law firms, fashion and groomswear brands, a makeup artist and a software studio.",
   path: "/works",
 });
 

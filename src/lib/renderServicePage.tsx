@@ -5,7 +5,8 @@ import { ServiceStory } from "@/components/sections/ServiceStory";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { projects } from "@/data/projects";
 import { getServicePage, servicePages } from "@/data/servicePages";
-import { projectSlug } from "@/lib/projects";
+import { isProjectPublic, projectSlug } from "@/lib/projects";
+import type { Project } from "@/lib/types";
 import { breadcrumbSchema, faqSchema, graph, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,7 +32,7 @@ export function ServiceScreen({ slug }: { slug: string }) {
     .map((page) => ({ title: page.title, href: page.path }));
   const work = item.projectIds
     .map((id) => projects.find((project) => project.id === id))
-    .filter((project) => project !== undefined)
+    .filter((project): project is Project => project !== undefined && isProjectPublic(project))
     .map((project) => ({ title: project.title, href: `/works/${projectSlug(project.title)}` }));
 
   return (

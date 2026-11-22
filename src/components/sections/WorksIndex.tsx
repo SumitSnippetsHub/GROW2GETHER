@@ -6,8 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { IntroBackdrop } from "@/components/motion/IntroBackdrop";
 import { site } from "@/data/site";
-import { projects, workIntro } from "@/data/projects";
-import { projectSlug } from "@/lib/projects";
+import { workIntro } from "@/data/projects";
+import { portfolioGroups } from "@/lib/attribution";
+import { projectSlug, publicProjects } from "@/lib/projects";
+import type { Project } from "@/lib/types";
 import { whyIntro } from "@/data/whyUs";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +18,57 @@ const serif = "var(--font-instrument), Georgia, 'Times New Roman', serif";
 const ease = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
 const ALL = "All";
+
+function ProjectCard({ project }: { project: Project }) {
+  const image = project.preview ?? project.screenshots?.cover;
+  const href = `/works/${projectSlug(project.title)}`;
+  const live = project.url && project.url !== "#" ? project.url : "";
+  return (
+    <li>
+      <article className="work-card group">
+        <div className="work-card-inner p-2.5">
+          <a href={href} className="relative block overflow-hidden rounded-[16px] bg-[#f4f4f4]">
+            {image ? (
+              <img
+                src={image.src}
+                alt={image.alt || project.title}
+                width={image.width ?? 960}
+                height={image.height ?? 600}
+                className={`aspect-[16/10] w-full object-cover transition-[filter,transform] duration-500 ${ease} group-hover:scale-[1.05] group-hover:blur-[10px]`}
+              />
+            ) : (
+              <div className="grid aspect-[16/10] place-items-center text-sm text-black/40">{project.title}</div>
+            )}
+            <span
+              className={`pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-[clamp(1.35rem,2vw,1.75rem)] italic tracking-[-0.03em] text-white opacity-0 transition-opacity duration-500 ${ease} group-hover:opacity-100`}
+              style={{ fontFamily: serif }}
+            >
+              View Project
+            </span>
+          </a>
+          <div className="flex items-end justify-between gap-4 px-1 pb-1 pt-4">
+            <div>
+              <p className="text-[1.2rem] font-medium tracking-[-0.03em]">
+                <Title text={project.title} />
+              </p>
+              <p className="mt-0.5 text-[0.88rem] text-black/45">{project.category}</p>
+            </div>
+            {live ? (
+              <a
+                href={live}
+                target="_blank"
+                rel="noreferrer"
+                className="shrink-0 pb-0.5 text-[0.88rem] text-black/45 transition-colors hover:text-[#111]"
+              >
+                Visit site
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    </li>
+  );
+}
 
 function Title({ text }: { text: string }) {
   if (!text.includes("ō")) return <>{text}</>;
@@ -41,11 +94,12 @@ function Title({ text }: { text: string }) {
 
 export function WorksIndex() {
   const filters = useMemo(() => {
-    const cats = [...new Set(projects.map((project) => project.category).filter(Boolean))];
+    const cats = [...new Set(publicProjects.map((project) => project.category).filter(Boolean))];
     return [ALL, ...cats];
   }, []);
   const [active, setActive] = useState(ALL);
-  const visible = active === ALL ? projects : projects.filter((project) => project.category === active);
+  const visible =
+    active === ALL ? publicProjects : publicProjects.filter((project) => project.category === active);
   const headerRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
@@ -152,58 +206,31 @@ export function WorksIndex() {
         </div>
       </div>
 
-      <ul className="relative z-10 mx-auto grid w-[min(92vw,1240px)] gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => {
-          const image = project.preview ?? project.screenshots?.cover;
-          const href = `/works/${projectSlug(project.title)}`;
-          const live = project.url && project.url !== "#" ? project.url : "";
+      <div className="relative z-10 mx-auto flex w-[min(92vw,1240px)] flex-col gap-[clamp(2.75rem,5.5vw,4.5rem)]">
+        {portfolioGroups.map((group) => {
+          const items = visible.filter((project) => project.engagement === group.engagement);
+          if (!items.length) return null;
           return (
-            <li key={project.id}>
-              <article className="work-card group">
-                <div className="work-card-inner p-2.5">
-                  <a href={href} className="relative block overflow-hidden rounded-[16px] bg-[#f4f4f4]">
-                    {image ? (
-                      <img
-                        src={image.src}
-                        alt={image.alt || project.title}
-                        width={image.width ?? 960}
-                        height={image.height ?? 600}
-                        className={`aspect-[16/10] w-full object-cover transition-[filter,transform] duration-500 ${ease} group-hover:scale-[1.05] group-hover:blur-[10px]`}
-                      />
-                    ) : (
-                      <div className="grid aspect-[16/10] place-items-center text-sm text-black/40">{project.title}</div>
-                    )}
-                    <span
-                      className={`pointer-events-none absolute inset-0 grid place-items-center bg-black/10 text-[clamp(1.35rem,2vw,1.75rem)] italic tracking-[-0.03em] text-white opacity-0 transition-opacity duration-500 ${ease} group-hover:opacity-100`}
-                      style={{ fontFamily: serif }}
-                    >
-                      View Project
-                    </span>
-                  </a>
-                  <div className="flex items-end justify-between gap-4 px-1 pb-1 pt-4">
-                    <div>
-                      <p className="text-[1.2rem] font-medium tracking-[-0.03em]">
-                        <Title text={project.title} />
-                      </p>
-                      <p className="mt-0.5 text-[0.88rem] text-black/45">{project.category}</p>
-                    </div>
-                    {live ? (
-                      <a
-                        href={live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="shrink-0 pb-0.5 text-[0.88rem] text-black/45 transition-colors hover:text-[#111]"
-                      >
-                        Visit site
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-              </article>
-            </li>
+            <section key={group.engagement} aria-labelledby={`works-${group.engagement}`}>
+              <h2
+                id={`works-${group.engagement}`}
+                className="font-medium tracking-[-0.04em]"
+                style={{ fontSize: "clamp(1.7rem, 3vw, 2.35rem)" }}
+              >
+                {group.title}
+              </h2>
+              <p className="mt-2 max-w-[40rem] text-[1.02rem] leading-[1.55] tracking-[-0.02em] text-black/55">
+                {group.description}
+              </p>
+              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </ul>
+            </section>
           );
         })}
-      </ul>
+      </div>
 
       {visible.length === 0 ? (
         <p className="relative z-10 mt-16 text-center text-[1.05rem] text-black/50">No projects in this category yet.</p>

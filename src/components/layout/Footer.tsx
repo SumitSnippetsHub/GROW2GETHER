@@ -15,12 +15,13 @@ import { servicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
 import { social } from "@/data/social";
 import { track } from "@/lib/analytics";
+import { logoGradientClass } from "@/lib/brand";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
 const serif = "var(--font-instrument), Georgia, 'Times New Roman', serif";
 
 const services = servicePages.filter((page) => page.slug !== "website-development-delhi");
-const FIELD_COLORS = ["#4057c9", "#6476d8", "#7462cf", "#2a357e"];
+const FIELD_COLORS = ["#0060e0", "#0090fc", "#00c89a", "#4ede90"];
 const FIELD_MASK = "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.6) 62%, transparent 100%)";
 const liveSocials = social.filter((item) => !item.isPlaceholder && item.href !== "#");
 
@@ -130,7 +131,7 @@ export function Footer() {
               data-footer-rise
               className="mb-[clamp(0.9rem,2.4vh,2rem)] inline-flex items-center [@media(min-width:768px)_and_(max-height:780px)]:hidden gap-3 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-3 pr-4 text-[1rem] text-white/70 backdrop-blur-sm"
             >
-              <span className="footer-pulse size-2 rounded-full bg-[#7d92ff]" />
+              <span className="footer-pulse size-2 rounded-full bg-[#00c89a]" />
               Taking on new projects
             </p>
             <h2
@@ -140,7 +141,7 @@ export function Footer() {
             >
               <span className="block">Let&apos;s build something</span>
               <span
-                className="block bg-[linear-gradient(95deg,#ffffff_0%,#c9d2ff_45%,#a99bff_100%)] bg-clip-text pb-[0.08em] font-normal tracking-[-0.03em] text-transparent"
+                className={`block ${logoGradientClass} pb-[0.08em] font-normal tracking-[-0.03em]`}
                 style={{ fontFamily: serif, fontStyle: "italic" }}
               >
                 worthwhile together.
@@ -169,9 +170,9 @@ export function Footer() {
         >
           <div className={liveSocials.length ? "col-span-2 lg:col-span-3 lg:pr-8" : "col-span-2 lg:col-span-3 lg:pr-8"}>
             <p className="max-w-[24rem] text-[clamp(1.15rem,1.5vw,1.5rem)] leading-[1.4] tracking-[-0.015em] text-white/80">
-              {site.description}{" "}
+              Grow2Gether is my independent freelance brand for custom websites, online shops and web apps that help businesses grow.{" "}
               <em className="text-white" style={{ fontFamily: serif }}>
-                Designed and built by Sumit.
+                Designed and developed by Sumit.
               </em>
             </p>
           </div>

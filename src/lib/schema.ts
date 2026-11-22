@@ -2,7 +2,7 @@ import { contact } from "@/data/contact";
 import { projects } from "@/data/projects";
 import { servicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
-import { projectSlug } from "@/lib/projects";
+import { projectSlug, publicProjects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 
 type Faq = { question: string; answer: string };
@@ -37,7 +37,12 @@ export function organizationSchema() {
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
     ],
-    founder: { "@type": "Person", name: "Sumit", jobTitle: "Founder" },
+    founder: {
+      "@type": "Person",
+      name: "Sumit",
+      jobTitle: "Founder",
+      description: "Founder and freelance web developer behind grow2gether.",
+    },
     knowsAbout: [
       "Web design",
       "Website development",
@@ -161,8 +166,8 @@ export function worksSchema() {
   return {
     "@type": "ItemList",
     name: `Selected work by ${site.name}`,
-    numberOfItems: projects.length,
-    itemListElement: projects.map((project, index) => ({
+    numberOfItems: publicProjects.length,
+    itemListElement: publicProjects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
@@ -192,6 +197,7 @@ export function creativeWorkSchema(project: (typeof projects)[number]) {
     ...(project.url ? { sameAs: project.url } : {}),
     ...(project.preview ? { image: absoluteUrl(project.preview.src) } : {}),
     creator: { "@id": ORG_ID },
+    inLanguage: "en-IN",
   };
 }
 

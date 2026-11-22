@@ -2,21 +2,21 @@ import studioImage from "@/assets/about-studio.jpg";
 
 export const about = {
   eyebrow: "What drives us",
-  title: "Individual websites, shops and apps.",
+  title: "I'm Sumit — the developer behind Grow2Gether.",
   image: {
     src: studioImage.src,
-    alt: "The founders of grow2gether",
+    alt: "Sumit, founder of grow2gether",
   },
   panels: [
     {
       label: "Who we are",
-      heading: "A team that builds with you, not past you.",
-      body: "We develop individual websites, shops and apps. We set the work on quality and personal cooperation, so the result looks excellent and your business moves forward.",
+      heading: "I build modern websites, online shops, web applications and automation solutions for businesses.",
+      body: "Through Grow2Gether, I work directly with clients to turn ideas into practical, reliable digital solutions. From frontend design to backend development, I handle projects with a focus on clean code, quality, performance and user experience. Grow2Gether is my independent freelance brand — where I showcase my work, offer digital services and collaborate directly with businesses to bring their ideas to life.",
     },
     {
       label: "How we work",
       heading: "Direct, from the first conversation.",
-      body: "You write to the founders directly. No project manager in between. A project is only finished when you are satisfied with the agreed result.",
+      body: "From the first conversation through design, development and launch, I personally work on the project. No extra layers of communication. You write to me directly, and the work is finished when you are satisfied with the agreed result.",
     },
     {
       label: "How we price",

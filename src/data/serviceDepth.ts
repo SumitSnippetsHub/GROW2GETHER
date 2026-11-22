@@ -349,8 +349,8 @@ export const serviceDepth: Record<string, Depth> = {
   "website-development-delhi": {
     problems: {
       heading: "A local search",
-      italic: "should still reach a real studio.",
-      intro: "People look for a website developer in India or Delhi-NCR, or for a team that can work with a company in the US or the UK. The work is the same call either way.",
+      italic: "should still reach a real developer.",
+      intro: "People look for a website developer in India or Delhi-NCR, or for someone who can work with a company in the US or the UK. The work is the same call either way.",
       items: [
         { title: "Based in India, Delhi-NCR", description: "That is home. There is no public office to visit and no invented second city." },
         { title: "The US, the UK, and elsewhere", description: "The scope and the price are written the same way. The call is Google Meet, phone, or WhatsApp." },

@@ -3,10 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useBooking } from "@/components/booking/BookingProvider";
+import { BloomCta } from "@/components/motion/BloomCta";
 import type { DetailPage } from "@/data/detailPages";
 import { site } from "@/data/site";
-import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -65,16 +64,10 @@ export function ServiceStory({
   projects?: StoryLink[];
   siblings?: StoryLink[];
 }) {
-  const booking = useBooking();
   const [open, setOpen] = useState(0);
   const index = siblings.findIndex((link) => link.href === item.path);
   const prev = siblings.length ? siblings[(index - 1 + siblings.length) % siblings.length] : undefined;
   const next = siblings.length ? siblings[(index + 1) % siblings.length] : undefined;
-
-  const book = () => {
-    track("cta_click", { location: "service" });
-    booking?.openBooking();
-  };
 
   return (
     <article className="bg-white text-[#111]" style={{ fontFamily: jost }}>
@@ -101,14 +94,7 @@ export function ServiceStory({
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={book}
-            className="mt-10 inline-flex items-center gap-[clamp(1.5rem,2.6vw,2.75rem)] rounded-[11px] bg-[#111] py-[clamp(0.8rem,1.05vw,1rem)] pl-[clamp(1.05rem,1.35vw,1.35rem)] pr-[clamp(0.95rem,1.2vw,1.15rem)] text-[clamp(0.95rem,1.1vw,1.1rem)] font-medium text-white transition-colors duration-300 hover:bg-black"
-          >
-            {item.cta.button}
-            <ArrowUpRight className="size-[1.05rem]" strokeWidth={2} />
-          </button>
+          <BloomCta className="mt-10 text-[clamp(0.95rem,1.1vw,1.1rem)]" />
           <p className="mt-3 text-[0.95rem] text-[#555]">{item.cta.text}</p>
         </div>
       </header>
