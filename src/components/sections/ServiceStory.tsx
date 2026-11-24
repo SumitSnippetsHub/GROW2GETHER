@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { BloomCta } from "@/components/motion/BloomCta";
 import type { DetailPage } from "@/data/detailPages";
 import { site } from "@/data/site";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -82,7 +83,7 @@ export function ServiceStory({
             {item.title}
           </h1>
           <p
-            className="mt-4 max-w-[22ch] pr-[0.06em] font-normal italic tracking-[-0.03em] text-[#111]"
+            className={`mt-4 max-w-[22ch] ${logoItalicClass}`}
             style={{ fontFamily: serif, fontSize: "clamp(1.8rem, 3.4vw, 3rem)", lineHeight: 1.05 }}
           >
             {item.tagline}
@@ -103,7 +104,7 @@ export function ServiceStory({
         <section className="mx-auto w-full px-5 py-16 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:px-0">
           <h2 className="max-w-[18ch] font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)", lineHeight: 0.98 }}>
             {item.problems.heading}
-            <span className="mt-1 block pr-[0.05em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               {item.problems.italic}
             </span>
           </h2>
@@ -129,7 +130,7 @@ export function ServiceStory({
         <section className="mx-auto w-full px-5 py-16 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:px-0">
           <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)", lineHeight: 0.98 }}>
             {item.title}
-            <span className="mt-1 block pr-[0.05em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               what it covers.
             </span>
           </h2>
@@ -156,7 +157,7 @@ export function ServiceStory({
       <section className="mx-auto w-full px-5 py-16 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:px-0">
         <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)", lineHeight: 0.98 }}>
           What’s included
-          <span className="mt-1 block pr-[0.05em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+          <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
             in this work.
           </span>
         </h2>
@@ -182,7 +183,7 @@ export function ServiceStory({
             <div>
               <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.4rem)", lineHeight: 0.98 }}>
                 {item.caution.heading}
-                <span className="mt-1 block font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+                <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
                   {item.caution.italic}
                 </span>
               </h2>
@@ -205,7 +206,7 @@ export function ServiceStory({
           <div className="mx-auto w-full px-5 py-16 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:px-0">
             <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)", lineHeight: 0.98 }}>
               Packages
-              <span className="mt-1 block font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+              <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
                 for a website.
               </span>
             </h2>
@@ -243,7 +244,7 @@ export function ServiceStory({
         <div className="mx-auto grid w-full gap-12 px-5 py-16 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:grid-cols-[0.8fr_1.2fr] lg:px-0">
           <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4vw, 3.4rem)", lineHeight: 0.98 }}>
             How it
-            <span className="block font-normal italic" style={{ fontFamily: serif }}>
+            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               starts.
             </span>
           </h2>
@@ -339,7 +340,7 @@ export function ServiceStory({
           <div className="mx-auto w-full px-5 sm:px-[3.4vw] lg:w-[84.5vw] lg:max-w-[1240px] lg:px-0">
             <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 4rem)", lineHeight: 0.95 }}>
               Questions,
-              <span className="block font-normal italic" style={{ fontFamily: serif }}>
+              <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
                 answered.
               </span>
             </h2>

@@ -279,7 +279,7 @@ export const tyagiAssociatesStudy: CaseStudyData = {
         "No client login, payments, CRM, or live blog articles. Six practices exist in data but stay hidden from the listing and sitemap. Unused scaffold UI (Radix/shadcn) is not the live interface and is not listed as the product stack.",
     },
   ],
-  relatedServiceSlugs: ["website-development", "web-design"],
+  relatedServiceSlugs: ["website-development", "ui-ux-design"],
   relatedProjectIds: ["04"],
   gallery: [
     { imageKey: "hero", figureClassName: "md:col-span-6", className: "aspect-[21/9] rounded-[18px] object-[center_28%]" },

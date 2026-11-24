@@ -5,6 +5,8 @@ export type ServicePage = DetailPage & {
   path: string;
   related: string[];
   projectIds: string[];
+  /** When false, the page stays for redirects/SEO but is not a public service card. */
+  listed?: boolean;
 };
 
 const cta = {
@@ -122,7 +124,7 @@ function page(
   related: string[],
   projectIds: string[],
   icon?: string,
-  extras?: Pick<ServicePage, "offerings" | "included" | "plans" | "plansNote" | "problems" | "caution">,
+  extras?: Pick<ServicePage, "offerings" | "included" | "plans" | "plansNote" | "problems" | "caution" | "listed">,
 ): ServicePage {
   const depth = serviceDepth[slug];
   return {
@@ -155,9 +157,9 @@ export const servicePages: ServicePage[] = [
     "website-development",
     "Website development",
     "A site that explains the business and gives people a clear next step.",
-    `Custom business websites, planned from a written scope and a fixed price. ${where}`,
+    `Custom business websites, shops and landing pages, planned from a written scope and a fixed price. ${where}`,
     [
-      "Website development here means the whole site: structure, design, build, the form or booking path, and a handover you can run. It is not a theme with the logo swapped.",
+      "Website development here means the whole site: structure, design, build, a shop when you sell online, the form or booking path, and a handover you can run. It is not a theme with the logo swapped.",
       `The page is planned around the enquiry you want. A law firm, a shop and a B2B platform do not need the same pages, so the scope is written down before the price. ${where}`,
     ],
     [
@@ -166,7 +168,7 @@ export const servicePages: ServicePage[] = [
       { title: "Handover", description: "You get the live site and a briefing so the team can update it." },
     ],
     ["Next.js", "React", "Astro", "Vercel"],
-    ["Companies replacing an outdated site", "Teams that need a clear enquiry path"],
+    ["Companies replacing an outdated site", "Teams that need a clear enquiry path", "Brands moving WhatsApp orders onto a shop"],
     ["A live website", "A scope and price agreed first", "A handover"],
     [
       {
@@ -181,26 +183,51 @@ export const servicePages: ServicePage[] = [
         question: "Are the package prices final?",
         answer: "They are a starting point for that page count and that list. Extra functionality is an extra charge. You still receive a written scope before the work starts.",
       },
+      {
+        question: "Is design included in a website build?",
+        answer: "Yes. Layout, type, color and the next step are part of the same website scope. A design-only job is quoted separately.",
+      },
+      {
+        question: "Do you also build online shops?",
+        answer: "Yes, when selling is part of the brief: catalogue, product pages and a checkout path. Shopify is used when the catalogue fits Shopify. A custom shop is scoped here when it does not.",
+      },
+      {
+        question: "Do you design for phone, tablet and desktop?",
+        answer: "Yes. The phone screen is designed with the desktop, not added at the end.",
+      },
     ],
     {
       title: "Website Development in India, Delhi-NCR",
-      description: "Custom business websites by grow2gether. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Website packages from ₹15,000. Scope agreed before we start.",
-      keywords: ["website development India", "website development Delhi-NCR", "website development for US companies", "website development for UK companies", "custom business website"],
+      description:
+        "Custom websites, web design and online shops by grow2gether. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Website packages from ₹15,000. Scope agreed before we start.",
+      keywords: [
+        "website development India",
+        "website development Delhi-NCR",
+        "web design services India",
+        "ecommerce website development India",
+        "website development for US companies",
+        "website development for UK companies",
+        "custom business website",
+      ],
     },
-    ["web-design", "nextjs-development", "website-redesign"],
-    ["04", "05", "10"],
+    ["website-redesign", "shopify-development", "ui-ux-design"],
+    ["04", "05", "03", "10"],
     "Globe2",
     {
       offerings: [
         { title: "Custom website design and development", description: "The site is designed and built for this company. Layout, pages and the enquiry path are in one scope, not a theme with the logo swapped." },
+        { title: "Web design", description: "Type, color, layout and the next step, designed for this company. Phone, tablet and desktop are part of the same design, not a later shrink." },
         { title: "Corporate websites", description: "A company site that explains the offer, the proof and the next step. Practices, studios and product companies do not share one page structure." },
         { title: "Landing pages", description: "One page for one offer: what it is, why it is credible, and a single way to enquire, book or buy." },
+        { title: "Online shops", description: "Catalogue, product pages and a checkout path when you sell online. Payments, delivery rules and inventory are included only when they are in the written scope." },
+        { title: "Shopify or a custom shop", description: "Shopify fits a catalogue Shopify can hold — that work also has its own Shopify page. A custom shop is scoped here when the order path does not fit a theme." },
         { title: "Responsive build", description: "Phone, tablet and desktop are part of the same design. The small screen is checked while the page is made, not after launch." },
         { title: "Enquiry path", description: "Call, form, booking or WhatsApp is placed where the visitor is ready. The path is named in the scope." },
         { title: "Handover", description: "You get the live site and a briefing so the team can update it. Maintenance is available afterwards if you want it." },
       ],
       included: [
         { title: "A written scope", description: "Pages, functions and content are listed before the price. Extra work is quoted separately." },
+        { title: "Typography and color", description: "Type and color follow this brand and the job of the page: what should be read first, and what should stay quiet." },
         { title: "Clean code", description: "The site is built to stay readable and to load without a pile of unused plugins. The stack is Next.js, React or Astro, chosen for the project." },
         { title: "Search-ready structure", description: "Each page has a title, a description, a canonical address and structured data where it applies. That is part of the build, not a later add-on." },
         { title: "Mobile-first layout", description: "The first screen on a phone carries the offer and the next step. Google reads the mobile page, so that layout is not optional." },
@@ -245,6 +272,7 @@ export const servicePages: ServicePage[] = [
     ["06", "08"],
     "PenTool",
     {
+      listed: false,
       offerings: [
         { title: "UI/UX design", description: "We look at who the site is for and what they should do next, then design the interface and the path that fits that audience. Flows and screens for apps also have their own page." },
         { title: "Custom website design", description: "A site designed for this company, not picked from a theme gallery. Type, layout and the enquiry path are decided for the offer." },
@@ -296,6 +324,7 @@ export const servicePages: ServicePage[] = [
     ["03", "07"],
     "Blocks",
     {
+      listed: false,
       offerings: [
         { title: "Catalogue and product pages", description: "Products are grouped the way customers look for them. Each product page says what it is, what it costs, and how to order." },
         { title: "Checkout path", description: "The steps from product to order are designed. Payments, delivery rules and inventory are included only when they are in the written scope." },
@@ -318,7 +347,7 @@ export const servicePages: ServicePage[] = [
     "Shopify stores: theme setup, collections, product structure, payments and the apps the shop actually needs.",
     [
       "Shopify development is for brands whose catalogue, checkout and apps fit Shopify. We set up the store, the collections and the theme so it does not look like the demo.",
-      "If the shop needs custom account logic or a workflow Shopify cannot hold, that belongs on the e-commerce page instead. We say so before the build.",
+      "If the shop needs custom account logic or a workflow Shopify cannot hold, that belongs on the website development page instead. We say so before the build.",
     ],
     [
       { title: "Theme setup", description: "The storefront is adjusted to the brand, not left on the default theme." },
@@ -339,7 +368,7 @@ export const servicePages: ServicePage[] = [
       description: "Shopify setup by grow2gether: theme, collections, products and payments. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Scoped before we start.",
       keywords: ["Shopify development India", "Shopify store Delhi-NCR", "Shopify expert for UK brands", "Shopify theme setup"],
     },
-    ["ecommerce-development", "website-maintenance"],
+    ["website-development", "website-maintenance"],
     ["03", "07"],
     "Blocks",
     {
@@ -348,7 +377,7 @@ export const servicePages: ServicePage[] = [
         { title: "Collections and product fields", description: "Collections and fields match how people shop: by type, by occasion, or by the way your catalogue is already organised." },
         { title: "Payments", description: "A payment method is connected when it is in the scope. Shopify subscription fees and payment fees stay with Shopify. They are named, not hidden in the build price." },
         { title: "Apps only when needed", description: "An app is added for a real job. A long list of unused apps is not a plan." },
-        { title: "When Shopify is the wrong base", description: "If the shop needs account logic or a workflow Shopify cannot hold, we say so before the build and scope a custom shop instead." },
+        { title: "When Shopify is the wrong base", description: "If the shop needs account logic or a workflow Shopify cannot hold, we say so before the build and scope a custom shop on the website development page instead." },
       ],
       included: [
         { title: "A store you can run", description: "After handover you can add products and edit collections. We show you that once." },
@@ -380,13 +409,17 @@ export const servicePages: ServicePage[] = [
         question: "Is a web app the same as a website?",
         answer: "No. A website explains and collects enquiries. A web app is software people log into and use.",
       },
+      {
+        question: "Do you build mobile apps?",
+        answer: "Yes. Installed apps for iOS and Android are a separate service. This page is software in the browser.",
+      },
     ],
     {
       title: "Web Application Development in India",
       description: "Custom web apps by grow2gether: accounts, workflows and dashboards. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Scope and fixed price before we start.",
       keywords: ["web application development India", "web app development Delhi-NCR", "custom web app for US teams", "browser software development"],
     },
-    ["custom-software-development", "nextjs-development", "website-development"],
+    ["mobile-app-development", "custom-software-development", "ui-ux-design"],
     ["01", "02"],
     "Smartphone",
     {
@@ -402,6 +435,68 @@ export const servicePages: ServicePage[] = [
         { title: "Clean application code", description: "Built with Next.js and React unless the scope says otherwise. The code is meant to be continued, not thrown away after launch." },
         { title: "Phone layout where the task happens on a phone", description: "If people use the app on a phone, that screen is designed. A desktop-only tool is only desktop when the scope says so." },
         { title: "A fixed price for version one", description: "Individual work starts from ₹5,900. An application is priced from its scope, not from that floor." },
+      ],
+    },
+  ),
+  page(
+    "mobile-app-development",
+    "Mobile apps",
+    "An app for the phone, scoped around the task people open it to finish.",
+    `iOS and Android apps, planned from a written scope and a fixed price. ${where}`,
+    [
+      "A mobile app is for work that has to live on the phone: a booking tool, a client area, or a product people use away from a desk. The first step is the task, not a feature list copied from an app store template.",
+      "The way it is built is written in the scope. A web app in the browser is a different service. Extra screens after version one are quoted separately.",
+    ],
+    [
+      { title: "iOS and Android", description: "The app is planned for the phones people actually use." },
+      { title: "The task on a small screen", description: "Screens follow the job a thumb can finish, not a shrunk desktop layout." },
+      { title: "A first release", description: "The scope names what is in version one and what is later." },
+    ],
+    ["iOS", "Android"],
+    ["Teams that need an installed app", "Products that have outgrown a mobile website"],
+    ["A working mobile app", "A written scope", "A handover"],
+    [
+      {
+        question: "Is a mobile app the same as a responsive website?",
+        answer: "No. A website in a phone browser is still a website. A mobile app is installed and used as an app.",
+      },
+      {
+        question: "Do you publish to the App Store and Play Store?",
+        answer: "When store listing is in the scope. Apple and Google fees stay with those stores. They are named, not hidden in the build price.",
+      },
+      {
+        question: "Do you only build native apps?",
+        answer: "The approach is chosen for the product. Native, a shared codebase, or a web app that belongs on the web application page — that choice is in the first conversation.",
+      },
+    ],
+    {
+      title: "Mobile App Development in India",
+      description:
+        "iOS and Android apps by grow2gether, scoped around the task and priced before we start. Based in India, Delhi-NCR. Serving the US, UK and worldwide.",
+      keywords: [
+        "mobile app development India",
+        "iOS app development Delhi-NCR",
+        "Android app development",
+        "mobile apps for US companies",
+        "mobile apps for UK companies",
+      ],
+    },
+    ["web-application-development", "ui-ux-design", "custom-software-development"],
+    [],
+    "Smartphone",
+    {
+      offerings: [
+        { title: "iOS and Android", description: "The app is planned for the phones the audience already uses. Store listing is included only when it is in the written scope." },
+        { title: "The task on a small screen", description: "Screens follow the job: book, check, approve, or buy. They are designed for a thumb, not copied from a desktop layout." },
+        { title: "Accounts when needed", description: "Sign-in and permissions when the product needs them. Who can see what is named in the scope." },
+        { title: "A first release", description: "Version one is the workflow you need live. Later screens are listed as later, so the price does not drift." },
+        { title: "Handover", description: "The team gets the app and a briefing of how to use what was built. A website or a browser app is a separate service when you also need one." },
+      ],
+      included: [
+        { title: "The workflow, written down", description: "The repeated task is described before the screens are built." },
+        { title: "A named approach", description: "How the app is built is in the scope. We do not pick a stack after the price is agreed." },
+        { title: "Store fees named", description: "Apple and Google charges stay with those stores when a listing is in the work." },
+        { title: "A fixed price for version one", description: "Individual work starts from ₹5,900. An app is priced from its scope, not from that floor." },
       ],
     },
   ),
@@ -527,7 +622,7 @@ export const servicePages: ServicePage[] = [
       description: "Redesign a business website that no longer matches the company: messaging, journey, phone layout and the next step. WordPress when it still fits. Based in India, Delhi-NCR. Serving the US, UK and worldwide.",
       keywords: ["website redesign India", "website modernization", "WordPress website redesign", "website redesign Delhi-NCR", "website redesign for US companies", "website redesign for UK companies"],
     },
-    ["web-design", "website-development", "ui-ux-design"],
+    ["website-development", "ui-ux-design"],
     ["08", "06"],
     "PenTool",
     {
@@ -621,7 +716,7 @@ export const servicePages: ServicePage[] = [
       description: "AI workflows, internal assistants and business automation that connect the tools you already use. Human approval before sensitive writes. Based in India, Delhi-NCR. Serving the US, UK and worldwide.",
       keywords: ["AI automation India", "AI workflow automation", "internal AI assistant", "business process automation Delhi-NCR", "AI agents for business", "document processing automation"],
     },
-    ["custom-software-development", "ecommerce-development"],
+    ["custom-software-development", "website-development"],
     ["01", "02", "09"],
     "Workflow",
     {
@@ -649,7 +744,7 @@ export const servicePages: ServicePage[] = [
     "Flows and screens for a site or app, checked against the task.",
     "User flows, page structure and interface design for websites and web apps.",
     [
-      "UI/UX work is the flows and screens: what the person is trying to do, the steps, and the interface. Visual design for a marketing site also lives on the web design page.",
+      "UI/UX work is the flows and screens: what the person is trying to do, the steps, and the interface. Visual design for a marketing site also lives on the website development page.",
       "Research here means the conversations and examples we have, not a claimed lab study. We do not invent user-research statistics.",
     ],
     [
@@ -671,7 +766,7 @@ export const servicePages: ServicePage[] = [
       description: "UI and UX design by grow2gether: flows and screens for websites and web apps. Based in India, Delhi-NCR. Serving the US, UK and worldwide.",
       keywords: ["UI UX design India", "UI UX designer Delhi-NCR", "interface design for US products", "UX design for web apps"],
     },
-    ["web-design", "web-application-development", "website-redesign"],
+    ["website-development", "web-application-development", "website-redesign"],
     ["06", "08", "01"],
     "PenTool",
     {
@@ -679,7 +774,7 @@ export const servicePages: ServicePage[] = [
         { title: "Audience and the next step", description: "The work starts from who uses it and what they are trying to finish. We use your audience, the current product and the task. We do not invent research statistics." },
         { title: "Flows", description: "The steps from arrival to the completed task are drawn before the visual design." },
         { title: "Screens", description: "Key screens are designed for that task, including the empty and error states that matter." },
-        { title: "Websites and web apps", description: "A marketing site and a signed-in product are different jobs. Visual design for a marketing site also lives on the web design page." },
+        { title: "Websites and web apps", description: "A marketing site and a signed-in product are different jobs. Visual design for a marketing site also lives on the website development page." },
         { title: "A design the build can follow", description: "The screens are specific enough to build. They are not a mood board with no steps." },
       ],
       included: [
@@ -722,10 +817,11 @@ export const servicePages: ServicePage[] = [
       description: "grow2gether builds business websites from India, Delhi-NCR, for clients in India, the US, UK and worldwide. Fixed price, free 30-minute call.",
       keywords: ["website development company India", "website developer Delhi-NCR", "website development for US businesses", "website development for UK businesses"],
     },
-    ["website-development", "web-design"],
+    ["website-development", "website-redesign"],
     ["04", "05", "06", "07"],
     "Globe2",
     {
+      listed: false,
       offerings: [
         { title: "The same website service", description: "Structure, design, build, the enquiry path and a handover. This page is the same work, for people searching from India, Delhi-NCR, the US or the UK." },
         { title: "Clients in India", description: "Delhi-NCR is home. Businesses elsewhere in India book the same call." },
@@ -741,5 +837,7 @@ export const servicePages: ServicePage[] = [
     },
   ),
 ];
+
+export const listedServicePages = servicePages.filter((page) => page.listed !== false);
 
 export const getServicePage = (slug: string) => servicePages.find((page) => page.slug === slug);

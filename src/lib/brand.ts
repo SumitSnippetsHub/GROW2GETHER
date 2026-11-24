@@ -7,3 +7,6 @@ export const logoGradient =
 
 export const logoGradientClass =
   "bg-[linear-gradient(92deg,#0060e0_0%,#0090fc_32%,#00c89a_68%,#4ede90_100%)] bg-clip-text text-transparent";
+
+/** Display italics: same logo gradient as the intro, sized to the text so the full range shows. */
+export const logoItalicClass = `${logoGradientClass} w-max max-w-full pr-[0.05em] font-normal italic tracking-[-0.03em]`;

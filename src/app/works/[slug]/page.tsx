@@ -25,11 +25,11 @@ import { pageMetadata } from "@/lib/seo";
 const relatedServices: Record<string, string[]> = {
   "01": ["web-application-development", "custom-software-development"],
   "02": ["web-application-development", "business-automation"],
-  "03": ["ecommerce-development", "web-application-development", "custom-software-development", "ui-ux-design"],
-  "04": ["website-development", "website-development-delhi"],
-  "05": ["website-development", "web-design"],
-  "06": ["ecommerce-development", "web-application-development", "custom-software-development", "ui-ux-design"],
-  "07": ["ecommerce-development", "shopify-development"],
+  "03": ["website-development", "web-application-development", "custom-software-development", "ui-ux-design"],
+  "04": ["website-development"],
+  "05": ["website-development", "ui-ux-design"],
+  "06": ["website-development", "web-application-development", "custom-software-development", "ui-ux-design"],
+  "07": ["website-development", "shopify-development"],
   "08": ["website-redesign", "ui-ux-design"],
   "09": ["custom-software-development", "business-automation"],
   "10": ["nextjs-development", "website-development"],
@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const services = (relatedServices[project.id] ?? [])
     .map((id) => getServicePage(id))
-    .filter((item) => item !== undefined)
+    .filter((item) => item !== undefined && item.listed !== false)
     .map((item) => ({ title: item.title, href: item.path }));
   const credit = project.role?.[0];
 

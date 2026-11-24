@@ -4,6 +4,7 @@ import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { publicTestimonials as testimonials, testimonialsIntro } from "@/data/testimonials";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { Testimonial } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -333,7 +334,7 @@ export function Testimonials() {
         >
           <span className="block">{top}</span>
           {bottom ? (
-            <span className="block pr-[0.06em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif, lineHeight: 1.02 }}>
+            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif, lineHeight: 1.02 }}>
               {bottom}
             </span>
           ) : null}

@@ -6,9 +6,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/services/websites", destination: "/website-development", permanent: true },
-      { source: "/services/shops", destination: "/ecommerce-development", permanent: true },
+      { source: "/services/shops", destination: "/website-development", permanent: true },
       { source: "/services/apps", destination: "/web-application-development", permanent: true },
       { source: "/services/automations", destination: "/business-automation", permanent: true },
+      { source: "/web-design", destination: "/website-development", permanent: true },
+      { source: "/ecommerce-development", destination: "/website-development", permanent: true },
+      { source: "/website-development-delhi", destination: "/website-development", permanent: true },
     ];
   },
   // Existing components are formatted as long lines. Prettier is still available

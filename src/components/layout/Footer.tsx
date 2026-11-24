@@ -11,16 +11,16 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { useBooking } from "@/components/booking/BookingProvider";
 import { DotField } from "@/components/motion/DotField";
 import { contact } from "@/data/contact";
-import { servicePages } from "@/data/servicePages";
+import { listedServicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
 import { social } from "@/data/social";
 import { track } from "@/lib/analytics";
-import { logoGradientClass } from "@/lib/brand";
+import { logoItalicClass } from "@/lib/brand";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
 const serif = "var(--font-instrument), Georgia, 'Times New Roman', serif";
 
-const services = servicePages.filter((page) => page.slug !== "website-development-delhi");
+const services = listedServicePages;
 const FIELD_COLORS = ["#0060e0", "#0090fc", "#00c89a", "#4ede90"];
 const FIELD_MASK = "radial-gradient(closest-side, #000 35%, rgba(0,0,0,0.6) 62%, transparent 100%)";
 const liveSocials = social.filter((item) => !item.isPlaceholder && item.href !== "#");
@@ -141,8 +141,8 @@ export function Footer() {
             >
               <span className="block">Let&apos;s build something</span>
               <span
-                className={`block ${logoGradientClass} pb-[0.08em] font-normal tracking-[-0.03em]`}
-                style={{ fontFamily: serif, fontStyle: "italic" }}
+                className={`block pb-[0.08em] ${logoItalicClass}`}
+                style={{ fontFamily: serif }}
               >
                 worthwhile together.
               </span>
@@ -171,7 +171,7 @@ export function Footer() {
           <div className={liveSocials.length ? "col-span-2 lg:col-span-3 lg:pr-8" : "col-span-2 lg:col-span-3 lg:pr-8"}>
             <p className="max-w-[24rem] text-[clamp(1.15rem,1.5vw,1.5rem)] leading-[1.4] tracking-[-0.015em] text-white/80">
               Grow2Gether is my independent freelance brand for custom websites, online shops and web apps that help businesses grow.{" "}
-              <em className="text-white" style={{ fontFamily: serif }}>
+              <em className={logoItalicClass} style={{ fontFamily: serif }}>
                 Designed and developed by Sumit.
               </em>
             </p>

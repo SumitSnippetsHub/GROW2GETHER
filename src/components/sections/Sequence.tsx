@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { sequence, sequenceIntro, type SequenceStep, type SequenceTone } from "@/data/sequence";
 import { useCanPin } from "@/hooks/use-can-pin";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -263,7 +264,7 @@ export function Sequence() {
             style={{ fontSize: "clamp(3rem, 5.5vw, 5.8rem)", lineHeight: 0.98 }}
           >
             <span className="block">{sequenceIntro.titleTop}</span>
-            <span className="block pr-[0.05em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif, lineHeight: 1.08 }}>
+            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif, lineHeight: 1.08 }}>
               {sequenceIntro.titleBottom}
             </span>
           </h2>

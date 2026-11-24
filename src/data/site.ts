@@ -12,6 +12,8 @@ export const site = {
   description:
     "Grow2Gether is my independent freelance brand for custom websites, online shops and web apps that help businesses grow. Designed and developed by Sumit.",
   locale: "en_IN",
+  /** Last editorial pass over public pages. Sitemap lastmod when a URL has no stronger date. */
+  contentUpdated: "2026-11-24",
   location: {
     city: "New Delhi",
     region: "Delhi-NCR",

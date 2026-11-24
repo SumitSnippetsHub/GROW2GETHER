@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { articles } from "@/data/articles";
+import { publishedArticles } from "@/data/articles";
 import { projects } from "@/data/projects";
-import { servicePages } from "@/data/servicePages";
+import { products } from "@/data/products";
+import { listedServicePages, servicePages } from "@/data/servicePages";
 import { hiddenWorkPaths, projectSlug, publicProjects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -59,11 +60,11 @@ describe("hidden portfolio projects", () => {
     const expected = [
       "/",
       "/services",
-      ...servicePages.map((service) => service.path),
+      ...listedServicePages.map((service) => service.path),
       "/works",
       ...publicProjects.map((project) => `/works/${projectSlug(project.title)}`),
       "/blog",
-      ...articles.filter((article) => article.published).map((article) => `/blog/${article.slug}`),
+      ...publishedArticles.map((article) => `/blog/${article.slug}`),
       "/products",
       "/about",
       "/contact",
@@ -72,5 +73,46 @@ describe("hidden portfolio projects", () => {
     ].map((path) => absoluteUrl(path));
 
     expect(urls).toEqual([...new Set(expected)]);
+  });
+
+  it("omits folded website services from listings and the sitemap", () => {
+    const unlisted = ["web-design", "ecommerce-development", "website-development-delhi"] as const;
+    const urls = sitemap().map((entry) => entry.url);
+    for (const slug of unlisted) {
+      const page = servicePages.find((item) => item.slug === slug);
+      expect(page?.listed).toBe(false);
+      expect(listedServicePages.some((item) => item.slug === slug)).toBe(false);
+      expect(urls).not.toContain(absoluteUrl(`/${slug}`));
+    }
+  });
+
+  it("keeps the sitemap to canonical indexable URLs with stable lastmod", () => {
+    const entries = sitemap();
+    const urls = entries.map((entry) => entry.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls.every((url) => url.startsWith("https://www.grow2gether.in"))).toBe(true);
+    expect(urls.some((url) => url.includes("#"))).toBe(false);
+
+    for (const product of products) {
+      expect(urls).not.toContain(absoluteUrl(`/products/${product.slug}`));
+    }
+
+    const home = entries.find((entry) => entry.url === absoluteUrl("/"));
+    expect(home?.lastModified).toEqual(new Date("2026-11-24T00:00:00.000Z"));
+
+    const cost = entries.find((entry) => entry.url === absoluteUrl("/blog/website-cost-india"));
+    expect(cost?.lastModified).toEqual(new Date("2026-11-18T00:00:00.000Z"));
+    expect(cost?.images).toBeUndefined();
+
+    const services = entries.find((entry) => entry.url === absoluteUrl("/services"));
+    expect(services?.images?.length).toBeGreaterThan(0);
+    expect(services?.images?.every((src) => src.startsWith("https://www.grow2gether.in/services/"))).toBe(true);
+
+    const works = entries.find((entry) => entry.url === absoluteUrl("/works"));
+    expect(works?.images?.length).toBe(publicProjects.length);
+
+    const blog = entries.find((entry) => entry.url === absoluteUrl("/blog"));
+    expect(blog?.priority).toBe(0.8);
+    expect(blog?.images?.length).toBe(publishedArticles.length);
   });
 });

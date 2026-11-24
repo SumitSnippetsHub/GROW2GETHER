@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { solutions, solutionsIntro, type Solution, type SolutionTone } from "@/data/solutions";
 import { ToolIcon } from "@/components/sections/solutions/ToolIcon";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -145,7 +146,7 @@ export function Solutions() {
             style={{ fontSize: "clamp(2.8rem, 6vw, 6.5rem)", lineHeight: 0.98 }}
           >
             <span className="block">{solutionsIntro.titleTop}</span>
-            <span className="block pr-[0.05em] font-normal italic tracking-[-0.035em]" style={{ fontFamily: serif }}>
+            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               {solutionsIntro.titleBottom}
             </span>
           </h2>

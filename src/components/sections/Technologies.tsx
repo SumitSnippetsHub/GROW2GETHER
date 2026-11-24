@@ -14,6 +14,7 @@ import {
   technologySpotlight,
   technologyStack,
 } from "@/data/technologies";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -177,7 +178,7 @@ export function Technologies() {
             >
               <span className="block">{technologiesIntro.titleTop}</span>
               <span
-                className="block pr-[0.05em] font-normal italic tracking-[-0.035em]"
+                className={`block ${logoItalicClass}`}
                 style={{ fontFamily: serif }}
               >
                 {technologiesIntro.titleBottom}

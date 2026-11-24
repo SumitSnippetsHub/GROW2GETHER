@@ -113,6 +113,25 @@ export const serviceDepth: Record<string, Depth> = {
       points: ["The task people repeat", "Who is allowed to see it", "What is in the first release", "What is later", "How the team is shown the result"],
     },
   },
+  "mobile-app-development": {
+    problems: {
+      heading: "The job is on the phone",
+      italic: "and the site is not enough.",
+      intro: "People need something they can open without a browser tab: a booking, a client area, or a product they use away from a desk.",
+      items: [
+        { title: "The website was asked to be the app", description: "A responsive page is still a website. It is not an installed app." },
+        { title: "Screens were copied from desktop", description: "The task does not fit a thumb. Buttons sit under a large image." },
+        { title: "Version one tries to be every screen", description: "The first release never ships because every later idea is in it." },
+        { title: "Store listing was assumed", description: "Apple and Google fees and review are separate work. They should be in the scope or left out on purpose." },
+      ],
+    },
+    caution: {
+      heading: "An app store listing",
+      italic: "is not the product.",
+      intro: "A listing does not replace a named task, a first release, and a way the team can run what was built.",
+      points: ["The task people open the app to finish", "iOS, Android, or both", "What is in version one", "Whether store listing is in the work", "How the team is shown the result"],
+    },
+  },
   "custom-software-development": {
     problems: {
       heading: "The process does not",

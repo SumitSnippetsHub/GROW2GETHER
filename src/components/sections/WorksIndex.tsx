@@ -11,6 +11,7 @@ import { portfolioGroups } from "@/lib/attribution";
 import { projectSlug, publicProjects } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { whyIntro } from "@/data/whyUs";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -151,7 +152,7 @@ export function WorksIndex() {
             style={{ fontSize: "clamp(3.6rem, 11.2vw, 10rem)" }}
           >
             Our{" "}
-            <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <em className={logoItalicClass} style={{ fontFamily: serif }}>
               Works
             </em>
           </h1>
@@ -170,7 +171,7 @@ export function WorksIndex() {
               className="h-full w-full object-cover object-[center_18%]"
             />
           </span>{" "}
-          <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+          <em className={logoItalicClass} style={{ fontFamily: serif }}>
             {whyIntro.founder.name}
           </em>{" "}
           {workIntro.pageLeadAfter}

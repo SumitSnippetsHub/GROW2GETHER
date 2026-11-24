@@ -6,9 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { IntroBackdrop } from "@/components/motion/IntroBackdrop";
 import { serviceCovers } from "@/data/serviceCovers";
-import { servicePages } from "@/data/servicePages";
+import { listedServicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
 import { whyIntro } from "@/data/whyUs";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -20,7 +21,7 @@ export function ServicesIndex() {
   const filters = useMemo(() => {
     const cats = [
       ...new Set(
-        servicePages
+        listedServicePages
           .map((page) => serviceCovers[page.slug]?.category)
           .filter((category): category is string => Boolean(category)),
       ),
@@ -29,7 +30,9 @@ export function ServicesIndex() {
   }, []);
   const [active, setActive] = useState(ALL);
   const visible =
-    active === ALL ? servicePages : servicePages.filter((page) => serviceCovers[page.slug]?.category === active);
+    active === ALL
+      ? listedServicePages
+      : listedServicePages.filter((page) => serviceCovers[page.slug]?.category === active);
   const headerRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
@@ -81,7 +84,7 @@ export function ServicesIndex() {
             style={{ fontSize: "clamp(3.6rem, 11.2vw, 10rem)" }}
           >
             Our{" "}
-            <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <em className={logoItalicClass} style={{ fontFamily: serif }}>
               Services
             </em>
           </h1>
@@ -100,7 +103,7 @@ export function ServicesIndex() {
               className="h-full w-full object-cover object-[center_18%]"
             />
           </span>{" "}
-          <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+          <em className={logoItalicClass} style={{ fontFamily: serif }}>
             {whyIntro.founder.name}
           </em>{" "}
           before a fixed price.
@@ -136,7 +139,7 @@ export function ServicesIndex() {
         </div>
       </div>
 
-      <ul className="relative z-10 mx-auto grid w-[min(92vw,1240px)] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="service-cards relative z-10 mx-auto grid w-[min(92vw,1240px)] gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((page) => {
           const cover = serviceCovers[page.slug];
           return (
@@ -150,7 +153,12 @@ export function ServicesIndex() {
                         alt={cover.image.alt}
                         width={cover.image.width ?? 1920}
                         height={cover.image.height ?? 1080}
-                        className={`aspect-[16/10] w-full object-cover object-top transition-[filter,transform] duration-500 ${ease} group-hover:scale-[1.05] group-hover:blur-[10px]`}
+                        className={cn(
+                          `aspect-[16/10] w-full bg-white transition-[filter,transform] duration-500 ${ease} group-hover:blur-[10px]`,
+                          cover.fit === "contain"
+                            ? "object-contain object-center"
+                            : "object-cover object-top group-hover:scale-[1.05]",
+                        )}
                       />
                     ) : null}
                     <span

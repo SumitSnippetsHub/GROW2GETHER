@@ -1,7 +1,53 @@
 import type { ReactNode } from "react";
+import type { SimpleIcon } from "simple-icons";
+import {
+  siAstro,
+  siClaude,
+  siClaudecode,
+  siCloudinary,
+  siExpress,
+  siFramer,
+  siGit,
+  siGoogleanalytics,
+  siGooglemaps,
+  siGooglesheets,
+  siJavascript,
+  siLucide,
+  siMake,
+  siMongodb,
+  siMongoose,
+  siN8n,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siRailway,
+  siRazorpay,
+  siReact,
+  siRedux,
+  siResend,
+  siSharp,
+  siShopify,
+  siStripe,
+  siSupabase,
+  siTailwindcss,
+  siTanstack,
+  siTypescript,
+  siVercel,
+  siVite,
+  siWhatsapp,
+  siZod,
+} from "simple-icons";
 
 import type { CapabilityIcon, StackName } from "@/data/technologies";
 import { cn } from "@/lib/utils";
+
+function BrandIcon({ icon, className }: { icon: SimpleIcon; className?: string | undefined }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={cn("shrink-0", className)}>
+      <path fill={`#${icon.hex}`} d={icon.path} />
+    </svg>
+  );
+}
 
 function Mark({
   className,
@@ -33,241 +79,93 @@ const capabilityPaths: Record<CapabilityIcon, ReactNode> = {
   ),
 };
 
-const stackMarks: Record<StackName, ReactNode> = {
-  "Next.js": (
-    <>
-      <circle cx="12" cy="12" r="11.5" fill="#000" />
-      <path
-        d="M9 16.5V7.5l8 10.5M15.2 7.5v6"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </>
-  ),
-  React: (
-    <>
-      <circle cx="12" cy="12" r="2.2" fill="#61DAFB" />
-      <g fill="none" stroke="#61DAFB" strokeWidth="1.25">
-        <ellipse cx="12" cy="12" rx="10" ry="3.8" />
-        <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
-      </g>
-    </>
-  ),
-  TypeScript: (
-    <>
-      <rect width="24" height="24" rx="4" fill="#3178C6" />
-      <path
-        fill="#fff"
-        d="M11.5 9h-7v2h2.5v7.5h2V11h2.5V9zm3.5 3.3c.7-.5 1.6-.8 2.5-.8 1.4 0 2.3.7 2.3 1.8 0 1.2-.8 1.7-2.1 2.2l-.7.3c-.8.3-1.2.6-1.2 1.1 0 .6.5 1 1.4 1 .8 0 1.5-.3 2.1-.8v2.1c-.7.5-1.7.7-2.6.7-2 0-3-1-3-2.6 0-1.3.8-2 2.2-2.5l.7-.3c.7-.3 1.1-.6 1.1-1.1 0-.5-.4-.9-1.2-.9-.7 0-1.4.3-1.9.7v-2.2z"
-      />
-    </>
-  ),
-  JavaScript: (
-    <>
-      <rect width="24" height="24" rx="4" fill="#F7DF1E" />
-      <path
-        fill="#000"
-        d="M6 14.5c.3.7.8 1.2 1.7 1.2 1 0 1.5-.5 1.5-1.5v-6h2v6c0 2-1.3 2.9-3.2 2.9-1.7 0-2.8-.9-3.2-2.2l1.2-.4zm8.2.8c.6.8 1.5 1.2 2.5 1.2 1.1 0 1.8-.6 1.8-1.4 0-.9-.7-1.3-1.9-1.8l-.6-.2c-1.8-.7-3-1.6-3-3.3 0-1.7 1.3-3 3.3-3 1.4 0 2.5.5 3.2 1.6l-1.4 1c-.4-.6-1-1-1.8-1-.8 0-1.4.5-1.4 1.1 0 .7.5 1 1.6 1.5l.6.3c2.1.9 3.3 1.8 3.3 3.6 0 2-1.6 3.2-3.8 3.2-2.1 0-3.5-1-4.1-2.3l1.6-.8z"
-      />
-    </>
-  ),
-  "Node.js": (
-    <>
-      <path fill="#339933" d="M12 1.5l9.5 5.5v11L12 23.5 2.5 18V7L12 1.5zm0 3.2L5 8.7v7.6l7 4 7-4V8.7l-7-4z" />
-      <circle cx="12" cy="12.5" r="3.2" fill="#5FA04E" />
-    </>
-  ),
-  PostgreSQL: (
-    <path
-      fill="#336791"
-      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.8 14.5c-.8.8-1.9 1.2-3.3 1.2-1.1 0-2.2-.3-3-.9l.7-1.4c.7.5 1.5.8 2.3.8 1 0 1.7-.3 2.2-.8.5-.5.7-1.2.7-2v-.2c-.6.6-1.5 1-2.5 1-2.2 0-3.7-1.6-3.7-3.9 0-2.4 1.6-4.1 3.9-4.1 1.1 0 2 .4 2.5 1.1V7.5h1.7V14c0 1-.2 1.9-.8 2.5z"
-    />
-  ),
-  Git: (
-    <path
-      fill="#F05032"
-      d="M21.7 10.7 13.3 2.3c-.8-.8-2.2-.8-3 0L8.2 4.4l3.8 3.8c.6-.2 1.3 0 1.7.5.5.5.6 1.2.3 1.8l3.6 3.6c.6-.3 1.3-.2 1.8.3.7.7.7 1.8 0 2.5-.7.7-1.8.7-2.5 0-.5-.5-.6-1.2-.3-1.8l-3.4-3.4v4.5c.2.1.4.3.5.5.7.7.7 1.8 0 2.5-.7.7-1.8.7-2.5 0-.7-.7-.7-1.8 0-2.5.2-.2.4-.4.7-.5v-4.6c-.3-.1-.5-.3-.7-.5-.6-.6-.7-1.4-.3-2.1L7.1 5.5 2.3 10.3c-.8.8-.8 2.2 0 3l8.4 8.4c.8.8 2.2.8 3 0l8-8c.8-.8.8-2.2 0-3z"
-    />
-  ),
-  Astro: (
-    <>
-      <path
-        fill="#BC52EE"
-        d="M8.6 2.6c.2-.6.6-.9 1.1-.9h4.6c.5 0 .9.3 1.1.9l4.3 13.3c-1.6-.8-3.4-1.4-5.3-1.7L12.6 7.6c-.1-.4-.6-.4-.7 0l-1.9 6.6c-1.9.3-3.7.9-5.3 1.7L8.6 2.6Z"
-      />
-      <path
-        fill="#FF5D01"
-        d="M8.4 18.2c-.6 1.6-.2 3.3 1.5 4.3-.2-1.1.4-1.9 1.4-2 1.8-.2 2.9.6 3.3-1.5.1-.4 0-.8-.2-1.1-1.8.6-4.2.6-6 .3Z"
-      />
-    </>
-  ),
-  Shopify: (
-    <g transform="translate(1.2 1.2) scale(0.9)">
-      <path fill="#95BF47" d="M5.2 7.2 6.8 5.8h10.4l1.6 1.4 1.1 14H4.1l1.1-14Z" />
-      <path fill="#5E8E3E" d="M17.2 5.8 18.8 7.2 19.9 21.2h-3.6l.9-15.4Z" />
-      <path d="M9.2 7.2V6A2.8 2.8 0 0 1 14.8 6v1.2" fill="none" stroke="#5E8E3E" strokeWidth="1.5" strokeLinecap="round" />
-      <path
-        fill="#fff"
-        d="M12.1 16.8c-1.2 0-2.1-.5-2.5-.8l.6-1.6c.5.4 1.2.8 1.9.8.5 0 .8-.2.8-.5 0-.4-.4-.6-1.1-.9-.9-.4-1.7-1-1.7-2.1 0-1.3 1.1-2.3 2.8-2.3.9 0 1.6.2 2 .5l-.6 1.5c-.3-.2-.9-.4-1.5-.4-.5 0-.7.2-.7.5 0 .3.4.5 1.2.8 1 .5 1.7 1.1 1.7 2.1 0 1.4-1.1 2.4-2.9 2.4Z"
-      />
-    </g>
-  ),
-  Stripe: (
-    <path
-      fill="#635BFF"
-      d="M13.98 9.15c-2.17-.81-3.36-1.43-3.36-2.41 0-.83.68-1.3 1.9-1.3 2.23 0 4.52.86 6.09 1.63l.89-5.49C18.25.98 15.7 0 12.17 0 9.67 0 7.59.65 6.1 1.87 4.56 3.15 3.76 4.99 3.76 7.22c0 4.04 2.47 5.76 6.48 7.22 2.58.92 3.44 1.57 3.44 2.58 0 .98-.84 1.55-2.35 1.55-1.88 0-4.97-.92-6.99-2.11l-.9 5.56C5.18 22.99 8.39 24 11.71 24c2.64 0 4.85-.62 6.33-1.81 1.66-1.31 2.53-3.24 2.53-5.73 0-4.13-2.53-5.85-6.59-7.31Z"
-    />
-  ),
-  Supabase: (
-    <>
-      <path fill="#249361" d="M13.4 22.6c-.6.7-1.7.3-1.7-.6V14h8.6c1.6 0 2.4 1.8 1.4 3l-8.3 5.6Z" />
-      <path fill="#3ECF8E" d="M10.6 1.4c.6-.7 1.7-.3 1.7.6V10H3.7c-1.6 0-2.4-1.8-1.4-3L10.6 1.4Z" />
-      <path fill="#3ECF8E" d="M12.3 10h8c1.6 0 2.4 1.8 1.4 3l-8.3 9.6c-.6.7-1.7.3-1.7-.6V10h.6Z" opacity=".9" />
-    </>
-  ),
-  Vercel: <path fill="#000" d="M12 2.5 23 21.5H1L12 2.5Z" />,
-  n8n: (
-    <g fill="none" stroke="#EA4B71" strokeWidth="1.8">
-      <circle cx="4.2" cy="12" r="2.3" />
-      <circle cx="12" cy="12" r="2.3" />
-      <circle cx="19.8" cy="6.6" r="2.3" />
-      <circle cx="19.8" cy="17.4" r="2.3" />
-      <path d="M6.5 12h3.2M14.3 12h.9c1.4 0 1.7-5.4 3.4-5.4M14.3 12c1.4 0 1.7 5.4 3.4 5.4" />
-    </g>
-  ),
-  Make: (
-    <>
-      <rect x="2" y="5" width="4" height="15" rx="1.2" fill="#6D00CC" transform="rotate(-14 4 12.5)" />
-      <rect x="9.2" y="4" width="4" height="16" rx="1.2" fill="#9A26E8" transform="rotate(-14 11.2 12)" />
-      <rect x="17.5" y="4" width="4" height="16" rx="1.2" fill="#C42BEB" />
-    </>
-  ),
-  "Microsoft 365": (
-    <>
-      <rect x="2" y="2" width="9.4" height="9.4" fill="#F25022" />
-      <rect x="12.6" y="2" width="9.4" height="9.4" fill="#7FBA00" />
-      <rect x="2" y="12.6" width="9.4" height="9.4" fill="#00A4EF" />
-      <rect x="12.6" y="12.6" width="9.4" height="9.4" fill="#FFB900" />
-    </>
-  ),
-  Sheets: (
-    <>
-      <path fill="#0F9D58" d="M14.5 1H6a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5L14.5 1Z" />
-      <path fill="#87CEAC" d="M14.5 1v4a1.5 1.5 0 0 0 1.5 1.5h4L14.5 1Z" />
-      <path
-        fill="#fff"
-        d="M7.5 10.5h9v7h-9v-7Zm1.4 1.3v1.6h2.4v-1.6H8.9Zm3.8 0v1.6h2.4v-1.6h-2.4Zm-3.8 2.9v1.6h2.4v-1.6H8.9Zm3.8 0v1.6h2.4v-1.6h-2.4Z"
-      />
-    </>
-  ),
+/** Official Microsoft four-square mark (not in Simple Icons). */
+function MicrosoftMark({ className }: { className?: string | undefined }) {
+  return (
+    <Mark className={className}>
+      <rect x="1.2" y="1.2" width="9.8" height="9.8" fill="#F25022" />
+      <rect x="13" y="1.2" width="9.8" height="9.8" fill="#7FBA00" />
+      <rect x="1.2" y="13" width="9.8" height="9.8" fill="#00A4EF" />
+      <rect x="13" y="13" width="9.8" height="9.8" fill="#FFB900" />
+    </Mark>
+  );
+}
+
+const stackIcons: Record<StackName, SimpleIcon | "microsoft"> = {
+  "Next.js": siNextdotjs,
+  React: siReact,
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  "Node.js": siNodedotjs,
+  PostgreSQL: siPostgresql,
+  Git: siGit,
+  Astro: siAstro,
+  Shopify: siShopify,
+  Stripe: siStripe,
+  Supabase: siSupabase,
+  Vercel: siVercel,
+  n8n: siN8n,
+  Make: siMake,
+  "Microsoft 365": "microsoft",
+  Sheets: siGooglesheets,
 };
 
-const extraTechMarks: Record<string, ReactNode> = {
-  MongoDB: (
-    <path
-      fill="#00ED64"
-      d="M12.4 2c.2 2.4.6 4.3 1.4 6.1 1.4 3.2 1.4 6.3.2 8.8-.5 1.1-1.2 2-2 2.7V2.4C12.2 2.2 12.3 2.1 12.4 2Zm-1.2.5v17.1c-.8-.7-1.5-1.6-2-2.7-1.2-2.5-1.2-5.6.2-8.8.8-1.8 1.2-3.7 1.8-5.6Z"
-    />
-  ),
-  Express: (
+const extraIcons: Record<string, SimpleIcon> = {
+  MongoDB: siMongodb,
+  Express: siExpress,
+  Razorpay: siRazorpay,
+  Tailwind: siTailwindcss,
+  Vite: siVite,
+  Cloudinary: siCloudinary,
+  Railway: siRailway,
+  Redux: siRedux,
+  "Redux Toolkit": siRedux,
+  Sharp: siSharp,
+  GridFS: siMongodb,
+  Resend: siResend,
+  Zod: siZod,
+  "Framer Motion": siFramer,
+  Motion: siFramer,
+  WhatsApp: siWhatsapp,
+  Mongoose: siMongoose,
+  "TanStack Start": siTanstack,
+  "TanStack Router": siTanstack,
+  "Google Maps": siGooglemaps,
+  Lucide: siLucide,
+  "Claude Code": siClaudecode,
+  Claude: siClaude,
+  Analytics: siGoogleanalytics,
+};
+
+const customMarks: Record<string, ReactNode> = {
+  Codex: (
     <>
-      <rect width="24" height="24" rx="4" fill="#000" />
-      <path fill="#fff" d="M5 13.2 8.8 8h2.1L7.2 14.4 11 20H8.8L5 13.2Zm7.2-1.4c0-2.6 1.7-4.1 4.1-4.1 1.6 0 2.7.6 3.5 1.6l-1.4 1.1c-.5-.6-1.1-1-2.1-1-1.3 0-2.1.9-2.1 2.4 0 1.5.8 2.4 2.1 2.4 1 0 1.6-.4 2.1-1l1.4 1.1c-.8 1-1.9 1.6-3.5 1.6-2.4 0-4.1-1.5-4.1-4.1Z" />
+      <circle cx="12" cy="12" r="11" fill="#5b63f6" />
+      <path
+        d="M8.2 6.4c2.2-1.6 5.4-1.6 7.6 0 2.2 1.6 3.2 4.5 2.4 7.1-.8 2.6-3.3 4.4-6.2 4.4s-5.4-1.8-6.2-4.4c-.8-2.6.2-5.5 2.4-7.1Z"
+        fill="#8f97ff"
+        opacity=".55"
+      />
+      <path d="m8.3 9.6 2.6 2.4-2.6 2.4" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12.6 15h3.4" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
     </>
   ),
-  Razorpay: (
+  NextAuth: (
     <>
-      <rect width="24" height="24" rx="4" fill="#072654" />
-      <path fill="#3395FF" d="M7 17.5 14.2 6h3.2L10.2 17.5H7Zm5.4 0L16.8 10h3L15.8 17.5h-3.4Z" />
-    </>
-  ),
-  Tailwind: (
-    <path
-      fill="#38BDF8"
-      d="M12 6.5c-2.5 0-4.1.9-4.8 2.8.9-1.2 2-1.6 3.3-1.3.7.2 1.3.7 1.8 1.5.9 1.3 1.9 2 3.2 2 2.5 0 4.1-.9 4.8-2.8-.9 1.2-2 1.6-3.3 1.3-.7-.2-1.3-.7-1.8-1.5C14.3 7.2 13.3 6.5 12 6.5Zm-4.8 5.5c-2.5 0-4.1.9-4.8 2.8.9-1.2 2-1.6 3.3-1.3.7.2 1.3.7 1.8 1.5.9 1.3 1.9 2 3.2 2 2.5 0 4.1-.9 4.8-2.8-.9 1.2-2 1.6-3.3 1.3-.7-.2-1.3-.7-1.8-1.5-.9-1.3-1.9-2-3.2-2Z"
-    />
-  ),
-  Vite: (
-    <>
-      <path fill="#FFC214" d="M12 2.2 21.8 20.4 12 22.8 2.2 20.4 12 2.2Z" />
-      <path fill="#BD34FE" d="M12 2.2 21.8 20.4 12 16.6 12 2.2Z" opacity=".9" />
-      <path fill="#fff" d="M12 6.2v10.2l-5.6 1.4L12 6.2Z" />
-    </>
-  ),
-  Cloudinary: (
-    <>
-      <path fill="#3448C5" d="M17.2 10.2a5.2 5.2 0 0 0-10.1.8A4.1 4.1 0 0 0 7.2 19h10.1a3.7 3.7 0 0 0-.1-8.8Z" />
-      <circle cx="16.4" cy="8.2" r="2.2" fill="#FF5050" />
-    </>
-  ),
-  Railway: (
-    <>
-      <rect width="24" height="24" rx="5" fill="#0B0D0E" />
-      <path fill="#fff" d="M7 17.2 16.4 6.6h2.2L9.2 17.2H7Zm6.4 0 3.6-4.1h2.2l-4.4 4.1h-1.4Z" />
-    </>
-  ),
-  Redux: (
-    <path
-      fill="#764ABC"
-      d="M16.6 6.2c.9 1.1 1.4 2.5 1.3 4-.8-.3-1.6-.4-2.5-.3.1-1-.3-2-1.1-2.6-.9-.7-2.1-.7-3 0-.7.5-1.1 1.4-1.1 2.3 0 .3 0 .5.1.8-1.9.4-3.3 2-3.3 4 0 .5.1 1 .3 1.4-.9.3-1.6.9-2.1 1.7 1.1 1.8 3.1 3 5.4 3.1-1.2-1.4-1.2-3.5.1-4.9.7-.7 1.7-1.1 2.7-1.1.4 0 .8.1 1.2.2.1-.3.1-.6.1-.9 0-1.1.5-2.1 1.3-2.8.9-.8 2.2-1 3.3-.5.2-.8.2-1.6 0-2.4-1.1.2-2.3.6-3.3 1.3Zm-5.7 8.4c.4 0 .8.1 1.1.3-.3.9-.3 1.9.2 2.7.5.9 1.4 1.4 2.4 1.5-1.6.4-3.4.2-4.8-.7 0-.2-.1-.4-.1-.6 0-1.4.5-2.4 1.2-3.2Zm6.8-6.1c-.6.5-1 1.2-1.1 2 .8.2 1.5.5 2.1 1 .1-.3.2-.6.2-1 0-.7-.2-1.4-.6-2-.2 0-.4 0-.6 0Z"
-    />
-  ),
-  "Redux Toolkit": (
-    <path
-      fill="#764ABC"
-      d="M16.6 6.2c.9 1.1 1.4 2.5 1.3 4-.8-.3-1.6-.4-2.5-.3.1-1-.3-2-1.1-2.6-.9-.7-2.1-.7-3 0-.7.5-1.1 1.4-1.1 2.3 0 .3 0 .5.1.8-1.9.4-3.3 2-3.3 4 0 .5.1 1 .3 1.4-.9.3-1.6.9-2.1 1.7 1.1 1.8 3.1 3 5.4 3.1-1.2-1.4-1.2-3.5.1-4.9.7-.7 1.7-1.1 2.7-1.1.4 0 .8.1 1.2.2.1-.3.1-.6.1-.9 0-1.1.5-2.1 1.3-2.8.9-.8 2.2-1 3.3-.5.2-.8.2-1.6 0-2.4-1.1.2-2.3.6-3.3 1.3Zm-5.7 8.4c.4 0 .8.1 1.1.3-.3.9-.3 1.9.2 2.7.5.9 1.4 1.4 2.4 1.5-1.6.4-3.4.2-4.8-.7 0-.2-.1-.4-.1-.6 0-1.4.5-2.4 1.2-3.2Zm6.8-6.1c-.6.5-1 1.2-1.1 2 .8.2 1.5.5 2.1 1 .1-.3.2-.6.2-1 0-.7-.2-1.4-.6-2-.2 0-.4 0-.6 0Z"
-    />
-  ),
-  Sharp: (
-    <>
-      <rect width="24" height="24" rx="4" fill="#99CC00" />
-      <path fill="#fff" d="M7 16.5 12 6.5l5 10H7Zm2.2-1.4h5.6L12 9.4 9.2 15.1Z" />
+      <circle cx="12" cy="12" r="11" fill="#888" />
+      <path
+        fill="#fff"
+        d="M12 6.2a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Zm0 7.6c2.6 0 5.6 1.3 5.6 2.8V18H6.4v-1.4c0-1.5 3-2.8 5.6-2.8Z"
+      />
     </>
   ),
   pdfkit: (
     <>
       <path fill="#E11D48" d="M14.5 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5L14.5 2Z" />
       <path fill="#F87171" d="M14.5 2v4A1.5 1.5 0 0 0 16 7.5h4L14.5 2Z" />
-      <path fill="#fff" d="M8.2 13.2h1.7c1.2 0 1.9.6 1.9 1.6 0 1-.7 1.6-1.9 1.6H8.2v-3.2Zm1.1 2.3h.5c.5 0 .8-.3.8-.7 0-.4-.3-.7-.8-.7h-.5v1.4Zm3.1-2.3h1.9c1.6 0 2.5.8 2.5 2.1s-.9 2.1-2.5 2.1h-1.9v-4.2Zm1.1 3.2h.7c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1h-.7v2.2Z" />
-    </>
-  ),
-  GridFS: (
-    <path
-      fill="#00ED64"
-      d="M12.4 2c.2 2.4.6 4.3 1.4 6.1 1.4 3.2 1.4 6.3.2 8.8-.5 1.1-1.2 2-2 2.7V2.4C12.2 2.2 12.3 2.1 12.4 2Zm-1.2.5v17.1c-.8-.7-1.5-1.6-2-2.7-1.2-2.5-1.2-5.6.2-8.8.8-1.8 1.2-3.7 1.8-5.6Z"
-    />
-  ),
-  NextAuth: (
-    <>
-      <circle cx="12" cy="12" r="11" fill="#888" />
-      <path fill="#fff" d="M12 6.2a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Zm0 7.6c2.6 0 5.6 1.3 5.6 2.8V18H6.4v-1.4c0-1.5 3-2.8 5.6-2.8Z" />
-    </>
-  ),
-  Resend: (
-    <>
-      <rect width="24" height="24" rx="5" fill="#000" />
-      <path fill="#fff" d="M6.5 8.2h11v1.6l-5.5 3.6-5.5-3.6V8.2Zm0 3.2 5.5 3.6 5.5-3.6V16H6.5v-4.6Z" />
-    </>
-  ),
-  Zod: (
-    <>
-      <rect width="24" height="24" rx="5" fill="#3E67B6" />
-      <path fill="#fff" d="M7 7.2h10v2.2l-6.2 7.2H17V19H7v-2.2l6.2-7.2H7V7.2Z" />
-    </>
-  ),
-  "Framer Motion": (
-    <path fill="#0055FF" d="M5 3h14v6.2H12L19 16h-7v5L5 14.2V3Zm7 6.2H5V9.5L12 16V9.2Z" />
-  ),
-  WhatsApp: (
-    <>
-      <circle cx="12" cy="12" r="11" fill="#25D366" />
       <path
         fill="#fff"
-        d="M16.8 14.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.1-.3.2-.5.1-.9-.3-1.8-1-2.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.1.1-.3.1-.4 0-.1 0-.3-.1-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.8 3.4 1.5.6 1.8.5 2.4.4.4-.1 1.3-.5 1.4-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.1-.4-.2Z"
+        d="M8.2 13.2h1.7c1.2 0 1.9.6 1.9 1.6 0 1-.7 1.6-1.9 1.6H8.2v-3.2Zm1.1 2.3h.5c.5 0 .8-.3.8-.7 0-.4-.3-.7-.8-.7h-.5v1.4Zm3.1-2.3h1.9c1.6 0 2.5.8 2.5 2.1s-.9 2.1-2.5 2.1h-1.9v-4.2Zm1.1 3.2h.7c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1h-.7v2.2Z"
       />
     </>
   ),
@@ -278,70 +176,37 @@ const extraTechMarks: Record<string, ReactNode> = {
       <rect x="16.8" y="4" width="3.2" height="16" rx="0.6" fill="#8884d8" />
     </>
   ),
-  Mongoose: (
-    <path
-      fill="#800"
-      d="M12.4 2c.2 2.4.6 4.3 1.4 6.1 1.4 3.2 1.4 6.3.2 8.8-.5 1.1-1.2 2-2 2.7V2.4C12.2 2.2 12.3 2.1 12.4 2Zm-1.2.5v17.1c-.8-.7-1.5-1.6-2-2.7-1.2-2.5-1.2-5.6.2-8.8.8-1.8 1.2-3.7 1.8-5.6Z"
-    />
-  ),
-  "TanStack Start": (
-    <>
-      <rect width="24" height="24" rx="5" fill="#111" />
-      <path fill="#77C8D3" d="M5.5 7.2h13v2.3h-13V7.2Zm0 3.8h9.5v2.3H5.5V11Zm0 3.8h6.5v2.3H5.5v-2.3Z" />
-    </>
-  ),
-  "TanStack Router": (
-    <>
-      <rect width="24" height="24" rx="5" fill="#111" />
-      <path
-        fill="none"
-        stroke="#77C8D3"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        d="M7 8.2h6.2a3.6 3.6 0 0 1 0 7.2H8.8"
-      />
-      <circle cx="8.8" cy="15.4" r="1.5" fill="#77C8D3" />
-    </>
-  ),
-  Motion: (
-    <path fill="#0055FF" d="M5 3h14v6.2H12L19 16h-7v5L5 14.2V3Zm7 6.2H5V9.5L12 16V9.2Z" />
-  ),
-  "Google Maps": (
-    <>
-      <path fill="#34A853" d="M12 2.2c-4.2 0-7.6 3.2-7.6 7.2 0 5.4 7.6 12.2 7.6 12.2S19.6 14.8 19.6 9.4C19.6 5.4 16.2 2.2 12 2.2Z" />
-      <circle cx="12" cy="9.4" r="3.1" fill="#fff" />
-      <circle cx="12" cy="9.4" r="1.5" fill="#EA4335" />
-    </>
-  ),
-  Lucide: (
-    <>
-      <rect width="24" height="24" rx="5" fill="#111" />
-      <path fill="none" stroke="#FDBA74" strokeWidth="1.8" strokeLinejoin="round" d="M12 5.2 18.6 18H5.4L12 5.2Z" />
-      <circle cx="12" cy="13.8" r="2.1" fill="#FDBA74" />
-    </>
-  ),
 };
 
-const allTechMarks: Record<string, ReactNode> = { ...stackMarks, ...extraTechMarks };
+function renderBrand(name: string, className?: string) {
+  if (name === "Microsoft 365") return <MicrosoftMark className={className} />;
+  const stack = stackIcons[name as StackName];
+  if (stack && stack !== "microsoft") return <BrandIcon icon={stack} className={className} />;
+  const extra = extraIcons[name];
+  if (extra) return <BrandIcon icon={extra} className={className} />;
+  const custom = customMarks[name];
+  if (custom) return <Mark className={className}>{custom}</Mark>;
+  return null;
+}
 
-export const techIconNames = Object.keys(allTechMarks).sort((a, b) => b.length - a.length);
+export const techIconNames = [
+  ...Object.keys(stackIcons),
+  ...Object.keys(extraIcons),
+  ...Object.keys(customMarks),
+].sort((a, b) => b.length - a.length);
 
 export function CapabilityMark({ name, className }: { name: CapabilityIcon; className?: string }) {
-  return (
-    <Mark className={cn("fill-current", className)}>{capabilityPaths[name]}</Mark>
-  );
+  return <Mark className={cn("fill-current", className)}>{capabilityPaths[name]}</Mark>;
 }
 
 export function StackMark({ name, className }: { name: StackName; className?: string }) {
-  return <Mark className={className}>{stackMarks[name]}</Mark>;
+  return renderBrand(name, className);
 }
 
 export function TechMark({ name, className }: { name: string; className?: string }) {
-  const mark = allTechMarks[name];
-  if (!mark) return null;
-  return <Mark className={className}>{mark}</Mark>;
+  return renderBrand(name, className);
 }
 
 export function hasTechIcon(name: string) {
-  return name in allTechMarks;
+  return name in stackIcons || name in extraIcons || name in customMarks;
 }

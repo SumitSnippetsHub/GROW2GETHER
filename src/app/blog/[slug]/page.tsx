@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { articles, getArticle } from "@/data/articles";
+import { articles, getArticle, publishedArticles } from "@/data/articles";
 import { articleSchema, breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: Props) {
     0,
   );
   const minutes = Math.max(1, Math.round(words / 200));
-  const others = articles.filter((item) => item.slug !== article.slug);
+  const others = publishedArticles.filter((item) => item.slug !== article.slug);
 
   return (
     <SiteShell>

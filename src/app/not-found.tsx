@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const links = servicePages.filter((page) =>
-  ["website-development", "web-design", "ecommerce-development", "web-application-development"].includes(page.slug),
+  ["website-development", "shopify-development", "web-application-development"].includes(page.slug),
 );
 
 export default function NotFound() {

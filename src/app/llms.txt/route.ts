@@ -1,6 +1,7 @@
+import { publishedArticles } from "@/data/articles";
 import { contact } from "@/data/contact";
 import { faqs } from "@/data/faqs";
-import { servicePages } from "@/data/servicePages";
+import { listedServicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
 import { publicProjects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
@@ -16,7 +17,7 @@ export function GET() {
     `${site.name} is Sumit Mishra's independent freelance brand for web design and development. ${site.location.line} Every project is designed individually (no templates), the fixed price is agreed before work starts, and individual solutions start from ₹5,900. Website packages are listed on the website development page. The first conversation is a free 30-minute call.`,
     "",
     "## Services",
-    ...servicePages.map((s) => `- [${s.title}](${absoluteUrl(s.path)}): ${s.seo.description}`),
+    ...listedServicePages.map((s) => `- [${s.title}](${absoluteUrl(s.path)}): ${s.seo.description}`),
     "",
     "## Pages",
     `- [Home](${absoluteUrl("/")}): overview, process, pricing and FAQ`,
@@ -27,6 +28,9 @@ export function GET() {
     "",
     "## Selected work",
     ...publicProjects.map((p) => `- ${p.title} (${p.category}): ${p.tagline}${p.url ? ` ${p.url}` : ""}`),
+    "",
+    "## Notes",
+    ...publishedArticles.map((article) => `- [${article.title}](${absoluteUrl(`/blog/${article.slug}`)}): ${article.description}`),
     "",
     "## FAQ",
     ...faqs.flatMap((f) => [`### ${f.question}`, f.answer, ""]),

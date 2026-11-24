@@ -1,6 +1,6 @@
 import { contact } from "@/data/contact";
 import { projects } from "@/data/projects";
-import { servicePages } from "@/data/servicePages";
+import { listedServicePages } from "@/data/servicePages";
 import { site } from "@/data/site";
 import { projectSlug, publicProjects } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
@@ -48,6 +48,7 @@ export function organizationSchema() {
       "Website development",
       "E-commerce development",
       "Web application development",
+      "Mobile app development",
       "Business process automation",
       "Technical SEO",
       "Next.js",
@@ -63,23 +64,21 @@ export function organizationSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Digital services",
-      itemListElement: servicePages
-        .filter((service) => service.slug !== "website-development-delhi")
-        .map((service) => ({
-          "@type": "Offer",
+      itemListElement: listedServicePages.map((service) => ({
+        "@type": "Offer",
+        priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: service.plans?.length ? Number(service.plans[0]!.priceInr.replace(/[^\d]/g, "")) : MIN_PRICE_INR,
           priceCurrency: "INR",
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            minPrice: service.plans?.length ? Number(service.plans[0]!.priceInr.replace(/[^\d]/g, "")) : MIN_PRICE_INR,
-            priceCurrency: "INR",
-          },
-          itemOffered: {
-            "@type": "Service",
-            name: service.title,
-            description: service.summary,
-            url: absoluteUrl(service.path),
-          },
-        })),
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          url: absoluteUrl(service.path),
+        },
+      })),
     },
   };
 }

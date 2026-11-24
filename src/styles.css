@@ -732,6 +732,20 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .service-cards > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 1.25rem) / 2);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .service-cards > li:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
 @keyframes name-tag-float {
 
   0%,

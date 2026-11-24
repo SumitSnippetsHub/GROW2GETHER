@@ -5,9 +5,10 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { IntroBackdrop } from "@/components/motion/IntroBackdrop";
-import { articles } from "@/data/articles";
+import { publishedArticles } from "@/data/articles";
 import { site } from "@/data/site";
 import { whyIntro } from "@/data/whyUs";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -17,11 +18,11 @@ const ALL = "All";
 
 export function BlogIndex() {
   const filters = useMemo(() => {
-    const cats = [...new Set(articles.map((article) => article.category))];
+    const cats = [...new Set(publishedArticles.map((article) => article.category))];
     return [ALL, ...cats];
   }, []);
   const [active, setActive] = useState(ALL);
-  const visible = active === ALL ? articles : articles.filter((article) => article.category === active);
+  const visible = active === ALL ? publishedArticles : publishedArticles.filter((article) => article.category === active);
   const headerRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
@@ -73,7 +74,7 @@ export function BlogIndex() {
             style={{ fontSize: "clamp(3.6rem, 11.2vw, 10rem)" }}
           >
             Our{" "}
-            <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <em className={logoItalicClass} style={{ fontFamily: serif }}>
               Blog
             </em>
           </h1>
@@ -92,7 +93,7 @@ export function BlogIndex() {
               className="h-full w-full object-cover object-[center_18%]"
             />
           </span>{" "}
-          <em className="font-normal tracking-[-0.03em]" style={{ fontFamily: serif }}>
+          <em className={logoItalicClass} style={{ fontFamily: serif }}>
             {whyIntro.founder.name}
           </em>{" "}
           on websites, shops and the software behind them.

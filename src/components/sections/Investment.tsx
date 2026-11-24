@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
-import { inclusions, investmentIntro } from "@/data/investment";
+import { inclusions, investmentIntro } from "@/data/investment";
+import { logoGradientClass, logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -224,7 +225,7 @@ function InclusionList() {
 
 export function Investment() {
   const root = useRef<HTMLElement>(null);
-  const price = useRef<HTMLSpanElement>(null);
+  const price = useRef<HTMLSpanElement>(null);
   const priced = investmentIntro.price > 0;
 
 
@@ -300,12 +301,10 @@ export function Investment() {
             >
               <span className="block text-balance">{investmentIntro.titleTop}</span>
               <span
-                className="mt-[0.12em] block font-normal italic tracking-[-0.03em]"
+                className={`mt-[0.12em] block ${logoItalicClass}`}
                 style={{ fontFamily: serif, lineHeight: 1.12 }}
               >
-                <span className="bg-[linear-gradient(90deg,#5b5bd6,#7563cb)] bg-clip-text text-transparent">
-                  {investmentIntro.pricePrefix}
-                </span>
+                <span>{investmentIntro.pricePrefix}</span>
                 {priced ? (
                   <>
                     <span className="sr-only">
@@ -316,7 +315,7 @@ export function Investment() {
                       <span className="invisible">{investmentIntro.priceLabel}</span>
                       <span
                         ref={price}
-                        className="absolute inset-0 bg-[linear-gradient(90deg,#7563cb,#8e6bbf_38%,#c98a7a)] bg-clip-text text-right text-transparent tabular-nums"
+                        className={`absolute inset-0 ${logoGradientClass} text-right tabular-nums`}
                       >
                         {investmentIntro.priceLabel}
                       </span>

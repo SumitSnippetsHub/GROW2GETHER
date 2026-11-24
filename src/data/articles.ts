@@ -214,4 +214,6 @@ export const articles: Article[] = [
   },
 ];
 
+export const publishedArticles = articles.filter((article) => article.published);
+
 export const getArticle = (slug: string) => articles.find((article) => article.slug === slug);

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { whyIntro, whyUs } from "@/data/whyUs";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +83,7 @@ export function MatterOfCourse() {
           >
             <span className="block">{whyIntro.titleTop}</span>
             <span className="block font-normal tracking-[-0.025em]">
-              <em style={{ fontFamily: serif }}>{whyIntro.titleBottom}</em>.
+              <em className={logoItalicClass} style={{ fontFamily: serif }}>{whyIntro.titleBottom}</em>.
             </span>
           </h2>
 

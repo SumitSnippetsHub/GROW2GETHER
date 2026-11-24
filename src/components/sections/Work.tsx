@@ -7,6 +7,7 @@ import { workIntro } from "@/data/projects";
 import { engagementLabel } from "@/lib/attribution";
 import { projectSlug, publicProjects } from "@/lib/projects";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -207,7 +208,7 @@ export function Work() {
             style={{ fontSize: "clamp(3rem, 6.9vw, 7.5rem)" }}
           >
             <span className="block">{workIntro.headingTop}</span>
-            <span className="block pr-[0.04em] font-normal italic tracking-[-0.03em]" style={{ fontFamily: serif }}>
+            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               {workIntro.headingBottom}
             </span>
           </h2>

@@ -283,7 +283,7 @@ export const tyagRajStudy: CaseStudyData = {
         "No client login, payments, analytics pixels in the repo, or verified-review collection. Testimonials in the product file are marked as sample data and are not shown here as social proof.",
     },
   ],
-  relatedServiceSlugs: ["website-development", "website-development-delhi"],
+  relatedServiceSlugs: ["website-development"],
   relatedProjectIds: ["05", "10"],
   gallery: [
     { imageKey: "hero", figureClassName: "md:col-span-6", className: "aspect-[21/9] rounded-[18px] object-[center_28%]" },

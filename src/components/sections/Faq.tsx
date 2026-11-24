@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { faqIntro, faqs } from "@/data/faqs";
+import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -76,7 +77,7 @@ export function Faq() {
             >
               <span className="block">Questions,</span>
               <span
-                className="block pr-[0.06em] font-normal italic tracking-[-0.03em]"
+                className={`block ${logoItalicClass}`}
                 style={{ fontFamily: serif, lineHeight: 1.02 }}
               >
                 answered.

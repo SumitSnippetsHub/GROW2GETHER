@@ -244,7 +244,7 @@ export const zenmenStudy: CaseStudyData = {
       answer: "The brand is not owned by grow2gether. The website was independently developed during employment.",
     },
   ],
-  relatedServiceSlugs: ["ecommerce-development", "web-application-development", "custom-software-development", "ui-ux-design"],
+  relatedServiceSlugs: ["website-development", "web-application-development", "custom-software-development", "ui-ux-design"],
   relatedProjectIds: ["03", "07"],
   gallery: [
     { imageKey: "hero", figureClassName: "md:col-span-6", className: "aspect-[21/9] rounded-[18px] object-[center_28%]" },

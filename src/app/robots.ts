@@ -14,7 +14,6 @@ const AI_CRAWLERS = [
   "Perplexity-User",
   "Google-Extended",
   "Applebot-Extended",
-  "Bingbot",
   "DuckAssistBot",
   "meta-externalagent",
 ];

@@ -32,6 +32,7 @@ import {
   slotsFor,
   weekdayOf,
 } from "@/lib/booking";
+import { logoItalicClass } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 type View = "choose" | "pick" | "meet" | "call" | "done";
@@ -378,7 +379,7 @@ function BookingDialog({ closing, onClose }: { closing: boolean; onClose: () => 
           <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#3b4cf0]">{copy.eyebrow}</p>
           <p id="booking-title" className="mt-1 text-[1.4rem] font-medium leading-tight tracking-[-0.03em]">
             {copy.title}{" "}
-            <span className="font-normal italic" style={{ fontFamily: serif }}>
+            <span className={logoItalicClass} style={{ fontFamily: serif }}>
               {copy.titleAccent}
             </span>
           </p>
@@ -663,7 +664,7 @@ function BookingDialog({ closing, onClose }: { closing: boolean; onClose: () => 
               <span className="booking-check grid size-16 place-items-center rounded-full bg-[#3b4cf0] text-white shadow-[0_18px_40px_-16px_rgba(59,76,240,0.9)]">
                 <Check className="size-7" strokeWidth={2.5} />
               </span>
-              <h3 className="mt-6 text-[2.6rem] font-normal italic leading-none tracking-[-0.02em]" style={{ fontFamily: serif }}>
+              <h3 className={`mt-6 text-[2.6rem] leading-none ${logoItalicClass}`} style={{ fontFamily: serif }}>
                 {kind === "meet" ? copy.done.meetTitle : copy.done.callTitle}
               </h3>
               {kind === "meet" && date && range ? (

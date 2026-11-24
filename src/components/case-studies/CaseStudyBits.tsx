@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { hasTechIcon, TechMark, techIconNames } from "@/components/sections/technologies/marks";
-import { logoGradientClass } from "@/lib/brand";
+import { logoItalicClass } from "@/lib/brand";
 import type { ImageAsset } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -37,8 +37,7 @@ export const grid = {
   backgroundSize: "72px 72px",
 };
 
-/** Logo mark: blue → cyan → mint → green */
-export const logoItalicClass = `${logoGradientClass} font-normal italic tracking-[-0.03em]`;
+export { logoItalicClass };
 
 export const pageWash =
   "linear-gradient(180deg, rgba(214,236,255,0.7) 0%, rgba(226,252,244,0.55) 16%, rgba(255,255,255,0.92) 28%, rgba(239,232,255,0.5) 46%, rgba(255,244,234,0.55) 64%, rgba(226,252,244,0.45) 82%, #ffffff 100%)";
@@ -99,7 +98,7 @@ export function StudyHeading({
       >
         {title}
         {italic ? (
-          <span className={`mt-1 block w-max max-w-full pr-[0.05em] ${logoItalicClass}`} style={{ fontFamily: serif }}>
+          <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
             {italic}
           </span>
         ) : null}
