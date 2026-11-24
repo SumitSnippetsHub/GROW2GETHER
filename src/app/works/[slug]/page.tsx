@@ -15,7 +15,7 @@ import { zenmenStudy } from "@/data/caseStudies/zenmen";
 import { zynovateStudy } from "@/data/caseStudies/zynovate";
 import type { CaseStudyData } from "@/data/caseStudies/types";
 import { projects } from "@/data/projects";
-import { getServicePage } from "@/data/servicePages";
+import { getServicePage, isListedServicePage } from "@/data/servicePages";
 import { engagementLabel, isProfessionalWork, professionalDisclosure } from "@/lib/attribution";
 import { getPublicProject, isProjectPublic, projectSlug, publicProjects } from "@/lib/projects";
 import { breadcrumbSchema, creativeWorkSchema, faqSchema, graph } from "@/lib/schema";
@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const services = (relatedServices[project.id] ?? [])
     .map((id) => getServicePage(id))
-    .filter((item) => item !== undefined && item.listed !== false)
+    .filter(isListedServicePage)
     .map((item) => ({ title: item.title, href: item.path }));
   const credit = project.role?.[0];
 

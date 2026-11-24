@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { ServiceStory } from "@/components/sections/ServiceStory";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { projects } from "@/data/projects";
-import { getServicePage, listedServicePages } from "@/data/servicePages";
+import { getServicePage, isListedServicePage, listedServicePages } from "@/data/servicePages";
 import { isProjectPublic, projectSlug } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 import { breadcrumbSchema, faqSchema, graph, serviceSchema } from "@/lib/schema";
@@ -28,7 +28,7 @@ export function ServiceScreen({ slug }: { slug: string }) {
   const siblings = listedServicePages.map((page) => ({ title: page.title, href: page.path }));
   const related = item.related
     .map((id) => getServicePage(id))
-    .filter((page) => page !== undefined && page.listed !== false)
+    .filter(isListedServicePage)
     .map((page) => ({ title: page.title, href: page.path }));
   const work = item.projectIds
     .map((id) => projects.find((project) => project.id === id))

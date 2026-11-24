@@ -838,6 +838,10 @@ export const servicePages: ServicePage[] = [
   ),
 ];
 
-export const listedServicePages = servicePages.filter((page) => page.listed !== false);
+export function isListedServicePage(page: ServicePage | undefined): page is ServicePage {
+  return page !== undefined && page.listed !== false;
+}
+
+export const listedServicePages = servicePages.filter(isListedServicePage);
 
 export const getServicePage = (slug: string) => servicePages.find((page) => page.slug === slug);
