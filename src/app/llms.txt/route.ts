@@ -23,7 +23,6 @@ export function GET() {
     `- [Home](${absoluteUrl("/")}): overview, process, pricing and FAQ`,
     `- [Work](${absoluteUrl("/works")}): live client projects`,
     `- [Pricing](${absoluteUrl("/products")}): what every project includes`,
-    `- [About](${absoluteUrl("/about")}): the founder and the Grow2Gether brand`,
     `- [Contact](${absoluteUrl("/contact")}): book a free call, request a call back or chat on WhatsApp`,
     "",
     "## Selected work",

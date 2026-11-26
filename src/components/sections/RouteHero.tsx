@@ -5,16 +5,9 @@ import { LaptopMockup } from "@/components/mockups/LaptopMockup";
 import { PhoneMockup } from "@/components/mockups/PhoneMockup";
 import { projectStills } from "@/data/images";
 
-type Route = "about" | "services" | "products" | "works" | "contact";
+type Route = "services" | "products" | "works" | "contact";
 
 const content = {
-  about: {
-    number: "What drives us",
-    title: "I'm Sumit — the developer behind Grow2Gether.",
-    description:
-      "I'm Sumit — the developer behind Grow2Gether, my independent freelance brand. You work directly with me, and the price is fixed before the work starts.",
-    detail: "Direct · Fixed price · From ₹5,900",
-  },
   services: {
     number: "Solutions",
     title: "Websites, shops, apps and automations.",
@@ -43,20 +36,6 @@ const content = {
     detail: "30 minutes · Free initial consultation",
   },
 } satisfies Record<Route, { number: string; title: string; description: string; detail: string }>;
-
-function AboutVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-lg -rotate-2 drop-shadow-2xl">
-      <BrowserMockup image={projectStills.tyagRaj} url="tyagrajlawfirm.com" />
-      <div className="absolute -bottom-5 -left-5 rounded-2xl border border-primary/15 bg-white/90 px-4 py-3 shadow-lg">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
-          Our principle
-        </p>
-        <p className="mt-1 text-sm font-semibold">Make it useful. Make it last.</p>
-      </div>
-    </div>
-  );
-}
 
 function ServicesVisual() {
   return (
@@ -118,7 +97,6 @@ function ContactVisual() {
 }
 
 function Showcase({ route }: { route: Route }) {
-  if (route === "about") return <AboutVisual />;
   if (route === "services") return <ServicesVisual />;
   if (route === "products") return <ProductsVisual />;
   if (route === "works") return <WorksVisual />;

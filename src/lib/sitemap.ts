@@ -77,7 +77,6 @@ export function sitemapPages(): SitemapPage[] {
     page("/blog", 0.8, "weekly", latestArticleStamp, ...blogImages),
     ...publishedArticles.map((article) => page(`/blog/${article.slug}`, 0.7, "monthly", day(article.date))),
     page("/products", 0.7, "monthly", siteStamp),
-    page("/about", 0.7, "monthly", siteStamp),
     page("/contact", 0.8, "monthly", siteStamp),
     page("/terms", 0.2, "yearly", siteStamp),
     page("/privacy-policy", 0.2, "yearly", siteStamp),

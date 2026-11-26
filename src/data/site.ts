@@ -74,13 +74,13 @@ export const site = {
   },
 
   nav: [
-    { label: "Services", href: "/services" },
     { label: "Work", href: "/works" },
-    { label: "Blog", href: "/blog" },
+    { label: "Services", href: "/services" },
     { label: "Why us", href: "/#why" },
-    { label: "Pricing", href: "/#products" },
     { label: "Process", href: "/#process" },
+    { label: "Pricing", href: "/#products" },
     { label: "Reviews", href: "/#testimonials" },
+    { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/#faq" },
   ] satisfies NavLink[],
 };
