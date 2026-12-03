@@ -216,7 +216,7 @@ export function Hero() {
 
         <div className="grid justify-items-center gap-x-[2vw] gap-y-5 text-center md:grid-cols-[auto_auto] md:items-end md:justify-between md:justify-items-stretch md:text-left xl:flex">
           <p className="max-w-[22rem] text-[clamp(1.05rem,4.2vw,1.65rem)] leading-[1.45] tracking-[-0.01em] text-[#111] md:col-span-2 md:max-w-none md:whitespace-nowrap xl:col-span-1">
-            I build custom websites, shops, apps and automations
+            We build custom websites, shops, apps and automations
             <br />
             that help businesses generate more inquiries,
             <br />

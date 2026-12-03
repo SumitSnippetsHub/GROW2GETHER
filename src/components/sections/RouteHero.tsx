@@ -32,7 +32,7 @@ const content = {
     number: "Let's Build 2gether",
     title: "Let's implement your idea.",
     description:
-      "You'll speak directly with me — no sales team or project manager. Let's discuss your project. Your first 30-minute conversation is free.",
+      "You'll speak directly with us — no sales team or project manager. Let's discuss your project. Your first 30-minute conversation is free.",
     detail: "30 minutes · Free initial consultation",
   },
 } satisfies Record<Route, { number: string; title: string; description: string; detail: string }>;
@@ -79,8 +79,8 @@ function ContactVisual() {
   return (
     <div className="relative mx-auto h-full min-h-56 w-full max-w-lg overflow-hidden rounded-[1.75rem] border border-primary/20 shadow-2xl">
       <img
-        src="/images/team/sumit.jpg"
-        alt="Sumit Mishra"
+        src="/images/team/sumit-mohit.jpg"
+        alt="Sumit and Mohit, the team behind Grow2Gether"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-tr from-espresso/75 via-espresso/25 to-transparent" />

@@ -83,14 +83,14 @@ export function BlogIndex() {
         <p className="relative z-[1] mx-auto mt-[clamp(1.15rem,2.2vw,1.85rem)] max-w-[42rem] text-center text-[clamp(1.02rem,1.55vw,1.28rem)] font-medium leading-[1.45] tracking-[-0.03em] text-black/58">
           Notes from{" "}
           <span
-            className={`mx-[0.22em] inline-block h-[1.38em] w-[2.28em] shrink-0 -translate-y-[0.14em] overflow-hidden rounded-[0.42em] bg-[#1b1f2e] align-middle shadow-[0_10px_20px_-12px_rgba(20,20,40,0.55)] ring-1 ring-black/10 ${ease} origin-center transition-transform duration-500 hover:scale-[1.06]`}
+            className={`mx-[0.22em] inline-block h-[1.38em] w-[2.55em] shrink-0 -translate-y-[0.14em] overflow-hidden rounded-[0.42em] bg-[#1b1f2e] align-middle shadow-[0_10px_20px_-12px_rgba(20,20,40,0.55)] ring-1 ring-black/10 ${ease} origin-center transition-transform duration-500 hover:scale-[1.06]`}
           >
             <img
               src={whyIntro.founder.photo.src}
               alt=""
               width={160}
               height={96}
-              className="h-full w-full object-cover object-[center_18%]"
+              className="h-full w-full object-cover object-[center_22%]"
             />
           </span>{" "}
           <em className={logoItalicClass} style={{ fontFamily: serif }}>

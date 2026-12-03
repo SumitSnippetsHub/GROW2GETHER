@@ -28,7 +28,7 @@ export const inclusions: Inclusion[] = [
     slug: "design",
     title: "Modern, thoughtful design",
     description:
-      "Your website, shop, or app should feel distinctive and easy to use. I focus on **clean layouts, consistent design, and intuitive interactions** to create a professional experience that reflects your brand.",
+      "Your website, shop, or app should feel distinctive and easy to use. We focus on **clean layouts, consistent design, and intuitive interactions** to create a professional experience that reflects your brand.",
   },
   {
     slug: "responsive",
@@ -40,18 +40,18 @@ export const inclusions: Inclusion[] = [
     slug: "development",
     title: "Reliable frontend and backend",
     description:
-      "From polished user interfaces to server-side logic, APIs, and database integration, I build solutions around your requirements. The focus is on **maintainable code, dependable functionality, and room to grow**.",
+      "From polished user interfaces to server-side logic, APIs, and database integration, we build solutions around your requirements. The focus is on **maintainable code, dependable functionality, and room to grow**.",
   },
   {
     slug: "performance",
     title: "Performance and quality",
     description:
-      "A great product should look good and work reliably. I pay attention to **loading speed, responsive behavior, functionality, and cross-browser compatibility**, testing important user journeys before launch.",
+      "A great product should look good and work reliably. We pay attention to **loading speed, responsive behavior, functionality, and cross-browser compatibility**, testing important user journeys before launch.",
   },
   {
     slug: "deployment",
     title: "Deployment and handover",
     description:
-      "I help prepare your project for launch, configure the required hosting and deployment workflow, and provide the agreed source code and handover documentation. You'll have a **clear understanding of how your project is delivered and maintained**.",
+      "We help prepare your project for launch, configure the required hosting and deployment workflow, and provide the agreed source code and handover documentation. You'll have a **clear understanding of how your project is delivered and maintained**.",
   },
 ];

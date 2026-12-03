@@ -22,7 +22,7 @@ describe("App", () => {
     expect(container.querySelector("#work")?.textContent).not.toContain("SeatsBrokers");
     expect(container.querySelector("#work")?.textContent).not.toContain("SeatsConnect");
     expect(container.querySelector("#work")?.textContent).not.toContain("SeatsGroup");
-    expect(container.querySelector("#why")?.textContent).toContain("You write to Sumit directly.");
+    expect(container.querySelector("#why")?.textContent).toContain("You write to Sumit and Mohit directly.");
     expect(container.querySelector("#technologies")).not.toBeNull();
     expect(container.querySelector("#technologies")?.textContent).toContain("Tools behind");
     expect(container.querySelector("#technologies")?.textContent).toContain("the work");

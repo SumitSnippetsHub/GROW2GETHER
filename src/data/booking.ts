@@ -14,7 +14,7 @@ export const bookingCopy = {
     options: {
       call: {
         title: "Get a call",
-        body: "Leave your number. I'll call you back.",
+        body: "Leave your number. We'll call you back.",
       },
       meet: {
         title: "Book a video call",

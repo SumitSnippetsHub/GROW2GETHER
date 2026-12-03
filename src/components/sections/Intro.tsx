@@ -27,17 +27,17 @@ function withBrandMarks(text: string) {
   );
 }
 
-function NameTag({ label }: { label: string }) {
+function NameTag({ label, className }: { label: string; className: string }) {
   return (
-    <span className="name-tag-float pointer-events-none absolute left-[61%] top-[21%] z-10 block">
+    <span className={`name-tag-float pointer-events-none absolute z-10 block ${className}`}>
       <span className="relative block rounded-full bg-[#a7e6b5] px-[0.8em] py-[0.32em] text-[clamp(0.72rem,0.95vw,0.95rem)] font-medium leading-none text-[#14301b] shadow-[0_8px_18px_-8px_rgba(20,60,30,0.55)]">
         {label}
         <svg
           aria-hidden
           viewBox="0 0 10 10"
-          className="absolute -bottom-[0.3em] left-[0.35em] size-[0.7em] fill-[#a7e6b5]"
+          className="absolute left-1/2 top-full -mt-[0.06em] size-[0.7em] -translate-x-1/2 fill-[#a7e6b5]"
         >
-          <path d="M0 10 1 0h8C7 2 4 6 0 10Z" />
+          <path d="M0 0h10L5 10Z" />
         </svg>
       </span>
     </span>
@@ -78,16 +78,18 @@ export function Intro() {
       <IntroBackdrop />
       <div className="grid items-center gap-y-10 px-[3.4vw] py-[clamp(4rem,9vw,8.5rem)] max-md:px-5 md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:gap-x-[7vw]">
         <div data-intro-reveal className="group relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[#1b1f2e] shadow-[0_30px_60px_-28px_rgba(20,20,40,0.45),0_10px_24px_-14px_rgba(20,20,40,0.25)]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] bg-[#1b1f2e] shadow-[0_30px_60px_-28px_rgba(20,20,40,0.45),0_10px_24px_-14px_rgba(20,20,40,0.25)]">
             <Image
               src={intro.image.src}
               alt={intro.image.alt}
               fill
               sizes="(min-width: 768px) 38vw, 100vw"
-              className={`origin-center object-cover transition-transform duration-700 ${ease} will-change-transform group-hover:scale-[1.04]`}
+              className={`origin-center object-cover object-[center_28%] transition-transform duration-700 ${ease} will-change-transform group-hover:scale-[1.04]`}
             />
           </div>
-          <NameTag label={intro.name} />
+          {intro.people.map((person) => (
+            <NameTag key={person.label} label={person.label} className={person.className} />
+          ))}
         </div>
 
         <div

@@ -62,9 +62,9 @@ export type DetailPage = {
 
 const sharedProcess: Step[] = [
   { title: "Understand", description: "We discuss your goals, audience, functions, budget and timing — directly." },
-  { title: "Direction & fixed price", description: "I define the approach, write the scope, then give you a clear price before work begins." },
-  { title: "Design & development", description: "I design and build the work. You see progress and can give feedback directly." },
-  { title: "Launch", description: "I help get the project live and hand it over. Maintenance if you want it." },
+  { title: "Direction & fixed price", description: "We define the approach, write the scope, then give you a clear price before work begins." },
+  { title: "Design & development", description: "We design and build the work. You see progress and can give feedback directly." },
+  { title: "Launch", description: "We help get the project live and hand it over. Maintenance if you want it." },
 ];
 
 const sharedCta = {

@@ -1,16 +1,20 @@
 import type { TeamMember } from "@/lib/types";
 
 export const leadershipIntro = {
-  eyebrow: "Founder",
-  title: "Work directly with the founder.",
+  eyebrow: "The team",
+  title: "Work directly with us.",
   description:
-    "Grow2Gether is my independent freelance brand — where I showcase my work, offer digital services and collaborate directly with businesses. No account managers and no hand-offs: you talk to the person who designs and builds your project.",
+    "Grow2Gether is our independent studio — where we showcase our work, offer digital services and collaborate directly with businesses. No account managers and no hand-offs: you talk to the people who design and build your project.",
 };
 
 export const team: TeamMember[] = [
   {
     name: "Sumit Mishra",
-    role: "Founder & Freelance Web Developer",
-    image: { src: "/images/team/sumit.jpg", alt: "Sumit, founder of grow2gether", width: 909, height: 556 },
+    role: "Founder",
+    image: { src: "/images/team/sumit-mohit.jpg", alt: "Sumit and Mohit, the team behind Grow2Gether", width: 1024, height: 682 },
+  },
+  {
+    name: "Mohit",
+    role: "Founder",
   },
 ];

@@ -167,7 +167,7 @@ export function Testimonials() {
       });
 
       for (let pair = 0; pair < pairCount; pair += 1) {
-        const els = cards.filter((card) => Number(card.dataset.pair) === pair);
+        const els = cards.filter((card) => Number(card.dataset["pair"]) === pair);
         if (els.length === 0) continue;
         tl.fromTo(
           els,

@@ -37,12 +37,20 @@ export function organizationSchema() {
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
     ],
-    founder: {
-      "@type": "Person",
-      name: "Sumit",
-      jobTitle: "Founder",
-      description: "Founder and freelance web developer behind grow2gether.",
-    },
+    founders: [
+      {
+        "@type": "Person",
+        name: "Sumit Mishra",
+        jobTitle: "Founder",
+        description: "Founder and web developer at grow2gether.",
+      },
+      {
+        "@type": "Person",
+        name: "Mohit",
+        jobTitle: "Founder",
+        description: "Founder at grow2gether.",
+      },
+    ],
     knowsAbout: [
       "Web design",
       "Website development",

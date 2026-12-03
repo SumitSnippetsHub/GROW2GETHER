@@ -373,7 +373,7 @@ export const serviceDepth: Record<string, Depth> = {
       items: [
         { title: "Based in India, Delhi-NCR", description: "That is home. There is no public office to visit and no invented second city." },
         { title: "The US, the UK, and elsewhere", description: "The scope and the price are written the same way. The call is Google Meet, phone, or WhatsApp." },
-        { title: "Direct contact", description: "You talk to the founder. There is no account manager in between." },
+        { title: "Direct contact", description: "You talk to Sumit and Mohit. There is no account manager in between." },
         { title: "The same website service", description: "Structure, design, build, the enquiry path and a handover. This page is that service, for the place you searched from." },
       ],
     },

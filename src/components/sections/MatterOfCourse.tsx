@@ -89,7 +89,7 @@ export function MatterOfCourse() {
 
           <div data-why-head className="mt-[clamp(1.75rem,3vw,2.75rem)] flex justify-end">
             <div className="flex items-center gap-3.5 rounded-[12px] border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-5">
-              <span className="block h-14 w-20 shrink-0 overflow-hidden rounded-[9px]">
+              <span className="block h-14 w-[5.5rem] shrink-0 overflow-hidden rounded-[9px]">
                 <Image
                   src={founder.photo.src}
                   alt={founder.photo.alt}

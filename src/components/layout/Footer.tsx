@@ -170,9 +170,9 @@ export function Footer() {
         >
           <div className={liveSocials.length ? "col-span-2 lg:col-span-3 lg:pr-8" : "col-span-2 lg:col-span-3 lg:pr-8"}>
             <p className="max-w-[24rem] text-[clamp(1.15rem,1.5vw,1.5rem)] leading-[1.4] tracking-[-0.015em] text-white/80">
-              Grow2Gether is my independent freelance brand for custom websites, online shops and web apps that help businesses grow.{" "}
+              Grow2Gether is our independent studio for custom websites, online shops and web apps that help businesses grow.{" "}
               <em className={logoItalicClass} style={{ fontFamily: serif }}>
-                Designed and developed by Sumit.
+                Designed and developed by Sumit and Mohit.
               </em>
             </p>
           </div>

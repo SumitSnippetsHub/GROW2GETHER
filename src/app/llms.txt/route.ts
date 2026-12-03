@@ -14,7 +14,7 @@ export function GET() {
     "",
     `> ${site.metaDescription}`,
     "",
-    `${site.name} is Sumit Mishra's independent freelance brand for web design and development. ${site.location.line} Every project is designed individually (no templates), the fixed price is agreed before work starts, and individual solutions start from ₹5,900. Website packages are listed on the website development page. The first conversation is a free 30-minute call.`,
+    `${site.name} is the independent studio of Sumit Mishra and Mohit for web design and development. ${site.location.line} Every project is designed individually (no templates), the fixed price is agreed before work starts, and individual solutions start from ₹5,900. Website packages are listed on the website development page. The first conversation is a free 30-minute call.`,
     "",
     "## Services",
     ...listedServicePages.map((s) => `- [${s.title}](${absoluteUrl(s.path)}): ${s.seo.description}`),

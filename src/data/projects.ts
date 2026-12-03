@@ -6,10 +6,10 @@ export const workIntro = {
   eyebrow: "Work",
   title: "Selected work.",
   description:
-    "Websites I have built independently, and products I have contributed to as part of a professional team.",
+    "Websites we have built independently, and products contributed to as professional work.",
   pageLeadBefore: "Independent websites and professional product work, built with",
   pageLeadAfter: "close to every brief.",
-  stages: ["The product", "What it does", "My role", "Capabilities"],
+  stages: ["The product", "What it does", "The role", "Capabilities"],
   featureHeading: "Inside the project",
   roleHeading: "How it was built",
   capabilitiesHeading: "What went into it",
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     category: "B2B ticketing platform",
     tagline: "Public website for a B2B ticketing operations platform.",
     summary:
-      "Marketing site for SeatsBrokers, a B2B platform that connects ticket inventory, distribution, pricing, orders, delivery and payments. Developed as part of my professional role — not as sole owner of the product.",
+      "Marketing site for SeatsBrokers, a B2B platform that connects ticket inventory, distribution, pricing, orders, delivery and payments. Developed as professional work — not as sole owner of the product.",
     description:
       "Public website for a B2B ticketing platform: one inventory layer across channels, with distribution, pricing, orders, fulfilment and payments described as a connected workflow. Built as part of a professional team.",
     preview: projectStills.seatsBrokers,
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     category: "B2B distribution platform",
     tagline: "Public website for B2B ticket and hospitality distribution.",
     summary:
-      "Marketing site for SeatsConnect, which connects event supply with approved B2B demand for tickets, hospitality and lifestyle. Developed as part of my professional role — not as sole owner of the product.",
+      "Marketing site for SeatsConnect, which connects event supply with approved B2B demand for tickets, hospitality and lifestyle. Developed as professional work — not as sole owner of the product.",
     description:
       "Public website for a B2B distribution platform: supply connects once, partners search, quote, book and fulfil through approved channels. Built as part of a professional team.",
     preview: projectStills.seatsConnect,
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     category: "Fashion e-commerce",
     tagline: "A luxury blouse atelier, built as a full commerce platform.",
     summary:
-      "Live store for The Silver Stitch: collections with front and back photography, a custom-design and measurement flow, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. I do not own the brand.",
+      "Live store for The Silver Stitch: collections with front and back photography, a custom-design and measurement flow, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. Grow2Gether does not own the brand.",
     description:
       "Production fashion commerce for handcrafted designer blouses — catalogue, custom tailoring, Indian checkout and operations. Independently developed during employment.",
     preview: projectStills.silverStitch,
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     category: "Law firm website",
     tagline: "A bilingual chamber website for a Ghaziabad litigation practice.",
     summary:
-      "Independent freelance website for Tyag Raj Law Firm: English and Hindi pages, fourteen practice areas, two Ghaziabad chambers, named advocates, and a consultation form that opens WhatsApp with the matter already written. Built by me; I do not represent the firm.",
+      "Independent freelance website for Tyag Raj Law Firm: English and Hindi pages, fourteen practice areas, two Ghaziabad chambers, named advocates, and a consultation form that opens WhatsApp with the matter already written. Built by us; we do not represent the firm.",
     description:
       "Bilingual law firm website covering advocates, fourteen practice-area landings, court geography, two Ghaziabad offices and a consultation request that opens WhatsApp. Independently developed as freelance work.",
     preview: projectStills.tyagRaj,
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     category: "Law firm website",
     tagline: "A bilingual chamber website for Delhi NCR — English, Hindi, and a path to WhatsApp.",
     summary:
-      "Independent freelance website for Tyagi & Associates: English and Hindi interface, practice-area landings, WhatsApp consultation, chamber map and a mobile call bar. Built by me; I do not represent the firm.",
+      "Independent freelance website for Tyagi & Associates: English and Hindi interface, practice-area landings, WhatsApp consultation, chamber map and a mobile call bar. Built by us; we do not represent the firm.",
     description:
       "Law firm website with bilingual UI, crawlable practice pages, WhatsApp-first consultation and a Ghaziabad chamber map. Independently developed as freelance work.",
     preview: projectStills.tyagiAssociates,
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     category: "Bespoke menswear commerce",
     tagline: "A digital atelier for the modern gentleman.",
     summary:
-      "Live store for ZENmen: editorial home, collection filters, colour-family product pages, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. I do not own the brand.",
+      "Live store for ZENmen: editorial home, collection filters, colour-family product pages, Razorpay and COD checkout, GST invoices, and an admin dashboard. Independently developed during employment. Grow2Gether does not own the brand.",
     description:
       "Production menswear commerce for a Lajpat Nagar tailoring house — catalog, colourways, Indian checkout and operations. Independently developed during employment.",
     preview: projectStills.zenmen,
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     category: "Groomswear e-commerce",
     tagline: "Boutique site for bespoke sherwanis, bandhgalas and wedding suits.",
     summary:
-      "Website for Blessing Mens, a Delhi groomswear boutique with category and occasion shopping, priced garments and consultation or delivery messaging. Independently developed during employment. I do not own the brand.",
+      "Website for Blessing Mens, a Delhi groomswear boutique with category and occasion shopping, priced garments and consultation or delivery messaging. Independently developed during employment. Grow2Gether does not own the brand.",
     description:
       "Groomswear boutique site with sherwani, bandhgala and Indo-Western categories, priced pieces and consultation or worldwide-delivery messaging. Independently developed during employment.",
     preview: projectStills.blessingMens,
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     category: "Personal brand website",
     tagline: "Site for a bridal and occasion makeup artist.",
     summary:
-      "Personal website for makeup artist Anuraag Kaushik: signature style, service packages, lookbook and booking contact. Independently developed as freelance work. I do not represent the artist.",
+      "Personal website for makeup artist Anuraag Kaushik: signature style, service packages, lookbook and booking contact. Independently developed as freelance work. We do not represent the artist.",
     description:
       "Personal brand site for a bridal makeup artist — services and packages, lookbook, process and booking contact. Independently developed as freelance work.",
     preview: projectStills.anuraagKaushik,
@@ -227,7 +227,7 @@ export const projects: Project[] = [
     category: "Corporate group website",
     tagline: "Group site for a ticketing and live-experiences technology company.",
     summary:
-      "Corporate website for SeatsGroup, the parent technology and distribution group behind connected ticketing, hospitality and live-events products. Developed as part of my professional role — not as sole owner of the group site or the products it lists.",
+      "Corporate website for SeatsGroup, the parent technology and distribution group behind connected ticketing, hospitality and live-events products. Developed as professional work — not as sole owner of the group site or the products it lists.",
     description:
       "Group website positioning SeatsGroup as connected infrastructure for ticketing and live experiences, with public overviews of sister products. Built as part of a professional team.",
     preview: projectStills.seatsGroup,
@@ -251,7 +251,7 @@ export const projects: Project[] = [
     category: "Software studio website",
     tagline: "A Next.js company site for a Noida technology studio.",
     summary:
-      "Website for Zynovate, a technology and software company: services, product types, process, contact and a featured Amrut.ai case. Independently developed as freelance work. I do not own the company.",
+      "Website for Zynovate, a technology and software company: services, product types, process, contact and a featured Amrut.ai case. Independently developed as freelance work. Grow2Gether does not own the company.",
     description:
       "Studio website for a software company — cinematic on desktop, stacked on phones, eight service pages, six product types, Gmail enquiry without a backend, and a featured Amrut.ai product story. Independently developed as freelance work.",
     preview: projectStills.zynovate,

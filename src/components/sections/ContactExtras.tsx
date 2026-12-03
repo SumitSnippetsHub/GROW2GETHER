@@ -13,7 +13,7 @@ export function ContactExtras() {
             </h2>
           </div>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            No hard sell, no vague handoff. I use the first conversation to understand the
+            No hard sell, no vague handoff. We use the first conversation to understand the
             opportunity, define the shape of the work, and make the next step easy to say yes to.
           </p>
         </div>

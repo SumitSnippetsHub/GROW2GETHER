@@ -33,8 +33,8 @@ export const contactIntro = {
   eyebrow: "Let's Build 2gether",
   title: "Let's implement your idea.",
   description:
-    "Have an idea for a website, shop, app or automation? You'll speak directly with me — no sales team or project manager. Let's discuss your project and explore the right approach. Your first 30-minute conversation is free.",
-  response: "Direct contact with the founder · Fixed price before we start",
+    "Have an idea for a website, shop, app or automation? You'll speak directly with us — no sales team or project manager. Let's discuss your project and explore the right approach. Your first 30-minute conversation is free.",
+  response: "Direct contact with the team · Fixed price before we start",
 };
 
 export const contactChannels = {
@@ -64,7 +64,7 @@ export const contactSteps = [
 
 export const contactFormCopy = {
   title: "Let's Build 2gether",
-  intro: "30 minutes · Free initial consultation. Share a few details and I will reply with the next step.",
+  intro: "30 minutes · Free initial consultation. Share a few details and we will reply with the next step.",
   name: { label: "Name", placeholder: "Your name" },
   email: { label: "Email", placeholder: "you@company.com" },
   phone: { label: "Mobile number", placeholder: "98765 43210" },

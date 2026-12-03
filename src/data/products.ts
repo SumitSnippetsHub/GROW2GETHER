@@ -8,7 +8,7 @@ export const productsIntro = {
   eyebrow: "Investment",
   title: "Great results from ₹5,900.",
   description:
-    "Custom software, tailored to your goals and processes. You talk to the founder directly. 30 minutes, free of charge. You receive the fixed price afterwards.",
+    "Custom software, tailored to your goals and processes. You talk to us directly. 30 minutes, free of charge. You receive the fixed price afterwards.",
   exampleLabel: "Included with the project",
 };
 

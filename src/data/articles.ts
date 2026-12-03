@@ -162,7 +162,7 @@ export const articles: Article[] = [
         heading: "Thirty minutes, then a written price",
         paragraphs: [
           "The call is free. It is not a presentation of packages. The point is to name the pages, the functions and the content so the price can be fixed afterwards.",
-          "You talk to me. Grow2Gether is my independent freelance brand — there is no project manager in between, and there is no public office address. The call can be on the phone, Google Meet, or WhatsApp.",
+          "You talk to us. Grow2Gether is our independent studio — there is no project manager in between, and there is no public office address. The call can be on the phone, Google Meet, or WhatsApp.",
         ],
       },
       {

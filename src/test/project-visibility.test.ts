@@ -97,7 +97,7 @@ describe("hidden portfolio projects", () => {
     }
 
     const home = entries.find((entry) => entry.url === absoluteUrl("/"));
-    expect(home?.lastModified).toEqual(new Date("2026-11-24T00:00:00.000Z"));
+    expect(home?.lastModified).toEqual(new Date("2026-12-03T00:00:00.000Z"));
 
     const cost = entries.find((entry) => entry.url === absoluteUrl("/blog/website-cost-india"));
     expect(cost?.lastModified).toEqual(new Date("2026-11-18T00:00:00.000Z"));
