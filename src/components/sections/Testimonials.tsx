@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { RotateCw } from "lucide-react";
 import { publicTestimonials as testimonials, testimonialsIntro } from "@/data/testimonials";
+import { useCanPin } from "@/hooks/use-can-pin";
 import { logoItalicClass } from "@/lib/brand";
 import { prefersReducedMotion } from "@/lib/motion";
 import type { Testimonial } from "@/lib/types";
@@ -11,31 +13,36 @@ import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
 const serif = "var(--font-instrument), Georgia, 'Times New Roman', serif";
-const ease = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
-const LOOP_SECONDS = 52;
+const faces = [
+  "#d7f6ea",
+  "#d4ebff",
+  "#c5f1e4",
+  "#e7e3ff",
+  "#ffe8d4",
+  "#d9f4f0",
+  "#cfe4ff",
+];
 
-const tones = [
-  {
-    border: "linear-gradient(135deg,#e4e1f3 0%,#ecebf1 45%,#d9d0fb 80%,#cfc4fb 100%)",
-    wash: "linear-gradient(165deg,#f4f0ff 0%,#ffffff 52%,#faf8ff 100%)",
-    glow: "radial-gradient(closest-side,rgba(196,182,255,0.55),rgba(214,204,255,0.2) 55%,transparent)",
-  },
-  {
-    border: "linear-gradient(135deg,#eeeaf0 0%,#f2e9e4 45%,#f7d9c6 85%,#e9dcef 100%)",
-    wash: "linear-gradient(165deg,#fff5ee 0%,#ffffff 52%,#fffaf6 100%)",
-    glow: "radial-gradient(closest-side,rgba(255,206,170,0.55),rgba(255,224,200,0.2) 55%,transparent)",
-  },
-  {
-    border: "linear-gradient(135deg,#cfe9ea 0%,#e6eef1 40%,#eae7f5 75%,#d8d2f7 100%)",
-    wash: "linear-gradient(165deg,#f0fbf7 0%,#ffffff 52%,#f7fdfb 100%)",
-    glow: "radial-gradient(closest-side,rgba(176,226,210,0.55),rgba(200,226,220,0.2) 55%,transparent)",
-  },
-  {
-    border: "linear-gradient(135deg,#ecebf2 0%,#f0e8f1 45%,#ecd3ec 80%,#f6dccb 100%)",
-    wash: "linear-gradient(165deg,#fff2f7 0%,#ffffff 52%,#fff8fb 100%)",
-    glow: "radial-gradient(closest-side,rgba(236,190,214,0.5),rgba(244,200,220,0.18) 55%,transparent)",
-  },
+const SIDE = "4.5vw";
+
+const pairSpots = [
+  [
+    { side: "left" as const, top: "16%", rotate: -7 },
+    { side: "right" as const, top: "22%", rotate: 8 },
+  ],
+  [
+    { side: "left" as const, top: "28%", rotate: -5 },
+    { side: "right" as const, top: "14%", rotate: 6 },
+  ],
+  [
+    { side: "left" as const, top: "14%", rotate: 6 },
+    { side: "right" as const, top: "30%", rotate: -6 },
+  ],
+  [
+    { side: "left" as const, top: "20%", rotate: -6 },
+    { side: "right" as const, top: "24%", rotate: 7 },
+  ],
 ];
 
 function splitTitle(title: string) {
@@ -49,321 +56,248 @@ function splitRole(role: string) {
   return { name: name ?? role, company: rest.join(" · ") };
 }
 
-function wrapOffset(value: number, half: number) {
-  if (!(half > 0)) return 0;
-  let next = value % half;
-  if (next > 0) next -= half;
-  return next;
-}
-
-function Stars() {
+function QuoteMark({ className }: { className?: string }) {
   return (
-    <span aria-hidden className="flex items-center gap-[3px] text-[#F59E0B]">
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 20 20" className="size-[clamp(16px,1.4vw,22px)] fill-current">
-          <path d="m10 1.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.8l-5.2 2.7 1-5.8L1.6 7.6l5.8-.8L10 1.5Z" />
-        </svg>
-      ))}
-    </span>
+    <svg viewBox="0 0 88 64" className={className} aria-hidden>
+      <path
+        fill="currentColor"
+        d="M33.2 64H0L18.6 0h27.2L33.2 64Zm37.2 0H37.2L55.8 0h27.2L70.4 64Z"
+      />
+    </svg>
   );
 }
 
-function QuoteCard({
+function ReviewCard({
   item,
   index,
+  open,
+  onToggle,
   className,
-  hidden,
 }: {
   item: Testimonial;
   index: number;
+  open: boolean;
+  onToggle: () => void;
   className?: string;
-  hidden?: boolean;
 }) {
-  const tone = tones[index % tones.length] ?? tones[0]!;
   const { name, company } = splitRole(item.role);
+  const fill = faces[index % faces.length] ?? faces[0]!;
 
   return (
-    <figure
-      aria-hidden={hidden || undefined}
-      className={cn(
-        "group relative h-full shrink-0 rounded-[22px] p-px shadow-[0_18px_40px_-28px_rgba(70,55,130,0.45)] transition-[transform,box-shadow] duration-500 will-change-transform hover:-translate-y-1.5 hover:shadow-[0_30px_54px_-26px_rgba(70,55,130,0.55)]",
-        ease,
-        className,
-      )}
-      style={{ backgroundImage: tone.border }}
-    >
-      <div
-        className="relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[21px] px-[clamp(1.4rem,1.8vw,2rem)] py-[clamp(1.35rem,1.7vw,1.85rem)]"
-        style={{ backgroundImage: tone.wash }}
+    <article className={cn("review-card h-full w-full", className)} data-open={open || undefined}>
+      <button
+        type="button"
+        className="review-card-inner block h-full w-full text-left"
+        aria-expanded={open}
+        aria-label={`${open ? "Hide" : "Read"} review from ${name}`}
+        onClick={onToggle}
       >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-[18%] -top-[42%] aspect-square w-[58%] blur-2xl"
-          style={{ backgroundImage: tone.glow }}
-        />
-        <span
-          aria-hidden
-          className="relative block font-normal italic leading-[0.7] text-[#111]"
-          style={{ fontFamily: serif, fontSize: "clamp(4rem, 4.6vw, 5.4rem)" }}
-        >
-          “
-        </span>
-        <blockquote
-          className="relative mt-4 flex-1 text-[#111] leading-[1.55]"
-          style={{ fontSize: "clamp(1.15rem, 1.5vw, 1.45rem)" }}
-        >
-          {item.quote}
-        </blockquote>
-        <figcaption className="relative mt-8">
-          <span
-            className="block font-semibold tracking-[-0.02em] text-[#111]"
-            style={{ fontSize: "clamp(1.05rem, 1.2vw, 1.25rem)" }}
+        <div className="review-card-face overflow-hidden rounded-[22px] border border-black/[0.06] bg-white p-2.5 shadow-[0_18px_40px_-24px_rgba(20,30,60,0.35)]">
+          <div
+            className="relative grid aspect-[1.02] place-items-center overflow-hidden rounded-[16px]"
+            style={{ background: fill }}
           >
-            {name}
-          </span>
-          {company ? (
-            <span className="mt-1 block text-[#444]" style={{ fontSize: "clamp(0.95rem, 1.05vw, 1.08rem)" }}>
-              {company}
+            <QuoteMark className="w-[38%] text-[#111]" />
+          </div>
+          <div className="flex items-end justify-between gap-3 px-1.5 pb-1 pt-3">
+            <div className="min-w-0">
+              <p className="truncate text-[1.02rem] font-semibold tracking-[-0.02em] text-[#111]">{name}</p>
+              {company ? <p className="mt-0.5 truncate text-[0.82rem] text-black/50">{company}</p> : null}
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 pb-0.5 text-[0.72rem] font-medium text-black/40">
+              Turn over
+              <RotateCw className="size-3" strokeWidth={2.2} />
             </span>
-          ) : null}
-        </figcaption>
-      </div>
-    </figure>
-  );
-}
-
-type RowKey = "a" | "b";
-
-function ReviewsMarquee({ rowA, rowB }: { rowA: Testimonial[]; rowB: Testimonial[] }) {
-  const root = useRef<HTMLDivElement>(null);
-  const trackA = useRef<HTMLDivElement>(null);
-  const trackB = useRef<HTMLDivElement>(null);
-  const offsets = useRef({ a: 0, b: 0 });
-  const paused = useRef(false);
-  const hovering = useRef(false);
-  const drag = useRef<{ key: RowKey; x: number; origin: number; half: number } | null>(null);
-  const paintRef = useRef<() => void>(() => { });
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktop = window.matchMedia("(min-width: 768px)");
-    let frame = 0;
-    let last = performance.now();
-    let seeded = false;
-    let alive = true;
-
-    const halfOf = (el: HTMLDivElement | null) => (el && el.scrollWidth > 0 ? el.scrollWidth / 2 : 0);
-
-    const paint = () => {
-      const a = trackA.current;
-      const b = trackB.current;
-      if (a) a.style.transform = `translate3d(${offsets.current.a}px,0,0)`;
-      if (b) b.style.transform = `translate3d(${offsets.current.b}px,0,0)`;
-    };
-    paintRef.current = paint;
-
-    const tick = (now: number) => {
-      if (!alive) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const ha = halfOf(trackA.current);
-      const hb = halfOf(trackB.current);
-      if (!seeded && hb > 0) {
-        offsets.current.b = -hb;
-        seeded = true;
-      }
-      const moving = !reduced.matches && desktop.matches && !paused.current && !drag.current;
-      if (moving) {
-        if (ha > 0) offsets.current.a = wrapOffset(offsets.current.a - (ha / LOOP_SECONDS) * dt, ha);
-        if (hb > 0) offsets.current.b = wrapOffset(offsets.current.b + (hb / LOOP_SECONDS) * dt, hb);
-      }
-      paint();
-      frame = requestAnimationFrame(tick);
-    };
-
-    const stop = () => cancelAnimationFrame(frame);
-    const start = () => {
-      stop();
-      if (reduced.matches || !desktop.matches) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    };
-
-    start();
-    reduced.addEventListener("change", start);
-    desktop.addEventListener("change", start);
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) start();
-      else stop();
-    });
-    if (root.current) io.observe(root.current);
-
-    return () => {
-      alive = false;
-      stop();
-      reduced.removeEventListener("change", start);
-      desktop.removeEventListener("change", start);
-      io.disconnect();
-    };
-  }, []);
-
-  const onPointerDown = (key: RowKey) => (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    const el = key === "a" ? trackA.current : trackB.current;
-    const half = el ? el.scrollWidth / 2 : 0;
-    drag.current = { key, x: event.clientX, origin: offsets.current[key], half };
-    paused.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const current = drag.current;
-    if (!current) return;
-    offsets.current[current.key] = wrapOffset(current.origin + event.clientX - current.x, current.half);
-    paintRef.current();
-  };
-
-  const endDrag = () => {
-    drag.current = null;
-    if (!hovering.current) paused.current = false;
-  };
-
-  const row = (key: RowKey, items: Testimonial[], track: typeof trackA) => {
-    if (items.length === 0) return null;
-    const loop = [...items, ...items];
-    return (
-      <div
-        className="cursor-grab touch-pan-y overflow-hidden py-5 active:cursor-grabbing"
-        onPointerDown={onPointerDown(key)}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-      >
-        <div ref={track} className="flex w-max select-none gap-5 will-change-transform">
-          {loop.map((item, index) => (
-            <QuoteCard
-              key={`${item.role}-${index}`}
-              item={item}
-              index={index % items.length}
-              hidden={index >= items.length}
-              className="w-[28rem]"
-            />
-          ))}
+          </div>
         </div>
-      </div>
-    );
-  };
 
-  return (
-    <div
-      ref={root}
-      className="relative hidden [@media(min-width:768px)_and_(prefers-reduced-motion:no-preference)]:block"
-      onMouseEnter={() => {
-        hovering.current = true;
-        paused.current = true;
-      }}
-      onMouseLeave={() => {
-        hovering.current = false;
-        if (!drag.current) paused.current = false;
-      }}
-    >
-      {row("a", rowA, trackA)}
-      {row("b", rowB, trackB)}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[5vw] bg-gradient-to-r from-white to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[5vw] bg-gradient-to-l from-white to-transparent" />
-    </div>
+        <div className="review-card-face review-card-back flex h-full flex-col overflow-hidden rounded-[22px] bg-[#111] px-7 py-8 text-white shadow-[0_24px_50px_-22px_rgba(0,0,0,0.55)]">
+          <blockquote
+            className="flex flex-1 items-center text-[clamp(1.5rem,2.05vw,2.05rem)] font-bold leading-[1.28] tracking-[-0.035em]"
+            style={{ fontFamily: jost }}
+          >
+            “{item.quote}”
+          </blockquote>
+          <p className="mt-6 text-[1rem] font-semibold tracking-[-0.02em] text-white/70">{item.role}</p>
+        </div>
+      </button>
+    </article>
   );
 }
 
 export function Testimonials() {
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLSpanElement>(null);
+  const pin = useCanPin(1024);
   const { top, bottom } = splitTitle(testimonialsIntro.title);
-  const rowA = testimonials.filter((_, index) => index % 2 === 0);
-  const rowB = testimonials.filter((_, index) => index % 2 === 1);
+  const [open, setOpen] = useState<string | null>(null);
+  const hoverFlip = useRef(false);
+  const pairCount = Math.ceil(testimonials.length / 2);
 
   useEffect(() => {
-    if (!root.current || prefersReducedMotion()) return;
+    hoverFlip.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }, []);
+
+  useEffect(() => {
+    const el = stage.current;
+    const ring = lens.current;
+    if (!el || !ring) return;
+    const move = (event: PointerEvent) => {
+      ring.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+    };
+    el.addEventListener("pointermove", move);
+    return () => el.removeEventListener("pointermove", move);
+  }, [pin]);
+
+  useEffect(() => {
+    if (!root.current || !pin) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const cards = Array.from(root.current.querySelectorAll<HTMLElement>("[data-review-card]"));
+    const ctx = gsap.context(() => {
+      gsap.set(cards, { y: "130vh", autoAlpha: 1 });
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.7,
+        },
+      });
+
+      for (let pair = 0; pair < pairCount; pair += 1) {
+        const els = cards.filter((card) => Number(card.dataset.pair) === pair);
+        if (els.length === 0) continue;
+        tl.fromTo(
+          els,
+          { y: "130vh" },
+          { y: "-130vh", duration: 2.4, stagger: 0.08 },
+          pair * 2.15,
+        );
+      }
+    }, root);
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, [pin, pairCount]);
+
+  useEffect(() => {
+    if (!root.current || pin || prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
       gsap.fromTo(
         "[data-reviews-reveal]",
-        { y: 28 },
+        { y: 28, autoAlpha: 0 },
         {
           y: 0,
-          duration: 1,
+          autoAlpha: 1,
+          duration: 0.9,
           ease: "power3.out",
           stagger: 0.08,
-          scrollTrigger: { trigger: root.current, start: "top 86%", once: true },
+          scrollTrigger: { trigger: root.current, start: "top 82%", once: true },
         },
       );
     }, root);
     return () => ctx.revert();
-  }, []);
+  }, [pin]);
 
   if (testimonials.length === 0) return null;
+
+  const toggle = (id: string) => {
+    if (hoverFlip.current) return;
+    setOpen((current) => (current === id ? null : id));
+  };
+
+  const heading = (
+    <div className="relative z-0 mx-auto text-center">
+      <p className="text-[0.92rem] font-medium tracking-[0.18em] text-black/40 uppercase">{testimonialsIntro.eyebrow}</p>
+      <h2
+        id="testimonials-title"
+        className="mt-4 font-semibold tracking-[-0.055em] text-[#c8c8c8]"
+        style={{ fontSize: "clamp(2.6rem, 6.4vw, 6.4rem)", lineHeight: 0.92 }}
+      >
+        <span className="block whitespace-nowrap">{top}</span>
+        {bottom ? (
+          <span className={`mx-auto mt-[0.06em] block ${logoItalicClass}`} style={{ fontFamily: serif }}>
+            {bottom}
+          </span>
+        ) : null}
+      </h2>
+      <p className="mt-5 text-[0.95rem] text-black/45">5 out of 5 stars</p>
+    </div>
+  );
 
   return (
     <section
       id="testimonials"
       ref={root}
       aria-labelledby="testimonials-title"
-      className="overflow-x-clip bg-white py-[clamp(4.5rem,9vw,8rem)] text-[#111]"
-      style={{ fontFamily: jost }}
+      className={cn("overflow-x-clip bg-white text-[#111]", pin ? "" : "py-[clamp(4.5rem,9vw,8rem)]")}
+      style={{
+        fontFamily: jost,
+        ...(pin ? { height: `${Math.max(pairCount, 1) * 230 + 70}vh` } : {}),
+      }}
     >
-      <div className="mx-auto w-[86vw] max-w-[1400px]">
-        <div data-reviews-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="font-medium tracking-[-0.02em] text-[#111]" style={{ fontSize: "clamp(1rem, 1.15vw, 1.2rem)" }}>
-            {testimonialsIntro.eyebrow}
-          </p>
-          <div className="flex flex-col items-start gap-1.5 sm:items-end">
-            <Stars />
-            <p className="text-[#333]" style={{ fontSize: "clamp(0.95rem, 1.1vw, 1.15rem)" }}>
-              5 out of 5 stars
-            </p>
-            <p className="text-[#111]" style={{ fontSize: "clamp(1.05rem, 1.2vw, 1.2rem)" }}>
-              From companies we built for.
-            </p>
-          </div>
-        </div>
+      <div
+        ref={stage}
+        className={cn(
+          "review-stage relative",
+          pin ? "sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden pt-20" : "mx-auto w-[min(92vw,1180px)]",
+        )}
+      >
+        {pin ? <span ref={lens} className="review-lens" aria-hidden /> : null}
+        {heading}
 
-        <h2
-          id="testimonials-title"
-          data-reviews-reveal
-          className="mt-[clamp(1.1rem,2vw,1.8rem)] font-medium tracking-[-0.035em]"
-          style={{ fontSize: "clamp(2.6rem, 5.5vw, 5.5rem)", lineHeight: 0.95 }}
-        >
-          <span className="block">{top}</span>
-          {bottom ? (
-            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif, lineHeight: 1.02 }}>
-              {bottom}
-            </span>
-          ) : null}
-        </h2>
-        <p
-          data-reviews-reveal
-          className="mt-[clamp(1rem,1.8vw,1.6rem)] max-w-[40rem] leading-[1.45] text-[#111]"
-          style={{ fontSize: "clamp(1.15rem, 1.5vw, 1.45rem)" }}
-        >
-          {testimonialsIntro.description}
-        </p>
-      </div>
-
-      <div className="mt-[clamp(2.2rem,4vw,3.5rem)]">
-        <ReviewsMarquee rowA={rowA} rowB={rowB} />
-
-        <div className="hidden [@media(max-width:767px)_and_(prefers-reduced-motion:no-preference)]:block">
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-[7.5vw] py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {pin ? (
+          <ul className="pointer-events-none absolute inset-0">
+            {testimonials.map((item, index) => {
+              const pair = Math.floor(index / 2);
+              const slot = index % 2;
+              const spots = pairSpots[pair % pairSpots.length]!;
+              const spot = spots[slot] ?? spots[0]!;
+              return (
+                <li
+                  key={item.role}
+                  data-review-card
+                  data-pair={pair}
+                  className="pointer-events-auto absolute z-10 w-[clamp(22rem,25vw,28rem)] hover:z-30"
+                  style={{
+                    top: spot.top,
+                    ...(spot.side === "left" ? { left: SIDE } : { right: SIDE }),
+                  }}
+                >
+                  <div className="h-[clamp(27.5rem,32vw,34rem)]" style={{ transform: `rotate(${spot.rotate}deg)` }}>
+                    <ReviewCard
+                      item={item}
+                      index={index}
+                      open={open === item.role}
+                      onToggle={() => toggle(item.role)}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2" data-reviews-reveal>
             {testimonials.map((item, index) => (
-              <QuoteCard key={item.role} item={item} index={index} className="w-[85vw] snap-center" />
+              <li
+                key={item.role}
+                className="mx-auto w-full max-w-[26rem]"
+                style={{ transform: `rotate(${index % 2 === 0 ? -2 : 2}deg)` }}
+              >
+                <div className="h-[32rem]">
+                  <ReviewCard
+                    item={item}
+                    index={index}
+                    open={open === item.role}
+                    onToggle={() => toggle(item.role)}
+                  />
+                </div>
+              </li>
             ))}
-          </div>
-        </div>
-
-        <div className="mx-auto hidden w-[86vw] max-w-[1400px] grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 [@media(prefers-reduced-motion:reduce)]:grid">
-          {testimonials.map((item, index) => (
-            <QuoteCard key={item.role} item={item} index={index} className="w-full" />
-          ))}
-        </div>
+          </ul>
+        )}
       </div>
     </section>
   );
