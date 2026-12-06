@@ -12,9 +12,9 @@ type Tag = "h1" | "h2" | "h3" | "p" | "span" | "div";
 export const TEXT_FX_DONE = "textfx:done";
 
 /**
- * Plays a WebGL character reveal when the block's top passes 80% of the
- * screen, again only after it has left the screen and come back, and on
- * click. `once` plays a single time and ignores scroll and clicks.
+ * Plays a WebGL character reveal the first time the block's top passes 80%
+ * of the screen. It does not play again on scroll-up; a refresh or a new
+ * visit starts it over. `once` skips scroll entirely (hero).
  */
 export function TextFx({
   as = "p",
@@ -57,27 +57,23 @@ export function TextFx({
     gsap.registerPlugin(ScrollTrigger);
 
     let effect: TextFxEffect | null = null;
-    let armed = true;
+    let played = false;
     let disposed = false;
     let resizeTimer = 0;
     let resizer: ResizeObserver | null = null;
     let approach: IntersectionObserver | null = null;
     const triggers: ScrollTrigger[] = [];
 
-    const replay = () => {
-      if (!effect) return;
-      armed = false;
-      root.removeAttribute("data-fx-done");
+    const playOnce = () => {
+      if (!effect || played) return;
+      played = true;
       effect.play(markDone);
     };
-    const playIfArmed = () => {
-      if (armed) replay();
-    };
-    const rearm = () => {
-      armed = true;
-      root.removeAttribute("data-fx-done");
-      effect?.reset();
-      effect?.sleep();
+    const settle = () => {
+      if (played) return;
+      played = true;
+      effect?.show();
+      markDone();
     };
 
     const fontsReady = "fonts" in document ? document.fonts.ready : Promise.resolve();
@@ -88,7 +84,7 @@ export function TextFx({
         markReady();
 
         if (immediate) {
-          replay();
+          playOnce();
         } else {
           // the texture is worked out while the block is still a screen away
           approach = new IntersectionObserver(
@@ -101,31 +97,20 @@ export function TextFx({
         }
 
         if (!once) {
-          const zone = ScrollTrigger.create({
-            trigger: root,
-            start: "top 80%",
-            end: "bottom 35%",
-            onEnter: playIfArmed,
-            onEnterBack: playIfArmed,
-          });
-          const onScreen = ScrollTrigger.create({
-            trigger: root,
-            start: "top bottom",
-            end: "bottom top",
-            onLeave: rearm,
-            onLeaveBack: rearm,
-          });
-          triggers.push(zone, onScreen);
-          if (!immediate) {
-            if (zone.isActive) playIfArmed();
-            else if (onScreen.isActive) {
-              // already past its play zone but still on screen, as after a reload mid-page
-              armed = false;
-              effect.show();
-              markDone();
-            }
+          const rect = root.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (rect.bottom < 0) settle();
+          else if (rect.top < vh * 0.8) playOnce();
+          else {
+            triggers.push(
+              ScrollTrigger.create({
+                trigger: root,
+                start: "top 80%",
+                once: true,
+                onEnter: playOnce,
+              }),
+            );
           }
-          root.addEventListener("click", replay);
         }
 
         resizer = new ResizeObserver(() => {
@@ -147,7 +132,6 @@ export function TextFx({
       resizer?.disconnect();
       approach?.disconnect();
       triggers.forEach((trigger) => trigger.kill());
-      root.removeEventListener("click", replay);
       effect?.kill();
       cleanAttributes();
     };

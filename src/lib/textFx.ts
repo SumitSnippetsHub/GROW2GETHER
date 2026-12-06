@@ -44,9 +44,9 @@ const settings = {
   maxPixelRatio: 2,
   maxPixels: 2_500_000,
   // seconds the last frame is held, so every letter has surely finished
-  hold: 0.05,
+  hold: 0.03,
   // seconds the canvas takes to fade out over the page text
-  handover: 0.8,
+  handover: 0.4,
   // the most WebGL canvases kept running at once; the one used longest ago gives up its WebGL first
   live: 8,
   // milliseconds the page must have been still before WebGL is started ahead of play
@@ -162,10 +162,10 @@ const float PIXEL = 1.0;
 const float FIELD_LOW = 0.03;
 const float FIELD_HIGH = 0.12;
 // s, for each letter: the noise comes in, the exposure builds, the noise clears until uDuration
-const float NOISE_IN = 0.3;
-const float EXPOSE_FROM = 0.2;
-const float EXPOSE_TO = 1.05;
-const float CLEAR_FROM = 0.85;
+const float NOISE_IN = 0.16;
+const float EXPOSE_FROM = 0.1;
+const float EXPOSE_TO = 0.55;
+const float CLEAR_FROM = 0.45;
 
 float hash3(vec3 p3) {
     p3 = fract(p3 * 0.1031);
@@ -301,7 +301,7 @@ void main() {
 `;
 
 const variations: Record<FxName, Variation> = {
-  photon: { fragment: PHOTON, duration: 1.4, letter: 0.04, line: 0.35, blur: 0.35, smoothStart: 0.4 },
+  photon: { fragment: PHOTON, duration: 0.7, letter: 0.018, line: 0.14, blur: 0.35, smoothStart: 0.4 },
   caustics: { fragment: CAUSTICS, duration: 1.2, letter: 0.035, line: 0.3, blur: 0, smoothStart: 0.35 },
 };
 
