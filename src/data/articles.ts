@@ -6,8 +6,12 @@ export type ArticleSection = { heading: string; paragraphs: string[] };
 export type Article = {
   slug: string;
   title: string;
+  /** Search-result title when it should differ from the on-page heading. */
+  seoTitle?: string;
   description: string;
   date: string;
+  /** Last substantive edit. Falls back to `date`. */
+  updated?: string;
   category: string;
   image: ImageAsset;
   /** Drafts stay out of the sitemap and are noindex until the owner publishes them. */
@@ -19,9 +23,11 @@ export const articles: Article[] = [
   {
     slug: "website-cost-india",
     title: "How much does a website cost in India",
+    seoTitle: "Website Cost in India (2026): Business Website Prices Explained",
     description:
-      "What changes the price of a business website in India, and how grow2gether prices a fixed scope from ₹5,900.",
+      "How much a business website costs in India: what moves the price, tentative packages from ₹15,000, and a fixed price from ₹5,900 after a free call.",
     date: "2026-11-18",
+    updated: "2026-12-06",
     category: "Websites",
     image: projectStills.zenmen,
     published: true,
@@ -41,9 +47,16 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Tentative website packages",
+        paragraphs: [
+          "For a standard business website, grow2gether lists three tentative starting packages on the website development page: Starter from ₹15,000 (up to 8 pages), Plus from ₹33,000 (up to 15 pages, with a CMS, domain and hosting for a year) and Ultimate from ₹1,30,000 (up to 25 pages, with a payment gateway and SSL).",
+          "These are starting points, not quotes. Extra functionality is priced separately, and the written scope still comes before the work starts.",
+        ],
+      },
+      {
         heading: "What this studio does not do",
         paragraphs: [
-          "We do not publish a menu of packages with invented market averages. We do not quote a price before the scope. After the call you get a fixed price for the work that was described. Extra work is quoted separately.",
+          "We do not publish invented market averages, and we do not quote a final price before the scope. After the call you get a fixed price for the work that was described. Extra work is quoted separately.",
         ],
       },
       {

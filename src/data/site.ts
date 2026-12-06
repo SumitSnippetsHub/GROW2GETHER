@@ -2,18 +2,32 @@ import type { NavLink } from "@/lib/types";
 
 const envUrl = typeof process !== "undefined" ? process.env?.NEXT_PUBLIC_SITE_URL : undefined;
 
+const CANONICAL_ORIGIN = "https://www.grow2gether.in";
+
+/** The bare domain and http both redirect, so canonicals must always use https + www. */
+function canonicalOrigin(value: string | undefined) {
+  if (!value) return CANONICAL_ORIGIN;
+  try {
+    const url = new URL(value);
+    if (url.hostname === "grow2gether.in" || url.hostname === "www.grow2gether.in") return CANONICAL_ORIGIN;
+    return url.origin;
+  } catch {
+    return CANONICAL_ORIGIN;
+  }
+}
+
 export const site = {
   name: "grow2gether",
-  url: (envUrl || "https://www.grow2gether.in").replace(/\/$/, ""),
+  url: canonicalOrigin(envUrl),
   title: "grow2gether | Web Design & Development in India, Delhi-NCR",
   metaDescription:
-    "grow2gether is the independent studio of Sumit and Mohit for custom websites, online shops, web apps and automations. Based in India, Delhi-NCR. Serving the US, UK and worldwide. Fixed price, free 30-minute call.",
+    "Custom websites, online shops, web apps and automations by grow2gether, New Delhi. Serving India, the US and UK. Fixed price, free 30-minute call.",
   tagline: "Websites, shops and apps.",
   description:
     "Grow2Gether is our independent studio for custom websites, online shops and web apps that help businesses grow. Designed and developed by Sumit and Mohit.",
   locale: "en_IN",
   /** Last editorial pass over public pages. Sitemap lastmod when a URL has no stronger date. */
-  contentUpdated: "2026-12-03",
+  contentUpdated: "2026-12-06",
   location: {
     city: "New Delhi",
     region: "Delhi-NCR",

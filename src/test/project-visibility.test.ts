@@ -36,7 +36,7 @@ describe("hidden portfolio projects", () => {
     }
   });
 
-  it("excludes hidden case studies from the sitemap and robots", () => {
+  it("excludes hidden case studies from the sitemap but lets crawlers see their 404", () => {
     const urls = sitemap().map((entry) => entry.url);
     const rules = robots().rules;
     const ruleList = Array.isArray(rules) ? rules : [rules];
@@ -52,7 +52,9 @@ describe("hidden portfolio projects", () => {
       "/works/seatsconnect",
       "/works/seatsgroup",
     ]);
-    expect(disallowed).toEqual(expect.arrayContaining(hiddenWorkPaths()));
+    for (const path of hiddenWorkPaths()) {
+      expect(disallowed).not.toContain(path);
+    }
   });
 
   it("includes the current public website routes once", () => {
@@ -97,10 +99,10 @@ describe("hidden portfolio projects", () => {
     }
 
     const home = entries.find((entry) => entry.url === absoluteUrl("/"));
-    expect(home?.lastModified).toEqual(new Date("2026-12-03T00:00:00.000Z"));
+    expect(home?.lastModified).toEqual(new Date("2026-12-06T00:00:00.000Z"));
 
     const cost = entries.find((entry) => entry.url === absoluteUrl("/blog/website-cost-india"));
-    expect(cost?.lastModified).toEqual(new Date("2026-11-18T00:00:00.000Z"));
+    expect(cost?.lastModified).toEqual(new Date("2026-12-06T00:00:00.000Z"));
     expect(cost?.images).toBeUndefined();
 
     const services = entries.find((entry) => entry.url === absoluteUrl("/services"));

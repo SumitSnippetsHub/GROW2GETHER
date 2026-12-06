@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
-import { hiddenWorkPaths } from "@/lib/projects";
 import { absoluteUrl } from "@/lib/seo";
 
 const AI_CRAWLERS = [
@@ -18,8 +17,12 @@ const AI_CRAWLERS = [
   "meta-externalagent",
 ];
 
+/**
+ * Hidden case studies are not disallowed here: they return 404, and Google must be
+ * able to crawl that 404 to drop the old URLs from search.
+ */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/api/", ...hiddenWorkPaths()];
+  const disallow = ["/api/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },

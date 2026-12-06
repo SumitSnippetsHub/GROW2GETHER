@@ -208,7 +208,14 @@ export function creativeWorkSchema(project: (typeof projects)[number]) {
   };
 }
 
-export function articleSchema(article: { slug: string; title: string; description: string; date: string; image?: { src: string } }) {
+export function articleSchema(article: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated?: string | undefined;
+  image?: { src: string };
+}) {
   const path = `/blog/${article.slug}`;
   return {
     "@type": "BlogPosting",
@@ -216,7 +223,7 @@ export function articleSchema(article: { slug: string; title: string; descriptio
     headline: article.title,
     description: article.description,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updated ?? article.date,
     inLanguage: "en-IN",
     mainEntityOfPage: absoluteUrl(path),
     author: { "@id": ORG_ID },

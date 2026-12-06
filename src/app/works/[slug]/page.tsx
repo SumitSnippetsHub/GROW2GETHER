@@ -71,8 +71,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
   return pageMetadata({
-    title: project.title,
-    description: project.summary ?? project.tagline ?? project.description ?? project.title,
+    title: `${project.title} — ${project.category} Case Study`,
+    description: project.description ?? project.tagline ?? project.summary ?? project.title,
     path: `/works/${slug}`,
   });
 }

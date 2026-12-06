@@ -53,8 +53,12 @@ function page(
   };
 }
 
+function articleStamp(article: { date: string; updated?: string | undefined }) {
+  return day(article.updated ?? article.date);
+}
+
 const latestArticleStamp = publishedArticles.reduce(
-  (latest, article) => later(latest, day(article.date)),
+  (latest, article) => later(latest, articleStamp(article)),
   siteStamp,
 );
 
@@ -75,7 +79,7 @@ export function sitemapPages(): SitemapPage[] {
       page(`/works/${projectSlug(project.title)}`, 0.7, "monthly", siteStamp, project.preview?.src),
     ),
     page("/blog", 0.8, "weekly", latestArticleStamp, ...blogImages),
-    ...publishedArticles.map((article) => page(`/blog/${article.slug}`, 0.7, "monthly", day(article.date))),
+    ...publishedArticles.map((article) => page(`/blog/${article.slug}`, 0.7, "monthly", articleStamp(article))),
     page("/products", 0.7, "monthly", siteStamp),
     page("/contact", 0.8, "monthly", siteStamp),
     page("/terms", 0.2, "yearly", siteStamp),

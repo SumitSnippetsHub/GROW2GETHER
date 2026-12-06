@@ -24,3 +24,6 @@ tsconfig.tsbuildinfo
 *.njsproj
 *.sln
 *.sw?
+
+# Search Console exports (private)
+/seo-reports/
