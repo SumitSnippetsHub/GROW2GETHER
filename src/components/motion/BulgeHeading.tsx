@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { TEXT_FX_DONE } from "@/components/motion/TextFx";
 import { prefersReducedMotion } from "@/lib/motion";
 
 type Props = {
@@ -77,6 +78,20 @@ async function embedImages(root: Element) {
   );
 }
 
+/** Resolves once every character reveal inside has finished, so the snapshot holds the plain text. */
+function textFxSettled(root: HTMLElement) {
+  const pending = () => [...root.querySelectorAll("[data-fx]")].some((el) => !el.hasAttribute("data-fx-done"));
+  if (!pending()) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const check = () => {
+      if (pending()) return;
+      root.removeEventListener(TEXT_FX_DONE, check);
+      resolve();
+    };
+    root.addEventListener(TEXT_FX_DONE, check);
+  });
+}
+
 function hasInk(shot: HTMLCanvasElement) {
   const ctx = shot.getContext("2d", { willReadFrequently: true });
   if (!ctx) return true;
@@ -148,6 +163,7 @@ export function BulgeHeading({ id, className, style, children }: Props) {
 
     const boot = async () => {
       await document.fonts?.ready;
+      await textFxSettled(heading);
       await Promise.all(
         [...heading.querySelectorAll("img")].map((img) => img.decode?.().catch(() => undefined)),
       );

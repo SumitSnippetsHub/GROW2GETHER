@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { DotHoverCard } from "@/components/motion/DotHoverCard";
+import { TextFx } from "@/components/motion/TextFx";
 import {
   StudyHeading,
   StudyShot,
@@ -98,19 +99,30 @@ export function CaseStudyView({
               {engagementLabel(project)}
             </p>
           ) : null}
-          <h1
+          <TextFx
+            as="h1"
+            fx="photon"
+            immediate
             className="mt-4 max-w-[14ch] font-medium tracking-[-0.045em]"
             style={{ fontSize: "clamp(3.2rem, 7vw, 6.6rem)", lineHeight: 0.95 }}
           >
             {study.title}
-          </h1>
-          <p
+          </TextFx>
+          <TextFx
+            fx="photon"
+            immediate
             className={`mt-5 max-w-[28rem] ${logoItalicClass}`}
             style={{ fontFamily: serif, fontSize: "clamp(1.8rem, 3.4vw, 3rem)", lineHeight: 1.05 }}
           >
             {study.headline}
-          </p>
-          <p className="mt-6 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-[1.55] text-[#222]">{study.lede}</p>
+          </TextFx>
+          <TextFx
+            fx="photon"
+            immediate
+            className="mt-6 max-w-[40rem] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-[1.55] text-[#222]"
+          >
+            {study.lede}
+          </TextFx>
           <p className="mt-4 max-w-[40rem] text-[1.02rem] font-medium tracking-[-0.02em]">{study.locationLine}</p>
           <p className="mt-2 text-[0.95rem] text-[#555]">{study.credit}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
@@ -165,7 +177,9 @@ export function CaseStudyView({
           <StudyHeading title={study.overviewTitle} italic={study.overviewItalic} />
           <div className="space-y-4 text-[1.08rem] leading-[1.65] text-[#222]">
             {study.overview.map((paragraph) => (
-              <p key={paragraph}>{withTechIcons(paragraph)}</p>
+              <TextFx key={paragraph} fx="photon">
+                {withTechIcons(paragraph)}
+              </TextFx>
             ))}
           </div>
         </StudyWrap>
@@ -177,7 +191,9 @@ export function CaseStudyView({
             <StudyHeading kicker="Context" title={study.background.heading} />
             <div className="mt-6 max-w-[38rem] space-y-4 text-[1.08rem] leading-[1.65] text-[#333]">
               {study.background.body.map((paragraph) => (
-                <p key={paragraph}>{withTechIcons(paragraph)}</p>
+                <TextFx key={paragraph} fx="photon">
+                  {withTechIcons(paragraph)}
+                </TextFx>
               ))}
             </div>
           </div>
@@ -189,7 +205,9 @@ export function CaseStudyView({
         <StudyWrap>
           <StudyHeading title={study.problemTitle} italic={study.problemItalic} />
           {study.problemNote ? (
-            <p className="mt-6 max-w-[42rem] text-[1.02rem] leading-[1.65] text-[#555]">{study.problemNote}</p>
+            <TextFx fx="photon" className="mt-6 max-w-[42rem] text-[1.02rem] leading-[1.65] text-[#555]">
+              {study.problemNote}
+            </TextFx>
           ) : null}
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {study.problems.map((problem, i) => {
@@ -204,10 +222,16 @@ export function CaseStudyView({
                     <p className="text-[#8a8a8a]" style={{ fontFamily: mono }}>
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="mt-3 text-[clamp(1.35rem,1.8vw,1.7rem)] font-medium leading-[1.15] tracking-[-0.03em]">
+                    <TextFx
+                      as="h3"
+                      fx="photon"
+                      className="mt-3 text-[clamp(1.35rem,1.8vw,1.7rem)] font-medium leading-[1.15] tracking-[-0.03em]"
+                    >
                       {problem.title}
-                    </h3>
-                    <p className="mt-3 text-[1.05rem] leading-[1.6] text-[#222]">{withTechIcons(problem.description)}</p>
+                    </TextFx>
+                    <TextFx fx="photon" className="mt-3 text-[1.05rem] leading-[1.6] text-[#222]">
+                      {withTechIcons(problem.description)}
+                    </TextFx>
                   </div>
                 </article>
               );
@@ -244,13 +268,17 @@ export function CaseStudyView({
                 <p className="text-[0.78rem] uppercase tracking-[0.14em] text-[#777]" style={{ fontFamily: mono }}>
                   {String(i + 1).padStart(2, "0")} · Feature
                 </p>
-                <h2
+                <TextFx
+                  as="h2"
+                  fx="photon"
                   className="mt-3 max-w-[28rem] font-medium tracking-[-0.04em]"
                   style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)", lineHeight: 1.02 }}
                 >
                   {feature.title}
-                </h2>
-                <p className="mt-5 max-w-[34rem] text-[1.08rem] leading-[1.65] text-[#222]">{withTechIcons(feature.why)}</p>
+                </TextFx>
+                <TextFx fx="photon" className="mt-5 max-w-[34rem] text-[1.08rem] leading-[1.65] text-[#222]">
+                  {withTechIcons(feature.why)}
+                </TextFx>
               </div>
               {feature.phone && image ? (
                 <PhoneShot image={image} />
@@ -268,7 +296,9 @@ export function CaseStudyView({
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {study.journeys.map((journey) => (
               <article key={journey.title} className="border-t border-black/10 pt-5">
-                <h3 className="text-[1.4rem] font-medium tracking-[-0.03em]">{journey.title}</h3>
+                <TextFx as="h3" fx="photon" className="text-[1.4rem] font-medium tracking-[-0.03em]">
+                  {journey.title}
+                </TextFx>
                 <ol className="mt-4 space-y-2">
                   {journey.steps.map((step, i) => (
                     <li key={step} className="grid grid-cols-[auto_1fr] gap-3 text-[1rem] leading-[1.5] text-[#333]">
@@ -289,9 +319,9 @@ export function CaseStudyView({
         <StudyWrap className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <StudyHeading title={study.architectureTitle} italic={study.architectureItalic} />
-            <p className="mt-6 max-w-[32rem] text-[1.08rem] leading-[1.65] text-[#222]">
+            <TextFx fx="photon" className="mt-6 max-w-[32rem] text-[1.08rem] leading-[1.65] text-[#222]">
               {withTechIcons(study.architectureIntro)}
-            </p>
+            </TextFx>
           </div>
           <ol className="border-t border-black/10">
             {study.architecture.map((item, i) => (
@@ -347,8 +377,12 @@ export function CaseStudyView({
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {study.challenges.map((item) => (
               <article key={item.title} className="border-t border-black/10 pt-5">
-                <h3 className="text-[1.35rem] font-medium tracking-[-0.03em]">{item.title}</h3>
-                <p className="mt-3 text-[1.05rem] leading-[1.65] text-[#222]">{withTechIcons(item.solution)}</p>
+                <TextFx as="h3" fx="photon" className="text-[1.35rem] font-medium tracking-[-0.03em]">
+                  {item.title}
+                </TextFx>
+                <TextFx fx="photon" className="mt-3 text-[1.05rem] leading-[1.65] text-[#222]">
+                  {withTechIcons(item.solution)}
+                </TextFx>
               </article>
             ))}
           </div>
@@ -366,7 +400,9 @@ export function CaseStudyView({
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[1rem] leading-[1.6] text-[#555]">{study.notClaimed}</p>
+            <TextFx fx="photon" className="mt-6 text-[1rem] leading-[1.6] text-[#555]">
+              {study.notClaimed}
+            </TextFx>
           </div>
         </StudyWrap>
       </section>
@@ -454,10 +490,12 @@ export function CaseStudyView({
       <section className={`border-t border-black/10 py-16 ${sectionWashes[0]}`}>
         <StudyWrap>
           <h2 className="font-medium tracking-[-0.04em]" style={{ fontSize: "clamp(2.2rem, 4.5vw, 4rem)", lineHeight: 0.95 }}>
-            Questions,
-            <span className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
+            <TextFx as="span" fx="photon" className="block">
+              Questions,
+            </TextFx>
+            <TextFx as="span" fx="photon" className={`block ${logoItalicClass}`} style={{ fontFamily: serif }}>
               answered.
-            </span>
+            </TextFx>
           </h2>
           <ul className="mt-8">
             {study.faqs.map((faq, i) => {
@@ -513,7 +551,9 @@ export function CaseStudyView({
 
       <section className={`border-t border-black/10 py-16 md:py-24 ${sectionWashes[1]}`}>
         <StudyWrap className="flex flex-col items-center gap-4 text-center">
-          <p className="text-[clamp(1.15rem,1.6vw,1.45rem)] tracking-[-0.02em]">{study.ctaLine}</p>
+          <TextFx fx="photon" className="text-[clamp(1.15rem,1.6vw,1.45rem)] tracking-[-0.02em]">
+            {study.ctaLine}
+          </TextFx>
           <BloomCta href={site.primaryCta.href} />
         </StudyWrap>
       </section>

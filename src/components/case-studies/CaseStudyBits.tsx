@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TextFx } from "@/components/motion/TextFx";
 import { hasTechIcon, TechMark, techIconNames } from "@/components/sections/technologies/marks";
 import { logoItalicClass } from "@/lib/brand";
 import type { ImageAsset } from "@/lib/types";
@@ -96,11 +97,13 @@ export function StudyHeading({
         className="mt-3 font-medium tracking-[-0.04em]"
         style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)", lineHeight: 0.98 }}
       >
-        {title}
+        <TextFx as="span" fx="photon" className="block">
+          {title}
+        </TextFx>
         {italic ? (
-          <span className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
+          <TextFx as="span" fx="photon" className={`mt-1 block ${logoItalicClass}`} style={{ fontFamily: serif }}>
             {italic}
-          </span>
+          </TextFx>
         ) : null}
       </h2>
     </header>

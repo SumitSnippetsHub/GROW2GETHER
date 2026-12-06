@@ -821,6 +821,36 @@
   }
 }
 
+/* Character reveals (src/lib/textFx.ts) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-fx]:not([data-fx-ready]) {
+    visibility: hidden;
+  }
+}
+
+[data-fx] {
+  position: relative;
+}
+
+/* While the WebGL letters show, the page letters keep the layout and stay readable to screen readers, unseen.
+   Gradient text paints with its background, so that goes too; marks with their own colour (icons, chips) stay. */
+[data-fx].is-masked {
+  color: transparent !important;
+  background-image: none !important;
+}
+
+/* Placed and sized from the script; it reaches past the text, so it's out of the layout when hidden */
+.fx-gl {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+.fx-gl.is-visible {
+  display: block;
+}
+
 .relighting {
   position: relative;
   height: calc(100vh - 2.5rem);

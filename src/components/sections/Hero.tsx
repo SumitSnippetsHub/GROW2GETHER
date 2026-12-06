@@ -5,6 +5,7 @@ import { publicTestimonials } from "@/data/testimonials";
 import { publicProjects } from "@/lib/projects";
 import { BloomCta } from "@/components/motion/BloomCta";
 import { BulgeHeading } from "@/components/motion/BulgeHeading";
+import { TextFx } from "@/components/motion/TextFx";
 import { cn } from "@/lib/utils";
 
 const jost = "var(--font-jost), ui-sans-serif, system-ui, sans-serif";
@@ -180,6 +181,7 @@ export function Hero() {
             id="hero-title"
             className="hero-title w-full font-medium tracking-[-0.045em] md:tracking-[-0.035em]"
           >
+            <TextFx as="span" fx="caustics" immediate once className="block">
             <span className="flex flex-wrap items-center gap-x-[0.22em] md:flex-nowrap">
               <span className="whitespace-nowrap">Websites,</span>
               <ChipGroup tone="violet">
@@ -211,17 +213,23 @@ export function Hero() {
                 worthwhile
               </span>
             </span>
+            </TextFx>
           </BulgeHeading>
         </div>
 
         <div className="grid justify-items-center gap-x-[2vw] gap-y-5 text-center md:grid-cols-[auto_auto] md:items-end md:justify-between md:justify-items-stretch md:text-left xl:flex">
-          <p className="max-w-[22rem] text-[clamp(1.05rem,4.2vw,1.65rem)] leading-[1.45] tracking-[-0.01em] text-[#111] md:col-span-2 md:max-w-none md:whitespace-nowrap xl:col-span-1">
+          <TextFx
+            fx="caustics"
+            immediate
+            once
+            className="max-w-[22rem] text-[clamp(1.05rem,4.2vw,1.65rem)] leading-[1.45] tracking-[-0.01em] text-[#111] md:col-span-2 md:max-w-none md:whitespace-nowrap xl:col-span-1"
+          >
             We build custom websites, shops, apps and automations
             <br />
             that help businesses generate more inquiries,
             <br />
             increase sales and simplify their work.
-          </p>
+          </TextFx>
 
           <div className="flex shrink-0 flex-col items-center gap-2.5 md:items-start xl:items-center">
             <BloomCta
