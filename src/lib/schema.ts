@@ -96,6 +96,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: site.name,
+    alternateName: ["Grow2Gether", "grow2gether.in"],
     url: absoluteUrl("/"),
     description: site.metaDescription,
     inLanguage: "en-IN",

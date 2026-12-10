@@ -271,6 +271,15 @@ export function Footer() {
             © {year} {site.name}
           </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <a href="/about" className="footer-link hover:text-white">
+              About
+            </a>
+            <a href="/contact" className="footer-link hover:text-white">
+              Contact
+            </a>
+            <a href="/products" className="footer-link hover:text-white">
+              Pricing
+            </a>
             <a href="/blog" className="footer-link hover:text-white">
               Blog
             </a>

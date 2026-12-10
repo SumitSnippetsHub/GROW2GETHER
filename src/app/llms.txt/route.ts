@@ -23,6 +23,7 @@ export function GET() {
     `- [Home](${absoluteUrl("/")}): overview, process, pricing and FAQ`,
     `- [Work](${absoluteUrl("/works")}): live client projects`,
     `- [Pricing](${absoluteUrl("/products")}): what every project includes`,
+    `- [About](${absoluteUrl("/about")}): who we are, how we work and the steps of a project`,
     `- [Contact](${absoluteUrl("/contact")}): book a free call, request a call back or chat on WhatsApp`,
     "",
     "## Selected work",

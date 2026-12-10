@@ -5,7 +5,7 @@ import { LaptopMockup } from "@/components/mockups/LaptopMockup";
 import { PhoneMockup } from "@/components/mockups/PhoneMockup";
 import { projectStills } from "@/data/images";
 
-type Route = "services" | "products" | "works" | "contact";
+type Route = "services" | "products" | "works" | "contact" | "about";
 
 const content = {
   services: {
@@ -34,6 +34,13 @@ const content = {
     description:
       "You'll speak directly with us — no sales team or project manager. Let's discuss your project. Your first 30-minute conversation is free.",
     detail: "30 minutes · Free initial consultation",
+  },
+  about: {
+    number: "About us",
+    title: "Two people, one studio.",
+    description:
+      "We're Sumit and Mohit. Grow2Gether is our independent studio for custom websites, online shops, web apps and automations. You work directly with the two people who design and build your project.",
+    detail: "India, Delhi-NCR · Serving the US, UK and worldwide",
   },
 } satisfies Record<Route, { number: string; title: string; description: string; detail: string }>;
 
@@ -121,7 +128,7 @@ export function RouteHero({ route }: { route: Route }) {
       <div className="pointer-events-none absolute right-[8%] top-1/2 size-[min(38vw,28rem)] -translate-y-1/2 rounded-full border border-primary/10 md:right-[10%]" />
       <div className="pointer-events-none absolute right-[14%] top-1/2 size-[min(27vw,20rem)] -translate-y-1/2 rounded-full border border-primary/10" />
       <div
-        className={`relative mx-auto grid max-w-7xl items-center gap-5 px-5 pb-10 pt-28 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-12 md:pb-12 md:pt-32 ${route === "contact" ? "min-h-[40svh]" : "min-h-[46svh]"
+        className={`relative mx-auto grid max-w-7xl items-center gap-5 px-5 pb-10 pt-28 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-12 md:pb-12 md:pt-32 ${route === "contact" || route === "about" ? "min-h-[40svh]" : "min-h-[46svh]"
           }`}
       >
         <div className="max-w-2xl">
