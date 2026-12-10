@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: "/web-design", destination: "/website-development", permanent: true },
       { source: "/ecommerce-development", destination: "/website-development", permanent: true },
       { source: "/website-development-delhi", destination: "/website-development", permanent: true },
+      { source: "/products", destination: "/#products", permanent: true },
+      { source: "/products/:slug", destination: "/#products", permanent: true },
     ];
   },
   // Existing components are formatted as long lines. Prettier is still available

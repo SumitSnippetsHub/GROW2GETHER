@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { Contact } from "@/components/sections/Contact";
-import { Intro } from "@/components/sections/Intro";
-import { MatterOfCourse } from "@/components/sections/MatterOfCourse";
-import { RouteHero } from "@/components/sections/RouteHero";
-import { Sequence } from "@/components/sections/Sequence";
+import { AboutView } from "@/components/sections/AboutView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, graph, ORG_ID, WEBSITE_ID } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -32,11 +28,7 @@ export default function AboutPage() {
           breadcrumbSchema([{ name: "About", path: "/about" }]),
         )}
       />
-      <RouteHero route="about" />
-      <Intro />
-      <MatterOfCourse />
-      <Sequence />
-      <Contact />
+      <AboutView />
     </SiteShell>
   );
 }

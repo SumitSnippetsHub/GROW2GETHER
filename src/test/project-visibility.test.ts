@@ -67,7 +67,6 @@ describe("hidden portfolio projects", () => {
       ...publicProjects.map((project) => `/works/${projectSlug(project.title)}`),
       "/blog",
       ...publishedArticles.map((article) => `/blog/${article.slug}`),
-      "/products",
       "/about",
       "/contact",
       "/terms",

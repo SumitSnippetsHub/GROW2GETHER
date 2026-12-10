@@ -274,10 +274,10 @@ export function Footer() {
             <a href="/about" className="footer-link hover:text-white">
               About
             </a>
-            <a href="/contact" className="footer-link hover:text-white">
+            <a href="/#contact" className="footer-link hover:text-white">
               Contact
             </a>
-            <a href="/products" className="footer-link hover:text-white">
+            <a href="/#products" className="footer-link hover:text-white">
               Pricing
             </a>
             <a href="/blog" className="footer-link hover:text-white">
