@@ -148,6 +148,10 @@ export function Navbar() {
               ? "max-w-[min(94vw,51rem)] gap-5 rounded-full pl-5 pr-2 shadow-[0_16px_40px_-22px_rgba(20,20,40,0.35)] sm:pl-5"
               : "max-w-[1240px] gap-3 rounded-[18px] sm:w-[84.5vw] sm:pl-6",
           )}
+          style={{
+            WebkitBackdropFilter: "blur(22px) saturate(180%)",
+            backdropFilter: "blur(22px) saturate(180%)",
+          }}
         >
           <a
             href="/"
