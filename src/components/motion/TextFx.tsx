@@ -3,7 +3,7 @@
 import { createElement, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion } from "@/lib/motion";
+import { isIOS, prefersReducedMotion } from "@/lib/motion";
 import { createTextFx, type FxName, type TextFxEffect } from "@/lib/textFx";
 
 type Tag = "h1" | "h2" | "h3" | "p" | "span" | "div";
@@ -21,6 +21,7 @@ export function TextFx({
   fx,
   immediate = false,
   once = false,
+  skipIos = false,
   className,
   style,
   children,
@@ -30,6 +31,8 @@ export function TextFx({
   /** Play as soon as it is ready instead of waiting for scroll (above the fold). */
   immediate?: boolean;
   once?: boolean;
+  /** Skip the WebGL reveal on iPhone/iPad; the plain text stays (hero on iOS). */
+  skipIos?: boolean;
   className?: string | undefined;
   style?: CSSProperties | undefined;
   children: ReactNode;
@@ -49,7 +52,7 @@ export function TextFx({
       root.removeAttribute("data-fx-ready");
       root.removeAttribute("data-fx-done");
     };
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || (skipIos && isIOS())) {
       markReady();
       markDone();
       return cleanAttributes;
@@ -135,7 +138,7 @@ export function TextFx({
       effect?.kill();
       cleanAttributes();
     };
-  }, [fx, immediate, once]);
+  }, [fx, immediate, once, skipIos]);
 
   return createElement(
     as,

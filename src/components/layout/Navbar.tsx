@@ -31,7 +31,7 @@ function Logo({ className }: { className?: string }) {
 export function Navbar() {
   const pathname = usePathname() ?? "/";
   const { scrollTo } = useSmoothScroll();
-  const [hidden, setHidden] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const booking = useBooking();
@@ -40,15 +40,28 @@ export function Navbar() {
   const wasOpen = useRef(false);
 
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (!open) setHidden(y > last && y > 160);
-      last = y;
+    const update = () => {
+      if (open) {
+        setCompact(false);
+        return;
+      }
+      if (pathname === "/") {
+        const hero = document.getElementById("hero-title")?.closest("section");
+        if (hero) {
+          setCompact(hero.getBoundingClientRect().bottom < 88);
+          return;
+        }
+      }
+      setCompact(window.scrollY > 80);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, pathname]);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -122,16 +135,19 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-3 z-50 px-3 transition-transform duration-500 ease-[var(--ease-out-expo)] sm:top-[1.1rem]",
-          hidden && "-translate-y-[140%]",
+          "fixed inset-x-0 top-3 z-50 px-3 transition-[padding] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:top-[1.1rem]",
+          compact && "sm:px-6",
         )}
         style={{ fontFamily: "var(--font-jost), ui-sans-serif, system-ui, sans-serif" }}
-        onFocus={() => setHidden(false)}
       >
-        <div className="mx-auto w-full max-w-[1240px] rounded-[18px] bg-[linear-gradient(90deg,#cdd6ff_0%,#e9e6f5_22%,#ededed_50%,#f3e6ee_78%,#ffd9c4_100%)] p-px shadow-[0_14px_40px_-26px_rgba(80,70,140,0.45)] sm:w-[84.5vw]">
         <nav
           aria-label="Primary"
-          className="flex w-full items-center justify-between gap-3 rounded-[17px] bg-white/[0.97] py-[0.45rem] pl-4 pr-[0.45rem] backdrop-blur-md sm:pl-6"
+          className={cn(
+            "nav-glass mx-auto flex w-full items-center justify-between py-[0.45rem] pl-4 pr-[0.45rem] transition-[max-width,width,border-radius,padding,gap,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            compact
+              ? "max-w-[min(94vw,51rem)] gap-5 rounded-full pl-5 pr-2 shadow-[0_16px_40px_-22px_rgba(20,20,40,0.35)] sm:pl-5"
+              : "max-w-[1240px] gap-3 rounded-[18px] sm:w-[84.5vw] sm:pl-6",
+          )}
         >
           <a
             href="/"
@@ -139,19 +155,27 @@ export function Navbar() {
             aria-label={`${site.name} home`}
             className="flex shrink-0 items-center gap-1 text-black"
           >
-            <Logo className="h-8 sm:h-9" />
+            <Logo className={cn("w-auto transition-[height] duration-700", compact ? "h-8" : "h-8 sm:h-9")} />
           </a>
 
-          <ul className="hidden min-w-0 items-center justify-center gap-x-5 xl:flex 2xl:gap-x-7">
+          <ul
+            className={cn(
+              "hidden min-w-0 items-center justify-center xl:flex",
+              compact ? "gap-x-[1.15rem]" : "flex-1 gap-x-5 2xl:gap-x-7",
+            )}
+          >
             {site.nav.map((l) => {
               const id = sectionId(l.href);
               return (
-                <li key={l.href}>
+                <li key={l.href} className="shrink-0">
                   <a
                     href={l.href}
                     onClick={l.href === "/" && pathname === "/" ? go("#top") : go(l.href)}
                     aria-current={active === id ? "page" : undefined}
-                    className="whitespace-nowrap text-[13.5px] font-medium tracking-[-0.01em] text-black transition-colors hover:text-black/55"
+                    className={cn(
+                      "whitespace-nowrap font-medium tracking-[-0.01em] text-black transition-colors hover:text-black/55",
+                      "text-[13.5px]",
+                    )}
                   >
                     {l.label}
                   </a>
@@ -160,11 +184,16 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-6">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => booking?.openBooking()}
-              className="hidden items-center gap-9 rounded-[10px] bg-[#111] py-[0.7rem] pl-4 pr-3.5 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-black sm:inline-flex"
+              className={cn(
+                "hidden items-center font-medium text-white transition-[background-color,padding,gap,border-radius] duration-500 hover:bg-black sm:inline-flex",
+                compact
+                  ? "gap-3 rounded-full bg-[#111] py-[0.6rem] pl-4 pr-3 text-[13px]"
+                  : "gap-9 rounded-[10px] bg-[#111] py-[0.7rem] pl-4 pr-3.5 text-[13px]",
+              )}
             >
               {site.primaryCta.label}
               <ArrowUpRight className="size-3.5" strokeWidth={2} />
@@ -177,13 +206,12 @@ export function Navbar() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid size-10 place-items-center rounded-full border border-black/10 bg-white text-black xl:hidden"
+              className="grid size-10 place-items-center rounded-full border border-white/50 bg-white/50 text-black xl:hidden"
             >
               <Menu className="size-5" />
             </button>
           </div>
         </nav>
-        </div>
       </header>
 
       <div

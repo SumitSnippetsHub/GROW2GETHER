@@ -181,7 +181,7 @@ export function Hero() {
             id="hero-title"
             className="hero-title w-full font-medium tracking-[-0.045em] md:tracking-[-0.035em]"
           >
-            <TextFx as="span" fx="caustics" immediate once className="block">
+            <TextFx as="span" fx="caustics" immediate once skipIos className="block">
             <span className="flex flex-wrap items-center gap-x-[0.22em] md:flex-nowrap">
               <span className="whitespace-nowrap">Websites,</span>
               <ChipGroup tone="violet">
@@ -222,6 +222,7 @@ export function Hero() {
             fx="caustics"
             immediate
             once
+            skipIos
             className="max-w-[22rem] text-[clamp(1.05rem,4.2vw,1.65rem)] leading-[1.45] tracking-[-0.01em] text-[#111] md:col-span-2 md:max-w-none md:whitespace-nowrap xl:col-span-1"
           >
             We build custom websites, shops, apps and automations

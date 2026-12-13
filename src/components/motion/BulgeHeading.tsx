@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { TEXT_FX_DONE } from "@/components/motion/TextFx";
-import { prefersReducedMotion } from "@/lib/motion";
+import { isIOS, prefersReducedMotion } from "@/lib/motion";
 
 type Props = {
   id?: string;
@@ -156,7 +156,7 @@ export function BulgeHeading({ id, className, style, children }: Props) {
     const canvas = canvasRef.current;
     if (!heading || !canvas) return;
     if (prefersReducedMotion()) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches && !isIOS()) return;
 
     let disposed = false;
     let teardown = () => {};
@@ -319,7 +319,13 @@ export function BulgeHeading({ id, className, style, children }: Props) {
         renderer.render(scene, camera);
       });
 
+      const onUp = () => {
+        if (!window.matchMedia("(pointer: fine)").matches) targetStrength = 0;
+      };
       window.addEventListener("pointermove", onPointer, { passive: true });
+      window.addEventListener("pointerdown", onPointer, { passive: true });
+      window.addEventListener("pointerup", onUp, { passive: true });
+      window.addEventListener("pointercancel", onUp, { passive: true });
       window.addEventListener("resize", onResize);
       const observer = new ResizeObserver(onResize);
       observer.observe(heading);
@@ -329,6 +335,9 @@ export function BulgeHeading({ id, className, style, children }: Props) {
         generation += 1;
         window.clearTimeout(resizeTimer);
         window.removeEventListener("pointermove", onPointer);
+        window.removeEventListener("pointerdown", onPointer);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
         window.removeEventListener("resize", onResize);
         observer.disconnect();
         renderer.setAnimationLoop(null);
